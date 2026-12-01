@@ -278,7 +278,7 @@ REF_LABEL=网站首页
 [eryajf.net](https://ref.eryajf.net/)
 [isteed.cc](https://ref.isteed.cc/)
 [666666.dev](https://cheat.666666.dev)
-[srebro.cn](https://ref.srebro.cn)
+[ref.srebro.cn](https://ref.srebro.cn)
 [guoxudong.io](https://reference.guoxudong.io/)
 [terryyoung.cn](http://ref.terryyoung.cn/)
 [quickref.binscor.top](https://quickref.binscor.top)
