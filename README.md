@@ -290,6 +290,7 @@ Quick Reference
 [Make](./docs/make.md)<!--rehype:style=background:rgb(99 99 99);&class=contributing-->
 [Netstat](./docs/netstat.md)<!--rehype:style=background:rgb(16 185 129);-->
 [Netcat](./docs/netcat.md)<!--rehype:style=background:rgb(4 92 135);-->
+[Nmap](./docs/nmap.md)<!--rehype:style=background:rgb(0 91 150);-->
 [OpenSSL](./docs/openssl.md)<!--rehype:style=background:rgb(114 20 18);-->
 [ps](./docs/ps.md)<!--rehype:style=background:rgb(99 99 99);-->
 [Pandoc](./docs/pandoc.md)<!--rehype:style=background:rgb(99 99 99);&class=tag&data-lang=文档转换器-->
