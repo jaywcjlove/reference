@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Nmap 备忘清单
+ &#x26;  nmap cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="该备忘单提供了使用 Nmap（网络映射器）进行主机发现、端口扫描、服务与版本探测、操作系统识别以及 NSE 脚本引擎的常用方法，供快速参考。
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="nmap,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/nmap.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="nmap-备忘清单"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+  <circle cx="12" cy="12" r="9"></circle>
+  <circle cx="12" cy="12" r="4.5"></circle>
+  <line x1="12" y1="1.5" x2="12" y2="5"></line>
+  <line x1="12" y1="19" x2="12" y2="22.5"></line>
+  <line x1="1.5" y1="12" x2="5" y2="12"></line>
+  <line x1="19" y1="12" x2="22.5" y2="12"></line>
+  <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"></circle>
+</svg>
+<a aria-hidden="true" tabindex="-1" href="#nmap-备忘清单"><span class="icon icon-link"></span></a>Nmap 备忘清单</h1><div class="wrap-body">
+<p>该备忘单提供了使用 <a href="https://nmap.org/">Nmap</a>（网络映射器）进行主机发现、端口扫描、服务与版本探测、操作系统识别以及 NSE 脚本引擎的常用方法，供快速参考。</p>
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#基本用法">基本用法</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#安装">安装</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#目标指定">目标指定</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#主机发现">主机发现</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#常用选项">常用选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#仅列出存活主机">仅列出存活主机</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#端口扫描">端口扫描</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#扫描类型">扫描类型</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#端口指定">端口指定</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#服务与版本探测">服务与版本探测</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#版本探测">版本探测</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#选项">选项</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#操作系统探测">操作系统探测</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#检测操作系统">检测操作系统</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#选项-1">选项</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#nse-脚本引擎">NSE 脚本引擎</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#运行脚本">运行脚本</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#脚本分类">脚本分类</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#时序与性能">时序与性能</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#时序模板">时序模板</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#性能选项">性能选项</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#防火墙与-ids-规避">防火墙与 IDS 规避</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#常用规避选项">常用规避选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#说明">说明</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#输出格式">输出格式</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#输出选项">输出选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#组合示例">组合示例</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#常用示例">常用示例</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#全面扫描">全面扫描</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#全端口快速扫描">全端口快速扫描</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#扫描整个网段">扫描整个网段</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+<!--rehype:body-class=cols-3-->
+</div></div><div class="h2wrap-body cols-3"><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="基本用法"><a aria-hidden="true" tabindex="-1" href="#基本用法"><span class="icon icon-link"></span></a>基本用法</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token punctuation">[</span>扫描类型<span class="token punctuation">]</span> <span class="token punctuation">[</span>选项<span class="token punctuation">]</span> <span class="token punctuation">{</span>目标<span class="token punctuation">}</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="安装"><a aria-hidden="true" tabindex="-1" href="#安装"><span class="icon icon-link"></span></a>安装</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<p>Debian / Ubuntu</p>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> nmap
+</span></code></pre>
+<p>CentOS / RHEL</p>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ <span class="token function">sudo</span> yum <span class="token function">install</span> nmap
+</span></code></pre>
+<p>macOS</p>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ brew <span class="token function">install</span> nmap
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="目标指定"><a aria-hidden="true" tabindex="-1" href="#目标指定"><span class="icon icon-link"></span></a>目标指定</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token number">192.168</span>.1.1              <span class="token comment"># 单个 IP</span>
+</span><span class="code-line">$ nmap <span class="token number">192.168</span>.1.1-100          <span class="token comment"># IP 范围</span>
+</span><span class="code-line">$ nmap <span class="token number">192.168</span>.1.0/24           <span class="token comment"># CIDR 网段</span>
+</span><span class="code-line">$ nmap scanme.nmap.org          <span class="token comment"># 域名</span>
+</span><span class="code-line">$ nmap <span class="token parameter variable">-iL</span> hosts.txt            <span class="token comment"># 从文件读取目标</span>
+</span><span class="code-line">$ nmap <span class="token number">192.168</span>.1.1 <span class="token number">10.0</span>.0.1     <span class="token comment"># 多个目标</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="主机发现"><a aria-hidden="true" tabindex="-1" href="#主机发现"><span class="icon icon-link"></span></a>主机发现</h2><div class="wrap-body">
+<!--rehype:body-class=cols-4-->
+</div></div><div class="h2wrap-body cols-4"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="常用选项"><a aria-hidden="true" tabindex="-1" href="#常用选项"><span class="icon icon-link"></span></a>常用选项</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table>
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">示例</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-sn</code></td>
+<td align="left">nmap -sn 192.168.1.0/24</td>
+<td align="left">仅主机发现(Ping 扫描)，不扫描端口</td>
+</tr>
+<tr>
+<td align="left"><code>-Pn</code></td>
+<td align="left">nmap -Pn 192.168.1.1</td>
+<td align="left">跳过主机发现，假定所有主机在线</td>
+</tr>
+<tr>
+<td align="left"><code>-PS</code></td>
+<td align="left">nmap -PS22,80 10.0.0.1</td>
+<td align="left">TCP SYN 发现(半开放)</td>
+</tr>
+<tr>
+<td align="left"><code>-PA</code></td>
+<td align="left">nmap -PA22,80 10.0.0.1</td>
+<td align="left">TCP ACK 发现</td>
+</tr>
+<tr>
+<td align="left"><code>-PU</code></td>
+<td align="left">nmap -PU53 10.0.0.1</td>
+<td align="left">UDP 发现</td>
+</tr>
+<tr>
+<td align="left"><code>-PE</code></td>
+<td align="left">nmap -PE 10.0.0.1</td>
+<td align="left">ICMP Echo 请求发现</td>
+</tr>
+<tr>
+<td align="left"><code>-PR</code></td>
+<td align="left">nmap -PR 10.0.0.1</td>
+<td align="left">ARP 发现(局域网)</td>
+</tr>
+<tr>
+<td align="left"><code>-n</code></td>
+<td align="left">nmap -n 10.0.0.1</td>
+<td align="left">不进行 DNS 解析</td>
+</tr>
+<tr>
+<td align="left"><code>-R</code></td>
+<td align="left">nmap -R 10.0.0.1</td>
+<td align="left">总是进行 DNS 解析</td>
+</tr>
+</tbody>
+</table>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="仅列出存活主机"><a aria-hidden="true" tabindex="-1" href="#仅列出存活主机"><span class="icon icon-link"></span></a>仅列出存活主机</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line"><span class="token comment"># 扫描整个网段，列出存活主机</span>
+</span><span class="code-line">$ nmap <span class="token parameter variable">-sn</span> <span class="token number">192.168</span>.1.0/24
+</span></code></pre>
+<blockquote>
+<p><code>-sP</code> 是 <code>-sn</code> 的旧别名，作用相同。</p>
+</blockquote>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="端口扫描"><a aria-hidden="true" tabindex="-1" href="#端口扫描"><span class="icon icon-link"></span></a>端口扫描</h2><div class="wrap-body">
+<!--rehype:body-class=cols-4-->
+</div></div><div class="h2wrap-body cols-4"><div class="wrap h3body-not-exist col-span-3"><div class="wrap-header h3wrap"><h3 id="扫描类型"><a aria-hidden="true" tabindex="-1" href="#扫描类型"><span class="icon icon-link"></span></a>扫描类型</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-3-->
+<table>
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">示例</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-sS</code></td>
+<td align="left">nmap -sS 192.168.1.1</td>
+<td align="left">TCP SYN 扫描(默认，半开放，需要 root)</td>
+</tr>
+<tr>
+<td align="left"><code>-sT</code></td>
+<td align="left">nmap -sT 192.168.1.1</td>
+<td align="left">TCP Connect 扫描(完成三次握手)</td>
+</tr>
+<tr>
+<td align="left"><code>-sU</code></td>
+<td align="left">nmap -sU 192.168.1.1</td>
+<td align="left">UDP 扫描</td>
+</tr>
+<tr>
+<td align="left"><code>-sA</code></td>
+<td align="left">nmap -sA 192.168.1.1</td>
+<td align="left">TCP ACK 扫描(探测防火墙规则)</td>
+</tr>
+<tr>
+<td align="left"><code>-sW</code></td>
+<td align="left">nmap -sW 192.168.1.1</td>
+<td align="left">TCP 窗口扫描</td>
+</tr>
+<tr>
+<td align="left"><code>-sM</code></td>
+<td align="left">nmap -sM 192.168.1.1</td>
+<td align="left">TCP Maimon 扫描</td>
+</tr>
+<tr>
+<td align="left"><code>-sN</code></td>
+<td align="left">nmap -sN 192.168.1.1</td>
+<td align="left">TCP Null 扫描</td>
+</tr>
+<tr>
+<td align="left"><code>-sF</code></td>
+<td align="left">nmap -sF 192.168.1.1</td>
+<td align="left">TCP FIN 扫描</td>
+</tr>
+<tr>
+<td align="left"><code>-sX</code></td>
+<td align="left">nmap -sX 192.168.1.1</td>
+<td align="left">TCP Xmas 扫描</td>
+</tr>
+<tr>
+<td align="left"><code>-sO</code></td>
+<td align="left">nmap -sO 192.168.1.1</td>
+<td align="left">IP 协议扫描</td>
+</tr>
+</tbody>
+</table>
+</div></div></div><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="端口指定"><a aria-hidden="true" tabindex="-1" href="#端口指定"><span class="icon icon-link"></span></a>端口指定</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token parameter variable">-p</span> <span class="token number">80</span> <span class="token number">192.168</span>.1.1           <span class="token comment"># 单个端口</span>
+</span><span class="code-line">$ nmap <span class="token parameter variable">-p</span> <span class="token number">80,443</span> <span class="token number">192.168</span>.1.1       <span class="token comment"># 多个端口</span>
+</span><span class="code-line">$ nmap <span class="token parameter variable">-p</span> <span class="token number">1</span>-1000 <span class="token number">192.168</span>.1.1       <span class="token comment"># 端口范围</span>
+</span><span class="code-line">$ nmap -p- <span class="token number">192.168</span>.1.1             <span class="token comment"># 全部 65535 个端口</span>
+</span><span class="code-line">$ nmap --top-ports <span class="token number">10</span> <span class="token number">192.168</span>.1.1  <span class="token comment"># 常见 10 个端口</span>
+</span><span class="code-line">$ nmap <span class="token parameter variable">-F</span> <span class="token number">192.168</span>.1.1              <span class="token comment"># 快速扫描(Top 100)</span>
+</span><span class="code-line">$ nmap <span class="token parameter variable">-p</span> U:53,T:21-25 <span class="token number">192.168</span>.1.1 <span class="token comment"># UDP 与 TCP 组合</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="服务与版本探测"><a aria-hidden="true" tabindex="-1" href="#服务与版本探测"><span class="icon icon-link"></span></a>服务与版本探测</h2><div class="wrap-body">
+<!--rehype:body-class=cols-3-->
+</div></div><div class="h2wrap-body cols-3"><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="版本探测"><a aria-hidden="true" tabindex="-1" href="#版本探测"><span class="icon icon-link"></span></a>版本探测</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token parameter variable">-sV</span> <span class="token number">192.168</span>.1.1
+</span></code></pre>
+<p>探测开放端口上的服务及版本。</p>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="选项"><a aria-hidden="true" tabindex="-1" href="#选项"><span class="icon icon-link"></span></a>选项</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table>
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-sV</code></td>
+<td align="left">探测服务与版本</td>
+</tr>
+<tr>
+<td align="left"><code>--version-intensity &#x3C;0-9></code></td>
+<td align="left">探测强度(默认 7)</td>
+</tr>
+<tr>
+<td align="left"><code>--version-light</code></td>
+<td align="left">轻量级探测(强度 2)</td>
+</tr>
+<tr>
+<td align="left"><code>--version-all</code></td>
+<td align="left">尝试所有探测(强度 9)</td>
+</tr>
+<tr>
+<td align="left"><code>--version-trace</code></td>
+<td align="left">显示版本探测的详细信息</td>
+</tr>
+</tbody>
+</table>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="操作系统探测"><a aria-hidden="true" tabindex="-1" href="#操作系统探测"><span class="icon icon-link"></span></a>操作系统探测</h2><div class="wrap-body">
+<!--rehype:body-class=cols-3-->
+</div></div><div class="h2wrap-body cols-3"><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="检测操作系统"><a aria-hidden="true" tabindex="-1" href="#检测操作系统"><span class="icon icon-link"></span></a>检测操作系统</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token parameter variable">-O</span> <span class="token number">192.168</span>.1.1
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="选项-1"><a aria-hidden="true" tabindex="-1" href="#选项-1"><span class="icon icon-link"></span></a>选项</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table>
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-O</code></td>
+<td align="left">启用操作系统探测</td>
+</tr>
+<tr>
+<td align="left"><code>--osscan-limit</code></td>
+<td align="left">无法确定时跳过探测</td>
+</tr>
+<tr>
+<td align="left"><code>--osscan-guess</code></td>
+<td align="left">更积极地猜测操作系统</td>
+</tr>
+<tr>
+<td align="left"><code>--fuzzy</code></td>
+<td align="left">推测不精确的系统识别结果</td>
+</tr>
+</tbody>
+</table>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="nse-脚本引擎"><a aria-hidden="true" tabindex="-1" href="#nse-脚本引擎"><span class="icon icon-link"></span></a>NSE 脚本引擎</h2><div class="wrap-body">
+<!--rehype:body-class=cols-4-->
+</div></div><div class="h2wrap-body cols-4"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="运行脚本"><a aria-hidden="true" tabindex="-1" href="#运行脚本"><span class="icon icon-link"></span></a>运行脚本</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token parameter variable">-sC</span> <span class="token number">192.168</span>.1.1               <span class="token comment"># 使用默认脚本</span>
+</span><span class="code-line">$ nmap <span class="token parameter variable">--script</span><span class="token operator">=</span>smb-enum-shares <span class="token number">192.168</span>.1.1
+</span><span class="code-line">$ nmap <span class="token parameter variable">--script</span><span class="token operator">=</span>vuln <span class="token number">192.168</span>.1.1     <span class="token comment"># 漏洞检测脚本</span>
+</span><span class="code-line">$ nmap <span class="token parameter variable">--script</span><span class="token operator">=</span>banner <span class="token number">192.168</span>.1.1   <span class="token comment"># 获取服务 Banner</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="脚本分类"><a aria-hidden="true" tabindex="-1" href="#脚本分类"><span class="icon icon-link"></span></a>脚本分类</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table>
+<thead>
+<tr>
+<th align="left">分类</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>auth</code></td>
+<td align="left">认证相关</td>
+</tr>
+<tr>
+<td align="left"><code>broadcast</code></td>
+<td align="left">广播探测</td>
+</tr>
+<tr>
+<td align="left"><code>brute</code></td>
+<td align="left">暴力破解</td>
+</tr>
+<tr>
+<td align="left"><code>default</code></td>
+<td align="left">默认脚本(<code>-sC</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>discovery</code></td>
+<td align="left">信息发现</td>
+</tr>
+<tr>
+<td align="left"><code>dos</code></td>
+<td align="left">拒绝服务(谨慎使用)</td>
+</tr>
+<tr>
+<td align="left"><code>exploit</code></td>
+<td align="left">漏洞利用</td>
+</tr>
+<tr>
+<td align="left"><code>external</code></td>
+<td align="left">依赖外部服务</td>
+</tr>
+<tr>
+<td align="left"><code>fuzzer</code></td>
+<td align="left">模糊测试</td>
+</tr>
+<tr>
+<td align="left"><code>intrusive</code></td>
+<td align="left">侵入式脚本</td>
+</tr>
+<tr>
+<td align="left"><code>malware</code></td>
+<td align="left">恶意软件检测</td>
+</tr>
+<tr>
+<td align="left"><code>safe</code></td>
+<td align="left">安全脚本</td>
+</tr>
+<tr>
+<td align="left"><code>version</code></td>
+<td align="left">版本探测</td>
+</tr>
+<tr>
+<td align="left"><code>vuln</code></td>
+<td align="left">漏洞检测</td>
+</tr>
+</tbody>
+</table>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="时序与性能"><a aria-hidden="true" tabindex="-1" href="#时序与性能"><span class="icon icon-link"></span></a>时序与性能</h2><div class="wrap-body">
+<!--rehype:body-class=cols-3-->
+</div></div><div class="h2wrap-body cols-3"><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="时序模板"><a aria-hidden="true" tabindex="-1" href="#时序模板"><span class="icon icon-link"></span></a>时序模板</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token parameter variable">-T4</span> <span class="token number">192.168</span>.1.1
+</span></code></pre>
+<table>
+<thead>
+<tr>
+<th align="left">模板</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-T0</code></td>
+<td align="left">偏执(Paranoid)</td>
+</tr>
+<tr>
+<td align="left"><code>-T1</code></td>
+<td align="left">鬼祟(Sneaky)</td>
+</tr>
+<tr>
+<td align="left"><code>-T2</code></td>
+<td align="left">礼貌(Polite)</td>
+</tr>
+<tr>
+<td align="left"><code>-T3</code></td>
+<td align="left">正常(Normal，默认)</td>
+</tr>
+<tr>
+<td align="left"><code>-T4</code></td>
+<td align="left">激进(Aggressive)</td>
+</tr>
+<tr>
+<td align="left"><code>-T5</code></td>
+<td align="left">疯狂(Insane)</td>
+</tr>
+</tbody>
+</table>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="性能选项"><a aria-hidden="true" tabindex="-1" href="#性能选项"><span class="icon icon-link"></span></a>性能选项</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table>
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>--min-rate &#x3C;num></code></td>
+<td align="left">最小发包速率</td>
+</tr>
+<tr>
+<td align="left"><code>--max-rate &#x3C;num></code></td>
+<td align="left">最大发包速率</td>
+</tr>
+<tr>
+<td align="left"><code>--min-parallelism &#x3C;num></code></td>
+<td align="left">最小并行探测数</td>
+</tr>
+<tr>
+<td align="left"><code>--max-parallelism &#x3C;num></code></td>
+<td align="left">最大并行探测数</td>
+</tr>
+<tr>
+<td align="left"><code>--host-timeout &#x3C;time></code></td>
+<td align="left">单个主机超时</td>
+</tr>
+<tr>
+<td align="left"><code>--scan-delay &#x3C;time></code></td>
+<td align="left">探测间隔延迟</td>
+</tr>
+<tr>
+<td align="left"><code>--max-retries &#x3C;num></code></td>
+<td align="left">端口探测重试次数</td>
+</tr>
+</tbody>
+</table>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="防火墙与-ids-规避"><a aria-hidden="true" tabindex="-1" href="#防火墙与-ids-规避"><span class="icon icon-link"></span></a>防火墙与 IDS 规避</h2><div class="wrap-body">
+<!--rehype:body-class=cols-3-->
+</div></div><div class="h2wrap-body cols-3"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="常用规避选项"><a aria-hidden="true" tabindex="-1" href="#常用规避选项"><span class="icon icon-link"></span></a>常用规避选项</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table>
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">示例</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-f</code></td>
+<td align="left">nmap -f 192.168.1.1</td>
+<td align="left">数据包分片</td>
+</tr>
+<tr>
+<td align="left"><code>--mtu</code></td>
+<td align="left">nmap --mtu 24 192.168.1.1</td>
+<td align="left">指定 MTU 大小</td>
+</tr>
+<tr>
+<td align="left"><code>-D</code></td>
+<td align="left">nmap -D 10.0.0.1,192.168.1.1</td>
+<td align="left">诱饵扫描(Decoy)</td>
+</tr>
+<tr>
+<td align="left"><code>-S</code></td>
+<td align="left">nmap -S 10.0.0.5 192.168.1.1</td>
+<td align="left">伪造源地址</td>
+</tr>
+<tr>
+<td align="left"><code>-g</code></td>
+<td align="left">nmap -g 53 192.168.1.1</td>
+<td align="left">指定源端口</td>
+</tr>
+<tr>
+<td align="left"><code>--data-length</code></td>
+<td align="left">nmap --data-length 100 192.168.1.1</td>
+<td align="left">添加随机数据</td>
+</tr>
+<tr>
+<td align="left"><code>--ttl</code></td>
+<td align="left">nmap --ttl 64 192.168.1.1</td>
+<td align="left">设置 TTL 值</td>
+</tr>
+<tr>
+<td align="left"><code>--spoof-mac</code></td>
+<td align="left">nmap --spoof-mac 0 192.168.1.1</td>
+<td align="left">伪造 MAC 地址</td>
+</tr>
+</tbody>
+</table>
+</div></div></div><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="说明"><a aria-hidden="true" tabindex="-1" href="#说明"><span class="icon icon-link"></span></a>说明</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<p>规避技术主要用于测试防火墙与 IDS 的防护能力，请仅在授权范围内使用。</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="输出格式"><a aria-hidden="true" tabindex="-1" href="#输出格式"><span class="icon icon-link"></span></a>输出格式</h2><div class="wrap-body">
+<!--rehype:body-class=cols-3-->
+</div></div><div class="h2wrap-body cols-3"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="输出选项"><a aria-hidden="true" tabindex="-1" href="#输出选项"><span class="icon icon-link"></span></a>输出选项</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table>
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">示例</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-oN</code></td>
+<td align="left">nmap -oN scan.txt 192.168.1.1</td>
+<td align="left">标准文本输出</td>
+</tr>
+<tr>
+<td align="left"><code>-oX</code></td>
+<td align="left">nmap -oX scan.xml 192.168.1.1</td>
+<td align="left">XML 输出</td>
+</tr>
+<tr>
+<td align="left"><code>-oG</code></td>
+<td align="left">nmap -oG scan.gnmap 192.168.1.1</td>
+<td align="left">Grepable 输出</td>
+</tr>
+<tr>
+<td align="left"><code>-oA</code></td>
+<td align="left">nmap -oA scan 192.168.1.1</td>
+<td align="left">同时输出三种格式</td>
+</tr>
+<tr>
+<td align="left"><code>-v</code></td>
+<td align="left">nmap -v 192.168.1.1</td>
+<td align="left">增加详细程度(-vv 更详细)</td>
+</tr>
+<tr>
+<td align="left"><code>--open</code></td>
+<td align="left">nmap --open 192.168.1.1</td>
+<td align="left">只显示开放端口</td>
+</tr>
+</tbody>
+</table>
+</div></div></div><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="组合示例"><a aria-hidden="true" tabindex="-1" href="#组合示例"><span class="icon icon-link"></span></a>组合示例</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token parameter variable">-sS</span> <span class="token parameter variable">-sV</span> <span class="token parameter variable">-O</span> <span class="token parameter variable">-oA</span> scan <span class="token number">192.168</span>.1.1
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="常用示例"><a aria-hidden="true" tabindex="-1" href="#常用示例"><span class="icon icon-link"></span></a>常用示例</h2><div class="wrap-body">
+<!--rehype:body-class=cols-3-->
+</div></div><div class="h2wrap-body cols-3"><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="全面扫描"><a aria-hidden="true" tabindex="-1" href="#全面扫描"><span class="icon icon-link"></span></a>全面扫描</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token parameter variable">-A</span> <span class="token parameter variable">-T4</span> <span class="token number">192.168</span>.1.1
+</span></code></pre>
+<p>等价于 <code>-sV -sC -O --traceroute</code></p>
+</div></div></div><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="全端口快速扫描"><a aria-hidden="true" tabindex="-1" href="#全端口快速扫描"><span class="icon icon-link"></span></a>全端口快速扫描</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap -p- --min-rate <span class="token number">1000</span> <span class="token number">192.168</span>.1.1
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-1"><div class="wrap-header h3wrap"><h3 id="扫描整个网段"><a aria-hidden="true" tabindex="-1" href="#扫描整个网段"><span class="icon icon-link"></span></a>扫描整个网段</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-1-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ nmap <span class="token parameter variable">-sS</span> <span class="token parameter variable">-sV</span> <span class="token number">192.168</span>.1.0/24
+</span></code></pre>
+</div></div></div></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
