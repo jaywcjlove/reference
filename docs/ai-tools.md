@@ -114,6 +114,7 @@ AI 工具 备忘清单
 | Pika | 视频生成、特效与短片创作 | [Pika](https://pika.art/) |
 | ElevenLabs | 文本转语音、语音克隆、语音转文本 | [ElevenLabs Docs](https://elevenlabs.io/docs/overview/intro) |
 | Suno | 音乐生成、歌曲创作、版权说明 | [Suno Help](https://help.suno.com/)、[Rights & Ownership](https://help.suno.com/en/categories/550145-rights-ownership) |
+| SpokesX | AI 口播视频生成、可复用虚拟演员、品牌营销工作台 | [SpokesX](https://www.spokesx.com/)、[Docs](https://www.spokesx.com/docs)、[Free Tools](https://www.spokesx.com/tools) |
 <!--rehype:className=left-align show-header-->
 
 本地模型与私有化
@@ -221,3 +222,4 @@ AI 工具 备忘清单
 - Ollama: [Docs](https://docs.ollama.com/api/introduction)
 - LM Studio: [Docs](https://lmstudio.ai/docs/app)、[Developer Docs](https://lmstudio.ai/docs/developer)
 - Notion: [Notion AI](https://www.notion.com/product/ai)、[Help](https://www.notion.com/help/category/notion-ai)
+- SpokesX: [SpokesX](https://www.spokesx.com/)、[Docs](https://www.spokesx.com/docs)、[Free Tools](https://www.spokesx.com/tools)
