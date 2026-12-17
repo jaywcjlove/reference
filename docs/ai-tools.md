@@ -112,6 +112,7 @@ AI 工具 备忘清单
 | Runway | 视频生成、视频编辑、创意工作流 | [Runway Help](https://help.runwayml.com/hc/en-us)、[Runway Academy](https://academy.runwayml.com/) |
 | Luma Dream Machine | 视频生成、图像转视频、API 调用 | [Luma Docs](https://docs.lumalabs.ai/docs/welcome)、[Dream Machine](https://lumalabs.ai/app) |
 | Pika | 视频生成、特效与短片创作 | [Pika](https://pika.art/) |
+| Magic Hour | 浏览器端 AI 视频、图像、配音创作与开发者 API | [Magic Hour](https://magichour.ai/)、[API Docs](https://docs.magichour.ai/) |
 | ElevenLabs | 文本转语音、语音克隆、语音转文本 | [ElevenLabs Docs](https://elevenlabs.io/docs/overview/intro) |
 | Suno | 音乐生成、歌曲创作、版权说明 | [Suno Help](https://help.suno.com/)、[Rights & Ownership](https://help.suno.com/en/categories/550145-rights-ownership) |
 <!--rehype:className=left-align show-header-->
@@ -216,6 +217,7 @@ AI 工具 备忘清单
 - Canva: [Canva AI](https://www.canva.com/canva-ai/)、[Magic Studio Safety](https://www.canva.com/help/using-magic-studio-safely-and-legally/)
 - Luma: [Docs](https://docs.lumalabs.ai/docs/welcome)、[API](https://docs.lumalabs.ai/docs/api)
 - Pika: [Pika](https://pika.art/)
+- Magic Hour: [Magic Hour](https://magichour.ai/)、[API Docs](https://docs.magichour.ai/)
 - ElevenLabs: [Docs](https://elevenlabs.io/docs/overview/intro)
 - Suno: [Help](https://help.suno.com/)、[Rights & Ownership](https://help.suno.com/en/categories/550145-rights-ownership)
 - Ollama: [Docs](https://docs.ollama.com/api/introduction)
