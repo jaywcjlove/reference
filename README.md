@@ -300,6 +300,7 @@ Quick Reference
 [Screen](./docs/screen.md)<!--rehype:style=background:rgb(99 99 99);-->
 [Sysdig](./docs/sysdig.md)<!--rehype:style=background:rgb(1 171 199);-->
 [Tmux](./docs/tmux.md)<!--rehype:style=background:rgb(99 99 99);-->
+[Taskfile](./docs/taskfile.md)<!--rehype:style=background:rgb(41 190 176);-->
 [Taskset](./docs/taskset.md)<!--rehype:style=background:rgb(99 99 99);-->
 [tar](./docs/tar.md)<!--rehype:style=background:rgb(215 89 62);&class=tag&data-lang=解压缩-->
 [7zip](./docs/7zip.md)<!--rehype:style=background:rgb(99 99 99);&class=tag&data-lang=解压缩-->
