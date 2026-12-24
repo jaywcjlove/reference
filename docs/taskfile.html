@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Taskfile 备忘清单
+ &#x26;  taskfile cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="Task 是用 Go 编写的任务运行器 / 构建工具，使用 YAML 格式的 Taskfile.yml 描述任务，可作为 make 的跨平台替代品。本清单基于 Task v3
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="taskfile,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/taskfile.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="taskfile-备忘清单"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="1em" width="1em">
+  <path d="M107.946667 838.4l57.173333 23.893333v-385.28l-103.68 250.026667c-17.493333 43.52 3.413333 93.44 46.506667 111.36z m832-157.866667L728.32 169.813333a85.888 85.888 0 0 0-77.226667-52.48c-11.093333 0-22.613333 1.706667-33.706666 6.4L302.933333 253.866667a85.290667 85.290667 0 0 0-46.08 110.933333l211.626667 510.72a85.248 85.248 0 0 0 110.933333 46.08l314.026667-130.133333a85.077333 85.077333 0 0 0 46.506667-110.933334zM336.213333 373.333333c-23.466667 0-42.666667-19.2-42.666666-42.666666s19.2-42.666667 42.666666-42.666667 42.666667 19.2 42.666667 42.666667-19.2 42.666667-42.666667 42.666666z m-85.333333 469.333334c0 46.933333 38.4 85.333333 85.333333 85.333333h61.866667l-147.2-355.84v270.506667z"></path>
+</svg><a aria-hidden="true" tabindex="-1" href="#taskfile-备忘清单"><span class="icon icon-link"></span></a>Taskfile 备忘清单</h1><div class="wrap-body">
+<p><a href="https://taskfile.dev">Task</a> 是用 Go 编写的任务运行器 / 构建工具，使用 YAML 格式的 <code>Taskfile.yml</code> 描述任务，可作为 <code>make</code> 的跨平台替代品。本清单基于 Task v3</p>
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#安装">安装</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#第一个-taskfile">第一个 Taskfile</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#运行任务">运行任务</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#任务的简写">任务的简写</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#完整的任务">完整的任务</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#命令行选项">命令行选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#常用选项">常用选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#更多选项">更多选项</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#变量">变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#定义变量">定义变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#默认值与传参">默认值与传参</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#必需变量">必需变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#环境变量">环境变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#转发命令行参数">转发命令行参数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#特殊变量">特殊变量</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#依赖与调用">依赖与调用</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#依赖任务">依赖任务</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#顺序调用任务">顺序调用任务</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#清理-defer">清理 defer</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#包含其他-taskfile">包含其他 Taskfile</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#只运行一次">只运行一次</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#避免重复工作">避免重复工作</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#根据源文件判断">根据源文件判断</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#比较方式-method">比较方式 method</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#用命令判断-status">用命令判断 status</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#前置条件-preconditions">前置条件 preconditions</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#条件执行-if">条件执行 if</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#监视文件">监视文件</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#循环">循环</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#遍历列表">遍历列表</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#遍历变量">遍历变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#遍历源文件">遍历源文件</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#矩阵">矩阵</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#循环调用任务">循环调用任务</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#通配符任务名">通配符任务名</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#命令与输出">命令与输出</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#命令选项">命令选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#多行命令">多行命令</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#输出样式">输出样式</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#shell-选项">Shell 选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#模板语法">模板语法</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#另见">另见</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="安装"><a aria-hidden="true" tabindex="-1" href="#安装"><span class="icon icon-link"></span></a>安装</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># macOS / Linux (Homebrew)</span>
+</span><span class="code-line">$ brew <span class="token function">install</span> go-task
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># Windows</span>
+</span><span class="code-line">$ winget <span class="token function">install</span> Task.Task
+</span><span class="code-line">$ scoop <span class="token function">install</span> task
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># npm</span>
+</span><span class="code-line">$ <span class="token function">npm</span> <span class="token function">install</span> <span class="token parameter variable">-g</span> @go-task/cli
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># Go</span>
+</span><span class="code-line">$ go <span class="token function">install</span> github.com/go-task/task/v3/cmd/task@latest
+</span></code></pre>
+<p>查看版本</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ task <span class="token parameter variable">--version</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="第一个-taskfile"><a aria-hidden="true" tabindex="-1" href="#第一个-taskfile"><span class="icon icon-link"></span></a>第一个 Taskfile</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">vars</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">GREETING</span><span class="token punctuation">:</span> Hello<span class="token punctuation">,</span> World<span class="token tag">!</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">default</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">desc</span><span class="token punctuation">:</span> 打印问候语
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>.GREETING<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span><span class="code-line">    <span class="token key atrule">silent</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+</span></code></pre>
+<p><code>task --init</code> 可在当前目录生成 <code>Taskfile.yml</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="运行任务"><a aria-hidden="true" tabindex="-1" href="#运行任务"><span class="icon icon-link"></span></a>运行任务</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ task            <span class="token comment"># 运行 default</span>
+</span><span class="code-line">$ task build      <span class="token comment"># 运行 build</span>
+</span><span class="code-line">$ task lint <span class="token builtin class-name">test</span>  <span class="token comment"># 依次运行</span>
+</span><span class="code-line">$ task <span class="token parameter variable">-p</span> a b     <span class="token comment"># 并行运行</span>
+</span><span class="code-line"><span class="token comment"># 传入变量</span>
+</span><span class="code-line">$ task build <span class="token assign-left variable">ENV</span><span class="token operator">=</span>prod
+</span><span class="code-line"><span class="token comment"># 传入 CLI_ARGS</span>
+</span><span class="code-line">$ task <span class="token builtin class-name">test</span> -- <span class="token parameter variable">-v</span> <span class="token parameter variable">-race</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="任务的简写"><a aria-hidden="true" tabindex="-1" href="#任务的简写"><span class="icon icon-link"></span></a>任务的简写</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token comment"># 单条命令</span>
+</span><span class="code-line">  <span class="token key atrule">hello</span><span class="token punctuation">:</span> echo "Hello"
+</span><span class="code-line">  <span class="token comment"># 命令数组</span>
+</span><span class="code-line">  <span class="token key atrule">build</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token punctuation">-</span> go mod tidy
+</span><span class="code-line">    <span class="token punctuation">-</span> go build ./<span class="token punctuation">...</span>
+</span><span class="code-line">  <span class="token comment"># cmd 简写</span>
+</span><span class="code-line">  <span class="token key atrule">test</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmd</span><span class="token punctuation">:</span> go test ./<span class="token punctuation">...</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="完整的任务"><a aria-hidden="true" tabindex="-1" href="#完整的任务"><span class="icon icon-link"></span></a>完整的任务</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">deploy</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">desc</span><span class="token punctuation">:</span> 部署应用            <span class="token comment"># 显示在 task --list 中</span>
+</span><span class="code-line">    <span class="token key atrule">summary</span><span class="token punctuation">:</span> <span class="token punctuation">|</span>                <span class="token comment"># 显示在 task --summary deploy 中</span>
+</span><span class="code-line">      构建并部署到生产环境
+</span><span class="code-line">    <span class="token key atrule">aliases</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>d<span class="token punctuation">,</span> ship<span class="token punctuation">]</span>        <span class="token comment"># 别名</span>
+</span><span class="code-line">    <span class="token key atrule">dir</span><span class="token punctuation">:</span> ./app                <span class="token comment"># 工作目录</span>
+</span><span class="code-line">    <span class="token key atrule">prompt</span><span class="token punctuation">:</span> 确定要部署吗？    <span class="token comment"># 执行前确认，-y 跳过</span>
+</span><span class="code-line">    <span class="token key atrule">deps</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>build<span class="token punctuation">]</span>             <span class="token comment"># 先运行的依赖</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> ./deploy.sh
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token key atrule">build</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">internal</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>            <span class="token comment"># 只能被其他任务调用</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> go build ./<span class="token punctuation">...</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="命令行选项"><a aria-hidden="true" tabindex="-1" href="#命令行选项"><span class="icon icon-link"></span></a>命令行选项</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="常用选项"><a aria-hidden="true" tabindex="-1" href="#常用选项"><span class="icon icon-link"></span></a>常用选项</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-l</code>, <code>--list</code></td>
+<td align="left">列出带有 <code>desc</code> 的任务</td>
+</tr>
+<tr>
+<td align="left"><code>-a</code>, <code>--list-all</code></td>
+<td align="left">列出所有任务</td>
+</tr>
+<tr>
+<td align="left"><code>--summary</code></td>
+<td align="left">显示任务的详细说明</td>
+</tr>
+<tr>
+<td align="left"><code>-i</code>, <code>--init</code></td>
+<td align="left">创建新的 <code>Taskfile.yml</code></td>
+</tr>
+<tr>
+<td align="left"><code>-t</code>, <code>--taskfile</code></td>
+<td align="left">指定要运行的 Taskfile</td>
+</tr>
+<tr>
+<td align="left"><code>-d</code>, <code>--dir</code></td>
+<td align="left">指定执行目录</td>
+</tr>
+<tr>
+<td align="left"><code>-g</code>, <code>--global</code></td>
+<td align="left">运行 <code>$HOME</code> 下的全局 Taskfile</td>
+</tr>
+<tr>
+<td align="left"><code>-f</code>, <code>--force</code></td>
+<td align="left">即使任务已是最新也强制执行</td>
+</tr>
+<tr>
+<td align="left"><code>-n</code>, <code>--dry</code></td>
+<td align="left">只打印将要执行的任务，不执行</td>
+</tr>
+<tr>
+<td align="left"><code>-w</code>, <code>--watch</code></td>
+<td align="left">监视文件变化并重新运行</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="更多选项"><a aria-hidden="true" tabindex="-1" href="#更多选项"><span class="icon icon-link"></span></a>更多选项</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-p</code>, <code>--parallel</code></td>
+<td align="left">并行执行多个任务</td>
+</tr>
+<tr>
+<td align="left"><code>-C</code>, <code>--concurrency</code></td>
+<td align="left">限制并发数</td>
+</tr>
+<tr>
+<td align="left"><code>-F</code>, <code>--failfast</code></td>
+<td align="left">并行时一个失败即全部停止</td>
+</tr>
+<tr>
+<td align="left"><code>-s</code>, <code>--silent</code></td>
+<td align="left">不回显命令</td>
+</tr>
+<tr>
+<td align="left"><code>-v</code>, <code>--verbose</code></td>
+<td align="left">详细输出</td>
+</tr>
+<tr>
+<td align="left"><code>-o</code>, <code>--output</code></td>
+<td align="left">输出样式</td>
+</tr>
+<tr>
+<td align="left"><code>-x</code>, <code>--exit-code</code></td>
+<td align="left">透传命令的退出码</td>
+</tr>
+<tr>
+<td align="left"><code>-y</code>, <code>--yes</code></td>
+<td align="left">对所有提示回答 yes</td>
+</tr>
+<tr>
+<td align="left"><code>--status</code></td>
+<td align="left">任务不是最新时返回非零</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="变量"><a aria-hidden="true" tabindex="-1" href="#变量"><span class="icon icon-link"></span></a>变量</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="定义变量"><a aria-hidden="true" tabindex="-1" href="#定义变量"><span class="icon icon-link"></span></a>定义变量</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">vars</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">APP</span><span class="token punctuation">:</span> myapp
+</span><span class="code-line">  <span class="token key atrule">PORT</span><span class="token punctuation">:</span> <span class="token number">8080</span>
+</span><span class="code-line">  <span class="token key atrule">DEBUG</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+</span><span class="code-line">  <span class="token key atrule">FEATURES</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>auth<span class="token punctuation">,</span> logging<span class="token punctuation">]</span>
+</span><span class="code-line">  <span class="token comment"># 动态变量：取命令的输出</span>
+</span><span class="code-line">  <span class="token key atrule">COMMIT</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">sh</span><span class="token punctuation">:</span> git rev<span class="token punctuation">-</span>parse <span class="token punctuation">-</span><span class="token punctuation">-</span>short HEAD
+</span><span class="code-line">  <span class="token comment"># 引用：保留原有类型</span>
+</span><span class="code-line">  <span class="token key atrule">ENABLED</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">ref</span><span class="token punctuation">:</span> .FEATURES
+</span><span class="code-line">  <span class="token comment"># 映射</span>
+</span><span class="code-line">  <span class="token key atrule">DB</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">map</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">host</span><span class="token punctuation">:</span> localhost
+</span><span class="code-line">      <span class="token key atrule">port</span><span class="token punctuation">:</span> <span class="token number">5432</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">info</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">vars</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">NAME</span><span class="token punctuation">:</span> <span class="token string">'{{.APP}}-{{.COMMIT}}'</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>.NAME<span class="token punctuation">}</span><span class="token punctuation">}</span> <span class="token punctuation">{</span><span class="token punctuation">{</span>.DB.host<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>index .ENABLED 0<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="默认值与传参"><a aria-hidden="true" tabindex="-1" href="#默认值与传参"><span class="icon icon-link"></span></a>默认值与传参</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">greet</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">vars</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">NAME</span><span class="token punctuation">:</span> <span class="token string">'{{.NAME | default "World"}}'</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "Hello <span class="token punctuation">{</span><span class="token punctuation">{</span>.NAME<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span><span class="code-line">  <span class="token key atrule">greet-bob</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">task</span><span class="token punctuation">:</span> greet
+</span><span class="code-line">        <span class="token key atrule">vars</span><span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token key atrule">NAME</span><span class="token punctuation">:</span> Bob <span class="token punctuation">}</span>
+</span></code></pre>
+<p><code>task greet NAME=Alice</code> 输出 <code>Hello Alice</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="必需变量"><a aria-hidden="true" tabindex="-1" href="#必需变量"><span class="icon icon-link"></span></a>必需变量</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">deploy</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">requires</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">vars</span><span class="token punctuation">:</span>
+</span><span class="code-line">        <span class="token punctuation">-</span> VERSION
+</span><span class="code-line">        <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> ENV
+</span><span class="code-line">          <span class="token key atrule">enum</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>dev<span class="token punctuation">,</span> staging<span class="token punctuation">,</span> prod<span class="token punctuation">]</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> ./deploy.sh <span class="token punctuation">{</span><span class="token punctuation">{</span>.ENV<span class="token punctuation">}</span><span class="token punctuation">}</span> <span class="token punctuation">{</span><span class="token punctuation">{</span>.VERSION<span class="token punctuation">}</span><span class="token punctuation">}</span>
+</span></code></pre>
+<p>缺少变量或取值不在 <code>enum</code> 中时任务会失败</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="环境变量"><a aria-hidden="true" tabindex="-1" href="#环境变量"><span class="icon icon-link"></span></a>环境变量</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 排在前面的文件优先</span>
+</span><span class="code-line"><span class="token key atrule">dotenv</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">'.env.local'</span><span class="token punctuation">,</span> <span class="token string">'.env'</span><span class="token punctuation">]</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">env</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">NODE_ENV</span><span class="token punctuation">:</span> development
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">start</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">env</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">PORT</span><span class="token punctuation">:</span> <span class="token number">3000</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "$NODE_ENV $PORT"
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="转发命令行参数"><a aria-hidden="true" tabindex="-1" href="#转发命令行参数"><span class="icon icon-link"></span></a>转发命令行参数</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">test</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> go test <span class="token punctuation">{</span><span class="token punctuation">{</span>.CLI_ARGS<span class="token punctuation">}</span><span class="token punctuation">}</span> ./<span class="token punctuation">...</span>
+</span></code></pre>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ task <span class="token builtin class-name">test</span> -- <span class="token parameter variable">-v</span> <span class="token parameter variable">-race</span>
+</span><span class="code-line"><span class="token comment"># 执行 go test -v -race ./...</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="特殊变量"><a aria-hidden="true" tabindex="-1" href="#特殊变量"><span class="icon icon-link"></span></a>特殊变量</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">变量</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>CLI_ARGS</code></td>
+<td align="left"><code>--</code> 之后的所有参数</td>
+</tr>
+<tr>
+<td align="left"><code>TASK</code></td>
+<td align="left">当前任务名</td>
+</tr>
+<tr>
+<td align="left"><code>ROOT_DIR</code></td>
+<td align="left">根 Taskfile 所在目录</td>
+</tr>
+<tr>
+<td align="left"><code>TASKFILE_DIR</code></td>
+<td align="left">当前 Taskfile 所在目录</td>
+</tr>
+<tr>
+<td align="left"><code>USER_WORKING_DIR</code></td>
+<td align="left">调用 <code>task</code> 时的目录</td>
+</tr>
+<tr>
+<td align="left"><code>ITEM</code></td>
+<td align="left"><code>for</code> 循环的当前值</td>
+</tr>
+<tr>
+<td align="left"><code>EXIT_CODE</code></td>
+<td align="left">失败命令的退出码(仅 <code>defer</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>CHECKSUM</code></td>
+<td align="left"><code>sources</code> 的校验和(仅 <code>status</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>TASK_VERSION</code></td>
+<td align="left">Task 的版本</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="依赖与调用"><a aria-hidden="true" tabindex="-1" href="#依赖与调用"><span class="icon icon-link"></span></a>依赖与调用</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="依赖任务"><a aria-hidden="true" tabindex="-1" href="#依赖任务"><span class="icon icon-link"></span></a>依赖任务</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">build</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">deps</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>js<span class="token punctuation">,</span> css<span class="token punctuation">]</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "构建完成"
+</span><span class="code-line">  <span class="token key atrule">js</span><span class="token punctuation">:</span> echo "js"
+</span><span class="code-line">  <span class="token key atrule">css</span><span class="token punctuation">:</span> echo "css"
+</span></code></pre>
+<p><code>deps</code> 中的任务<strong>并行</strong>运行，彼此不应相互依赖</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="顺序调用任务"><a aria-hidden="true" tabindex="-1" href="#顺序调用任务"><span class="icon icon-link"></span></a>顺序调用任务</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">release</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">task</span><span class="token punctuation">:</span> test
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">task</span><span class="token punctuation">:</span> build
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "发布"
+</span><span class="code-line">  <span class="token key atrule">test</span><span class="token punctuation">:</span> echo "test"
+</span><span class="code-line">  <span class="token key atrule">build</span><span class="token punctuation">:</span> echo "build"
+</span></code></pre>
+<p>需要保证顺序时，在 <code>cmds</code> 中使用 <code>task</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="清理-defer"><a aria-hidden="true" tabindex="-1" href="#清理-defer"><span class="icon icon-link"></span></a>清理 defer</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">work</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> mkdir <span class="token punctuation">-</span>p tmp
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">defer</span><span class="token punctuation">:</span> rm <span class="token punctuation">-</span>rf tmp
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "使用 tmp 目录"
+</span></code></pre>
+<p>无论后续命令是否成功，<code>defer</code> 都会在任务结束时执行</p>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="包含其他-taskfile"><a aria-hidden="true" tabindex="-1" href="#包含其他-taskfile"><span class="icon icon-link"></span></a>包含其他 Taskfile</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="wrap-text"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">includes</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">docs</span><span class="token punctuation">:</span> ./docs              <span class="token comment"># task docs:build</span>
+</span><span class="code-line">  <span class="token key atrule">api</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">taskfile</span><span class="token punctuation">:</span> ./api/Taskfile.yml
+</span><span class="code-line">    <span class="token key atrule">dir</span><span class="token punctuation">:</span> ./api              <span class="token comment"># 被包含任务的工作目录</span>
+</span><span class="code-line">    <span class="token key atrule">aliases</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>backend<span class="token punctuation">]</span>      <span class="token comment"># 命名空间别名</span>
+</span><span class="code-line">    <span class="token key atrule">vars</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">PORT</span><span class="token punctuation">:</span> <span class="token number">8080</span>
+</span><span class="code-line">  <span class="token key atrule">local</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">taskfile</span><span class="token punctuation">:</span> ./Taskfile.local.yml
+</span><span class="code-line">    <span class="token key atrule">optional</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>          <span class="token comment"># 文件不存在时不报错</span>
+</span><span class="code-line">  <span class="token key atrule">common</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">taskfile</span><span class="token punctuation">:</span> ./common.yml
+</span><span class="code-line">    <span class="token key atrule">flatten</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>           <span class="token comment"># 不使用命名空间前缀</span>
+</span><span class="code-line">    <span class="token key atrule">excludes</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>internal<span class="token punctuation">]</span>    <span class="token comment"># 排除的任务</span>
+</span></code></pre>
+<!--rehype:className=wrap-text-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="只运行一次"><a aria-hidden="true" tabindex="-1" href="#只运行一次"><span class="icon icon-link"></span></a>只运行一次</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">all</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">deps</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>a<span class="token punctuation">,</span> b<span class="token punctuation">]</span>
+</span><span class="code-line">  <span class="token key atrule">a</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">deps</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>setup<span class="token punctuation">]</span>
+</span><span class="code-line">  <span class="token key atrule">b</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">deps</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>setup<span class="token punctuation">]</span>
+</span><span class="code-line">  <span class="token key atrule">setup</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">run</span><span class="token punctuation">:</span> once
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "只执行一次"
+</span></code></pre>
+<p><code>run</code> 可选 <code>always</code>(默认)、<code>once</code>、<code>when_changed</code></p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="避免重复工作"><a aria-hidden="true" tabindex="-1" href="#避免重复工作"><span class="icon icon-link"></span></a>避免重复工作</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="根据源文件判断"><a aria-hidden="true" tabindex="-1" href="#根据源文件判断"><span class="icon icon-link"></span></a>根据源文件判断</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">build</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">sources</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token string">'**/*.go'</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">exclude</span><span class="token punctuation">:</span> <span class="token string">'**/*_test.go'</span>
+</span><span class="code-line">    <span class="token key atrule">generates</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> ./app
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> go build <span class="token punctuation">-</span>o app .
+</span></code></pre>
+<p><code>sources</code> 未变化时跳过任务</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="比较方式-method"><a aria-hidden="true" tabindex="-1" href="#比较方式-method"><span class="icon icon-link"></span></a>比较方式 method</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">值</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>checksum</code></td>
+<td align="left">比较文件内容(默认)</td>
+</tr>
+<tr>
+<td align="left"><code>timestamp</code></td>
+<td align="left">比较修改时间</td>
+</tr>
+<tr>
+<td align="left"><code>none</code></td>
+<td align="left">不检查，始终运行</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p>校验和保存在 <code>.task</code> 目录，应加入 <code>.gitignore</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="用命令判断-status"><a aria-hidden="true" tabindex="-1" href="#用命令判断-status"><span class="icon icon-link"></span></a>用命令判断 status</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">install</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">status</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> test <span class="token punctuation">-</span>d node_modules
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> npm install
+</span></code></pre>
+<p>所有 <code>status</code> 命令都返回 0 时跳过任务</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="前置条件-preconditions"><a aria-hidden="true" tabindex="-1" href="#前置条件-preconditions"><span class="icon icon-link"></span></a>前置条件 preconditions</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">deploy</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">preconditions</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> test <span class="token punctuation">-</span>f app
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">sh</span><span class="token punctuation">:</span> test <span class="token punctuation">-</span>n "$API_KEY"
+</span><span class="code-line">        <span class="token key atrule">msg</span><span class="token punctuation">:</span> 需要设置 API_KEY
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> ./deploy.sh
+</span></code></pre>
+<p>条件不满足时任务<strong>失败</strong></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="条件执行-if"><a aria-hidden="true" tabindex="-1" href="#条件执行-if"><span class="icon icon-link"></span></a>条件执行 if</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">build</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">cmd</span><span class="token punctuation">:</span> echo "仅在 CI 中"
+</span><span class="code-line">        <span class="token key atrule">if</span><span class="token punctuation">:</span> <span class="token string">'[ "$CI" = "true" ]'</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">cmd</span><span class="token punctuation">:</span> echo "生产环境"
+</span><span class="code-line">        <span class="token key atrule">if</span><span class="token punctuation">:</span> <span class="token string">'{{eq .ENV "prod"}}'</span>
+</span></code></pre>
+<p>条件不满足时<strong>跳过</strong>，不会失败</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="监视文件"><a aria-hidden="true" tabindex="-1" href="#监视文件"><span class="icon icon-link"></span></a>监视文件</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">interval</span><span class="token punctuation">:</span> 500ms
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">dev</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">watch</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+</span><span class="code-line">    <span class="token key atrule">sources</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">'src/**/*'</span><span class="token punctuation">]</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> npm run build
+</span></code></pre>
+<p>也可以使用 <code>task --watch build</code></p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="循环"><a aria-hidden="true" tabindex="-1" href="#循环"><span class="icon icon-link"></span></a>循环</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="遍历列表"><a aria-hidden="true" tabindex="-1" href="#遍历列表"><span class="icon icon-link"></span></a>遍历列表</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">greet</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">for</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>alice<span class="token punctuation">,</span> bob<span class="token punctuation">]</span>
+</span><span class="code-line">        <span class="token key atrule">cmd</span><span class="token punctuation">:</span> echo "Hello <span class="token punctuation">{</span><span class="token punctuation">{</span>.ITEM<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="遍历变量"><a aria-hidden="true" tabindex="-1" href="#遍历变量"><span class="icon icon-link"></span></a>遍历变量</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">each</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">vars</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">ITEMS</span><span class="token punctuation">:</span> a<span class="token punctuation">,</span>b<span class="token punctuation">,</span>c
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">for</span><span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token key atrule">var</span><span class="token punctuation">:</span> ITEMS<span class="token punctuation">,</span> <span class="token key atrule">split</span><span class="token punctuation">:</span> <span class="token string">','</span><span class="token punctuation">,</span> <span class="token key atrule">as</span><span class="token punctuation">:</span> X <span class="token punctuation">}</span>
+</span><span class="code-line">        <span class="token key atrule">cmd</span><span class="token punctuation">:</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>.X<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span></code></pre>
+<p>省略 <code>split</code> 时按空白分割</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="遍历源文件"><a aria-hidden="true" tabindex="-1" href="#遍历源文件"><span class="icon icon-link"></span></a>遍历源文件</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">count</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">sources</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">'*.md'</span><span class="token punctuation">]</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">for</span><span class="token punctuation">:</span> sources
+</span><span class="code-line">        <span class="token key atrule">cmd</span><span class="token punctuation">:</span> wc <span class="token punctuation">-</span>l <span class="token punctuation">{</span><span class="token punctuation">{</span>.ITEM<span class="token punctuation">}</span><span class="token punctuation">}</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="矩阵"><a aria-hidden="true" tabindex="-1" href="#矩阵"><span class="icon icon-link"></span></a>矩阵</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">matrix</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">for</span><span class="token punctuation">:</span>
+</span><span class="code-line">          <span class="token key atrule">matrix</span><span class="token punctuation">:</span>
+</span><span class="code-line">            <span class="token key atrule">OS</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>linux<span class="token punctuation">,</span> darwin<span class="token punctuation">]</span>
+</span><span class="code-line">            <span class="token key atrule">ARCH</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>amd64<span class="token punctuation">,</span> arm64<span class="token punctuation">]</span>
+</span><span class="code-line">        <span class="token key atrule">cmd</span><span class="token punctuation">:</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>.ITEM.OS<span class="token punctuation">}</span><span class="token punctuation">}</span>/<span class="token punctuation">{</span><span class="token punctuation">{</span>.ITEM.ARCH<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="循环调用任务"><a aria-hidden="true" tabindex="-1" href="#循环调用任务"><span class="icon icon-link"></span></a>循环调用任务</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">all</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">deps</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">for</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>web<span class="token punctuation">,</span> api<span class="token punctuation">]</span>
+</span><span class="code-line">        <span class="token key atrule">task</span><span class="token punctuation">:</span> build
+</span><span class="code-line">        <span class="token key atrule">vars</span><span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token key atrule">NAME</span><span class="token punctuation">:</span> <span class="token string">'{{.ITEM}}'</span> <span class="token punctuation">}</span>
+</span><span class="code-line">  <span class="token key atrule">build</span><span class="token punctuation">:</span> echo "build <span class="token punctuation">{</span><span class="token punctuation">{</span>.NAME<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="通配符任务名"><a aria-hidden="true" tabindex="-1" href="#通配符任务名"><span class="icon icon-link"></span></a>通配符任务名</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">start:*</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">vars</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">SERVICE</span><span class="token punctuation">:</span> <span class="token string">'{{index .MATCH 0}}'</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "启动 <span class="token punctuation">{</span><span class="token punctuation">{</span>.SERVICE<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span></code></pre>
+<p><code>task start:web</code> 输出 <code>启动 web</code></p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="命令与输出"><a aria-hidden="true" tabindex="-1" href="#命令与输出"><span class="icon icon-link"></span></a>命令与输出</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="命令选项"><a aria-hidden="true" tabindex="-1" href="#命令选项"><span class="icon icon-link"></span></a>命令选项</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">demo</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">cmd</span><span class="token punctuation">:</span> echo "不回显命令"
+</span><span class="code-line">        <span class="token key atrule">silent</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">cmd</span><span class="token punctuation">:</span> exit 1
+</span><span class="code-line">        <span class="token key atrule">ignore_error</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">cmd</span><span class="token punctuation">:</span> echo "仅 Linux 和 macOS"
+</span><span class="code-line">        <span class="token key atrule">platforms</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>linux<span class="token punctuation">,</span> darwin<span class="token punctuation">]</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="多行命令"><a aria-hidden="true" tabindex="-1" href="#多行命令"><span class="icon icon-link"></span></a>多行命令</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">multi</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token punctuation">|</span><span class="token scalar string">
+</span></span><span class="code-line"><span class="token scalar string">        name=task
+</span></span><span class="code-line"><span class="token scalar string">        echo "hello $name"</span>
+</span></code></pre>
+<p>每条命令在独立的 shell 中运行，需要共享 shell 变量时写在同一条命令里</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="输出样式"><a aria-hidden="true" tabindex="-1" href="#输出样式"><span class="icon icon-link"></span></a>输出样式</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">output</span><span class="token punctuation">:</span> prefixed
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">print</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">prefix</span><span class="token punctuation">:</span> <span class="token string">'print-{{.TEXT}}'</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>.TEXT<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span></code></pre>
+<p><code>output</code> 可选 <code>interleaved</code>(默认)、<code>group</code>、<code>prefixed</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="shell-选项"><a aria-hidden="true" tabindex="-1" href="#shell-选项"><span class="icon icon-link"></span></a>Shell 选项</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">set</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>errexit<span class="token punctuation">,</span> nounset<span class="token punctuation">,</span> pipefail<span class="token punctuation">]</span>
+</span><span class="code-line"><span class="token key atrule">shopt</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>globstar<span class="token punctuation">]</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">list</span><span class="token punctuation">:</span> ls <span class="token important">**/*.go</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="模板语法"><a aria-hidden="true" tabindex="-1" href="#模板语法"><span class="icon icon-link"></span></a>模板语法</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">'3'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">tpl</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">vars</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">NAME</span><span class="token punctuation">:</span> task
+</span><span class="code-line">      <span class="token key atrule">LIST</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">]</span>
+</span><span class="code-line">    <span class="token key atrule">cmds</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>.NAME <span class="token punctuation">|</span> upper<span class="token punctuation">}</span><span class="token punctuation">}</span>"              <span class="token comment"># TASK</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>.LIST <span class="token punctuation">|</span> join "<span class="token punctuation">-</span><span class="token string">"}}"</span>           <span class="token comment"># a-b-c</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>len .LIST<span class="token punctuation">}</span><span class="token punctuation">}</span>"                  <span class="token comment"># 3</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>if eq OS "windows"<span class="token punctuation">}</span><span class="token punctuation">}</span>win<span class="token punctuation">{</span><span class="token punctuation">{</span>else<span class="token punctuation">}</span><span class="token punctuation">}</span>unix<span class="token punctuation">{</span><span class="token punctuation">{</span>end<span class="token punctuation">}</span><span class="token punctuation">}</span>"
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>OS<span class="token punctuation">}</span><span class="token punctuation">}</span>/<span class="token punctuation">{</span><span class="token punctuation">{</span>ARCH<span class="token punctuation">}</span><span class="token punctuation">}</span>"                <span class="token comment"># 如 linux/amd64</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> echo "<span class="token punctuation">{</span><span class="token punctuation">{</span>range .LIST<span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">[</span><span class="token punctuation">{</span><span class="token punctuation">{</span>.<span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">{</span><span class="token punctuation">{</span>end<span class="token punctuation">}</span><span class="token punctuation">}</span>"  <span class="token comment"># [a][b][c]</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-not-exist"><div class="wrap-header h2wrap"><h2 id="另见"><a aria-hidden="true" tabindex="-1" href="#另见"><span class="icon icon-link"></span></a>另见</h2><div class="wrap-body">
+<ul>
+<li><a href="https://taskfile.dev">Task 官网</a> <em>(taskfile.dev)</em></li>
+<li><a href="https://taskfile.dev/docs/reference/schema">Taskfile 结构参考</a> <em>(taskfile.dev)</em></li>
+<li><a href="https://github.com/go-task/task">Task 源码仓库</a> <em>(github.com)</em></li>
+<li><a href="./make.html">Make 备忘清单</a></li>
+<li><a href="./justfile.html">Justfile 备忘清单</a></li>
+</ul>
+</div></div><div class="h2wrap-body"></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
