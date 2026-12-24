@@ -150,6 +150,7 @@ Quick Reference
 [C 语言](./docs/c.md)<!--rehype:style=background:rgb(92 107 192);-->
 [C#](./docs/cs.md)<!--rehype:style=background:rgb(6 147 13);&class=contributing-->
 [C++](./docs/cpp.md)<!--rehype:style=background:rgb(6 147 13);&class=contributing-->
+[Common Lisp](./docs/common-lisp.md)<!--rehype:style=background:rgb(63 121 87);-->
 [Dart](./docs/dart.md)<!--rehype:style=background:rgb(64 196 255);-->
 [Elixir](./docs/elixir.md)<!--rehype:style=background:rgb(124 26 156);&class=contributing tag&data-lang=Elixir-->
 [Erlang](./docs/erlang.md)<!--rehype:style=background:rgb(206 55 97);&class=contributing-->
