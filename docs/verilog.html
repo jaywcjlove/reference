@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Verilog 备忘清单
+ &#x26;  verilog cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="Verilog 是一种硬件描述语言 (HDL)，用于数字电路的设计、仿真与综合。本清单基于 Verilog-2005，并包含 SystemVerilog 的常用扩展
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="verilog,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/verilog.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="verilog-备忘清单"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="1em" width="1em">
+  <path d="M107.946667 838.4l57.173333 23.893333v-385.28l-103.68 250.026667c-17.493333 43.52 3.413333 93.44 46.506667 111.36z m832-157.866667L728.32 169.813333a85.888 85.888 0 0 0-77.226667-52.48c-11.093333 0-22.613333 1.706667-33.706666 6.4L302.933333 253.866667a85.290667 85.290667 0 0 0-46.08 110.933333l211.626667 510.72a85.248 85.248 0 0 0 110.933333 46.08l314.026667-130.133333a85.077333 85.077333 0 0 0 46.506667-110.933334zM336.213333 373.333333c-23.466667 0-42.666667-19.2-42.666666-42.666666s19.2-42.666667 42.666666-42.666667 42.666667 19.2 42.666667 42.666667-19.2 42.666667-42.666667 42.666666z m-85.333333 469.333334c0 46.933333 38.4 85.333333 85.333333 85.333333h61.866667l-147.2-355.84v270.506667z"></path>
+</svg><a aria-hidden="true" tabindex="-1" href="#verilog-备忘清单"><span class="icon icon-link"></span></a>Verilog 备忘清单</h1><div class="wrap-body">
+<p><a href="https://ieeexplore.ieee.org/document/1620780">Verilog</a> 是一种硬件描述语言 (HDL)，用于数字电路的设计、仿真与综合。本清单基于 Verilog-2005，并包含 SystemVerilog 的常用扩展</p>
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#第一个模块">第一个模块</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#仿真运行">仿真运行</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#注释与标识符">注释与标识符</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#模块例化">模块例化</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#四值逻辑">四值逻辑</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#数据类型">数据类型</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#线网与变量">线网与变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#wire-与-reg">wire 与 reg</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#数字字面量">数字字面量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#数组与存储器">数组与存储器</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#参数">参数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#位选择">位选择</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#运算符">运算符</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#算术与移位">算术与移位</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#位运算与缩减">位运算与缩减</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#逻辑与比较">逻辑与比较</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#拼接与复制">拼接与复制</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#赋值与过程块">赋值与过程块</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#连续赋值">连续赋值</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#组合逻辑">组合逻辑</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#时序逻辑">时序逻辑</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#阻塞与非阻塞">阻塞与非阻塞</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#赋值规则">赋值规则</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#流程控制">流程控制</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#if--else">if / else</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#case">case</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#casez">casez</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#循环">循环</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#generate">generate</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#function">function</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#task">task</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#常用电路">常用电路</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#计数器">计数器</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#移位寄存器">移位寄存器</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#上升沿检测">上升沿检测</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#有限状态机">有限状态机</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#单端口-ram">单端口 RAM</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#两级同步器">两级同步器</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#测试平台">测试平台</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#完整示例">完整示例</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#延时与事件">延时与事件</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#系统任务">系统任务</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#格式化占位符">格式化占位符</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#编译指令">编译指令</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#systemverilog">SystemVerilog</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#logic-与专用过程块">logic 与专用过程块</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#枚举与结构体">枚举与结构体</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#package">package</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#循环与队列">循环与队列</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#断言">断言</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#接口">接口</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#常见错误">常见错误</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#意外的锁存器">意外的锁存器</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#位宽与符号">位宽与符号</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#另见">另见</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="第一个模块"><a aria-hidden="true" tabindex="-1" href="#第一个模块"><span class="icon icon-link"></span></a>第一个模块</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token comment">// 与门</span>
+</span><span class="code-line"><span class="token keyword">module</span> and_gate <span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token keyword">input</span>  <span class="token keyword">wire</span> a<span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">input</span>  <span class="token keyword">wire</span> b<span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">output</span> <span class="token keyword">wire</span> y
+</span><span class="code-line"><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">assign</span> y <span class="token operator">=</span> a <span class="token operator">&#x26;</span> b<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+<p>一个模块对应一块硬件，端口是它的引脚</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="仿真运行"><a aria-hidden="true" tabindex="-1" href="#仿真运行"><span class="icon icon-link"></span></a>仿真运行</h3><div class="wrap-body">
+<p>使用开源仿真器 <a href="https://steveicarus.github.io/iverilog/">Icarus Verilog</a></p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 安装</span>
+</span><span class="code-line">$ brew <span class="token function">install</span> icarus-verilog
+</span><span class="code-line">$ <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> iverilog
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 编译并运行</span>
+</span><span class="code-line">$ iverilog <span class="token parameter variable">-o</span> sim top.v tb.v
+</span><span class="code-line">$ vvp sim
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 启用 SystemVerilog</span>
+</span><span class="code-line">$ iverilog <span class="token parameter variable">-g2012</span> <span class="token parameter variable">-o</span> sim top.sv
+</span><span class="code-line"><span class="token comment"># 只检查语法</span>
+</span><span class="code-line">$ iverilog <span class="token parameter variable">-t</span> null top.v
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="注释与标识符"><a aria-hidden="true" tabindex="-1" href="#注释与标识符"><span class="icon icon-link"></span></a>注释与标识符</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token comment">// 单行注释</span>
+</span><span class="code-line"><span class="token comment">/* 多行
+</span></span><span class="code-line"><span class="token comment">   注释 */</span>
+</span><span class="code-line"><span class="token keyword">wire</span> data_valid<span class="token punctuation">;</span>  <span class="token comment">// 区分大小写</span>
+</span><span class="code-line"><span class="token keyword">wire</span> Data_Valid<span class="token punctuation">;</span>  <span class="token comment">// 另一个信号</span>
+</span><span class="code-line"><span class="token keyword">wire</span> \bus<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token punctuation">;</span>    <span class="token comment">// 转义标识符，以空格结尾</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="模块例化"><a aria-hidden="true" tabindex="-1" href="#模块例化"><span class="icon icon-link"></span></a>模块例化</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> half_adder <span class="token punctuation">(</span><span class="token keyword">input</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> <span class="token keyword">output</span> sum<span class="token punctuation">,</span> carry<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">assign</span> sum   <span class="token operator">=</span> a <span class="token operator">^</span> b<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">assign</span> carry <span class="token operator">=</span> a <span class="token operator">&#x26;</span> b<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">module</span> full_adder <span class="token punctuation">(</span><span class="token keyword">input</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> cin<span class="token punctuation">,</span> <span class="token keyword">output</span> sum<span class="token punctuation">,</span> cout<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">wire</span> s1<span class="token punctuation">,</span> c1<span class="token punctuation">,</span> c2<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token comment">// 按名称连接（推荐）</span>
+</span><span class="code-line">  half_adder u0 <span class="token punctuation">(</span><span class="token punctuation">.</span><span class="token function">a</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token function">b</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token function">sum</span><span class="token punctuation">(</span>s1<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token function">carry</span><span class="token punctuation">(</span>c1<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token comment">// 按位置连接</span>
+</span><span class="code-line">  half_adder u1 <span class="token punctuation">(</span>s1<span class="token punctuation">,</span> cin<span class="token punctuation">,</span> sum<span class="token punctuation">,</span> c2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">assign</span> cout <span class="token operator">=</span> c1 <span class="token operator">|</span> c2<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="四值逻辑"><a aria-hidden="true" tabindex="-1" href="#四值逻辑"><span class="icon icon-link"></span></a>四值逻辑</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">值</th>
+<th align="left">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>0</code></td>
+<td align="left">逻辑 0 / 假</td>
+</tr>
+<tr>
+<td align="left"><code>1</code></td>
+<td align="left">逻辑 1 / 真</td>
+</tr>
+<tr>
+<td align="left"><code>x</code></td>
+<td align="left">未知值</td>
+</tr>
+<tr>
+<td align="left"><code>z</code></td>
+<td align="left">高阻态</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+<p><code>reg</code> 未赋值前为 <code>x</code>，未驱动的 <code>wire</code> 为 <code>z</code></p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="数据类型"><a aria-hidden="true" tabindex="-1" href="#数据类型"><span class="icon icon-link"></span></a>数据类型</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="线网与变量"><a aria-hidden="true" tabindex="-1" href="#线网与变量"><span class="icon icon-link"></span></a>线网与变量</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">wire</span>       en<span class="token punctuation">;</span>       <span class="token comment">// 1 位线网</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> bus<span class="token punctuation">;</span>      <span class="token comment">// 8 位总线</span>
+</span><span class="code-line"><span class="token keyword">reg</span>        q<span class="token punctuation">;</span>        <span class="token comment">// 1 位变量</span>
+</span><span class="code-line"><span class="token keyword">reg</span>  <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> count<span class="token punctuation">;</span>    <span class="token comment">// 4 位变量</span>
+</span><span class="code-line"><span class="token keyword">reg</span> <span class="token keyword">signed</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> s<span class="token punctuation">;</span>  <span class="token comment">// 有符号数</span>
+</span><span class="code-line"><span class="token keyword">integer</span>    i<span class="token punctuation">;</span>        <span class="token comment">// 32 位有符号数</span>
+</span><span class="code-line"><span class="token keyword">real</span>       r<span class="token punctuation">;</span>        <span class="token comment">// 浮点数，不可综合</span>
+</span><span class="code-line"><span class="token keyword">time</span>       t<span class="token punctuation">;</span>        <span class="token comment">// 64 位，保存仿真时间</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="wire-与-reg"><a aria-hidden="true" tabindex="-1" href="#wire-与-reg"><span class="icon icon-link"></span></a>wire 与 reg</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">类型</th>
+<th align="left">赋值位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>wire</code></td>
+<td align="left"><code>assign</code> 或模块输出</td>
+</tr>
+<tr>
+<td align="left"><code>reg</code></td>
+<td align="left"><code>always</code> / <code>initial</code> 块</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+<p><code>reg</code> 不一定综合为寄存器，组合逻辑的 <code>always</code> 块中同样使用 <code>reg</code></p>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="数字字面量"><a aria-hidden="true" tabindex="-1" href="#数字字面量"><span class="icon icon-link"></span></a>数字字面量</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<p>格式为 <code>位宽'进制数值</code></p>
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> literals<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">initial</span> <span class="token keyword">begin</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%b"</span><span class="token punctuation">,</span> <span class="token number">4'b1010</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// 1010</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%0d"</span><span class="token punctuation">,</span> <span class="token number">8'hFF</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// 255</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%0d"</span><span class="token punctuation">,</span> <span class="token number">8'd200</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// 200</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%0d"</span><span class="token punctuation">,</span> <span class="token number">6'o17</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// 15</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%b"</span><span class="token punctuation">,</span> <span class="token number">8'b1010_0101</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// 10100101</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%b"</span><span class="token punctuation">,</span> <span class="token number">4'bx</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// xxxx</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%b"</span><span class="token punctuation">,</span> <span class="token number">4'b1z0x</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// 1z0x</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%0d"</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">8</span>'sd5<span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// -5</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%0d"</span><span class="token punctuation">,</span> <span class="token number">4'd18</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">// 2</span>
+</span><span class="code-line">  <span class="token keyword">end</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+<ul>
+<li><code>b</code> 二进制、<code>o</code> 八进制、<code>d</code> 十进制、<code>h</code> 十六进制</li>
+<li>超出位宽时截去高位</li>
+<li>省略位宽时至少为 32 位</li>
+</ul>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="数组与存储器"><a aria-hidden="true" tabindex="-1" href="#数组与存储器"><span class="icon icon-link"></span></a>数组与存储器</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token comment">// 256 个 8 位字</span>
+</span><span class="code-line"><span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> mem <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">:</span><span class="token number">255</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> byte0<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">initial</span> <span class="token keyword">begin</span>
+</span><span class="code-line">  mem<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">8'hA5</span><span class="token punctuation">;</span>
+</span><span class="code-line">  byte0  <span class="token operator">=</span> mem<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">end</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="参数"><a aria-hidden="true" tabindex="-1" href="#参数"><span class="icon icon-link"></span></a>参数</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> counter #<span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token keyword">parameter</span> WIDTH <span class="token operator">=</span> <span class="token number">8</span>
+</span><span class="code-line"><span class="token punctuation">)</span> <span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token keyword">input</span>                  clk<span class="token punctuation">,</span> rst<span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">output</span> <span class="token keyword">reg</span> <span class="token punctuation">[</span>WIDTH<span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> q
+</span><span class="code-line"><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token comment">// 不能从外部修改</span>
+</span><span class="code-line">  <span class="token keyword">localparam</span> MAX <span class="token operator">=</span> <span class="token operator">{</span>WIDTH<span class="token operator">{</span><span class="token number">1'b1</span><span class="token operator">}}</span><span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token important">always @</span><span class="token punctuation">(</span><span class="token keyword">posedge</span> clk<span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token keyword">if</span> <span class="token punctuation">(</span>rst <span class="token operator">||</span> q <span class="token operator">==</span> MAX<span class="token punctuation">)</span> q <span class="token operator">&#x3C;=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">else</span>                 q <span class="token operator">&#x3C;=</span> q <span class="token operator">+</span> <span class="token number">1'b1</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">module</span> top <span class="token punctuation">(</span><span class="token keyword">input</span> clk<span class="token punctuation">,</span> rst<span class="token punctuation">,</span> <span class="token keyword">output</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token comment">// 例化时覆盖参数</span>
+</span><span class="code-line">  counter #<span class="token punctuation">(</span><span class="token punctuation">.</span><span class="token function">WIDTH</span><span class="token punctuation">(</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span> u0 <span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token punctuation">.</span><span class="token function">clk</span><span class="token punctuation">(</span>clk<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token function">rst</span><span class="token punctuation">(</span>rst<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token function">q</span><span class="token punctuation">(</span>q<span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="位选择"><a aria-hidden="true" tabindex="-1" href="#位选择"><span class="icon icon-link"></span></a>位选择</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">31</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> w <span class="token operator">=</span> <span class="token number">32'h12345678</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">wire</span>        b <span class="token operator">=</span> w<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>      <span class="token comment">// 0</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span>  h <span class="token operator">=</span> w<span class="token punctuation">[</span><span class="token number">31</span><span class="token punctuation">:</span><span class="token number">24</span><span class="token punctuation">]</span><span class="token punctuation">;</span>  <span class="token comment">// 8'h12</span>
+</span><span class="code-line"><span class="token comment">// 从第 8 位起，向上取 8 位</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span>  u <span class="token operator">=</span> w<span class="token punctuation">[</span><span class="token number">8</span> <span class="token operator">+</span><span class="token punctuation">:</span> <span class="token number">8</span><span class="token punctuation">]</span><span class="token punctuation">;</span>  <span class="token comment">// 8'h56</span>
+</span><span class="code-line"><span class="token comment">// 从第 15 位起，向下取 8 位</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span>  d <span class="token operator">=</span> w<span class="token punctuation">[</span><span class="token number">15</span> <span class="token operator">-</span><span class="token punctuation">:</span> <span class="token number">8</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token comment">// 8'h56</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="运算符"><a aria-hidden="true" tabindex="-1" href="#运算符"><span class="icon icon-link"></span></a>运算符</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="算术与移位"><a aria-hidden="true" tabindex="-1" href="#算术与移位"><span class="icon icon-link"></span></a>算术与移位</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">运算符</th>
+<th align="left">示例</th>
+<th align="left">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>+</code> <code>-</code> <code>*</code></td>
+<td align="left"><code>4'd3 * 4'd2</code></td>
+<td align="left"><code>4'd6</code></td>
+</tr>
+<tr>
+<td align="left"><code>/</code></td>
+<td align="left"><code>7 / 2</code></td>
+<td align="left"><code>3</code></td>
+</tr>
+<tr>
+<td align="left"><code>%</code></td>
+<td align="left"><code>-7 % 2</code></td>
+<td align="left"><code>-1</code></td>
+</tr>
+<tr>
+<td align="left"><code>**</code></td>
+<td align="left"><code>2 ** 3</code></td>
+<td align="left"><code>8</code></td>
+</tr>
+<tr>
+<td align="left"><code>&#x3C;&#x3C;</code></td>
+<td align="left"><code>4'b0011 &#x3C;&#x3C; 2</code></td>
+<td align="left"><code>4'b1100</code></td>
+</tr>
+<tr>
+<td align="left"><code>>></code></td>
+<td align="left"><code>4'b1000 >> 2</code></td>
+<td align="left"><code>4'b0010</code></td>
+</tr>
+<tr>
+<td align="left"><code>>>></code></td>
+<td align="left"><code>4'sb1000 >>> 2</code></td>
+<td align="left"><code>4'b1110</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+<p><code>>>></code> 仅对有符号数填充符号位</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="位运算与缩减"><a aria-hidden="true" tabindex="-1" href="#位运算与缩减"><span class="icon icon-link"></span></a>位运算与缩减</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">运算符</th>
+<th align="left">示例</th>
+<th align="left">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>~</code></td>
+<td align="left"><code>~4'b1010</code></td>
+<td align="left"><code>4'b0101</code></td>
+</tr>
+<tr>
+<td align="left"><code>&#x26;</code></td>
+<td align="left"><code>4'b1100 &#x26; 4'b1010</code></td>
+<td align="left"><code>4'b1000</code></td>
+</tr>
+<tr>
+<td align="left"><code>|</code></td>
+<td align="left"><code>4'b1100 | 4'b1010</code></td>
+<td align="left"><code>4'b1110</code></td>
+</tr>
+<tr>
+<td align="left"><code>^</code></td>
+<td align="left"><code>4'b1100 ^ 4'b1010</code></td>
+<td align="left"><code>4'b0110</code></td>
+</tr>
+<tr>
+<td align="left">缩减与</td>
+<td align="left"><code>&#x26;4'b1111</code></td>
+<td align="left"><code>1'b1</code></td>
+</tr>
+<tr>
+<td align="left">缩减或</td>
+<td align="left"><code>|4'b0000</code></td>
+<td align="left"><code>1'b0</code></td>
+</tr>
+<tr>
+<td align="left">缩减异或</td>
+<td align="left"><code>^4'b1011</code></td>
+<td align="left"><code>1'b1</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+<p>缩减运算符只有一个操作数，结果为 1 位</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="逻辑与比较"><a aria-hidden="true" tabindex="-1" href="#逻辑与比较"><span class="icon icon-link"></span></a>逻辑与比较</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">运算符</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>!</code> <code>&#x26;&#x26;</code> <code>||</code></td>
+<td align="left">逻辑非、与、或</td>
+</tr>
+<tr>
+<td align="left"><code>></code> <code>&#x3C;</code> <code>>=</code> <code>&#x3C;=</code></td>
+<td align="left">大小比较</td>
+</tr>
+<tr>
+<td align="left"><code>==</code> <code>!=</code></td>
+<td align="left">相等，含 <code>x</code> / <code>z</code> 时结果可能为 <code>x</code></td>
+</tr>
+<tr>
+<td align="left"><code>===</code> <code>!==</code></td>
+<td align="left">全等，<code>x</code> / <code>z</code> 也参与比较</td>
+</tr>
+<tr>
+<td align="left"><code>sel ? a : b</code></td>
+<td align="left">条件运算符</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="拼接与复制"><a aria-hidden="true" tabindex="-1" href="#拼接与复制"><span class="icon icon-link"></span></a>拼接与复制</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> a <span class="token operator">=</span> <span class="token number">4'b1010</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> b <span class="token operator">=</span> <span class="token number">4'b0011</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> c <span class="token operator">=</span> <span class="token operator">{</span>a<span class="token punctuation">,</span> b<span class="token operator">}</span><span class="token punctuation">;</span>       <span class="token comment">// 10100011</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> r <span class="token operator">=</span> <span class="token operator">{</span><span class="token number">2</span><span class="token operator">{</span>a<span class="token operator">}}</span><span class="token punctuation">;</span>       <span class="token comment">// 10101010</span>
+</span><span class="code-line"><span class="token comment">// 符号扩展：4 位 -> 8 位</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> e <span class="token operator">=</span> <span class="token operator">{{</span><span class="token number">4</span><span class="token operator">{</span>a<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token operator">}}</span><span class="token punctuation">,</span> a<span class="token operator">}</span><span class="token punctuation">;</span> <span class="token comment">// 11111010</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">wire</span>       carry<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> sum<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">assign</span> <span class="token operator">{</span>carry<span class="token punctuation">,</span> sum<span class="token operator">}</span> <span class="token operator">=</span> a <span class="token operator">+</span> b<span class="token punctuation">;</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="赋值与过程块"><a aria-hidden="true" tabindex="-1" href="#赋值与过程块"><span class="icon icon-link"></span></a>赋值与过程块</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="连续赋值"><a aria-hidden="true" tabindex="-1" href="#连续赋值"><span class="icon icon-link"></span></a>连续赋值</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">wire</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> sel<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">wire</span> y<span class="token punctuation">,</span> z<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">assign</span> y <span class="token operator">=</span> sel <span class="token operator">?</span> a <span class="token punctuation">:</span> b<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token comment">// 三态输出</span>
+</span><span class="code-line"><span class="token keyword">assign</span> z <span class="token operator">=</span> sel <span class="token operator">?</span> a <span class="token punctuation">:</span> <span class="token number">1'bz</span><span class="token punctuation">;</span>
+</span></code></pre>
+<p>右侧信号变化时立即更新，用于组合逻辑</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="组合逻辑"><a aria-hidden="true" tabindex="-1" href="#组合逻辑"><span class="icon icon-link"></span></a>组合逻辑</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">reg</span>  y<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">wire</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> sel<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token important">always @</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword">begin</span>
+</span><span class="code-line">  <span class="token keyword">if</span> <span class="token punctuation">(</span>sel<span class="token punctuation">)</span> y <span class="token operator">=</span> a<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">else</span>     y <span class="token operator">=</span> b<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">end</span>
+</span></code></pre>
+<p>使用阻塞赋值 <code>=</code>，并为每个分支赋值，否则会产生锁存器</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="时序逻辑"><a aria-hidden="true" tabindex="-1" href="#时序逻辑"><span class="icon icon-link"></span></a>时序逻辑</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">wire</span> clk<span class="token punctuation">,</span> rst_n<span class="token punctuation">,</span> d<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">reg</span>  q<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">// 异步复位（低有效）的 D 触发器</span>
+</span><span class="code-line"><span class="token important">always @</span><span class="token punctuation">(</span><span class="token keyword">posedge</span> clk <span class="token keyword">or</span> <span class="token keyword">negedge</span> rst_n<span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>rst_n<span class="token punctuation">)</span> q <span class="token operator">&#x3C;=</span> <span class="token number">1'b0</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">else</span>        q <span class="token operator">&#x3C;=</span> d<span class="token punctuation">;</span>
+</span></code></pre>
+<p>使用非阻塞赋值 <code>&#x3C;=</code></p>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="阻塞与非阻塞"><a aria-hidden="true" tabindex="-1" href="#阻塞与非阻塞"><span class="icon icon-link"></span></a>阻塞与非阻塞</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> swap<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> a<span class="token punctuation">,</span> b<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">initial</span> <span class="token keyword">begin</span>
+</span><span class="code-line">    <span class="token comment">// 非阻塞：先计算所有右侧，再同时更新</span>
+</span><span class="code-line">    a <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> b <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+</span><span class="code-line">    a <span class="token operator">&#x3C;=</span> b<span class="token punctuation">;</span>
+</span><span class="code-line">    b <span class="token operator">&#x3C;=</span> a<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token number">#1</span> <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%0d %0d"</span><span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// 2 1</span>
+</span><span class="code-line">
+</span><span class="code-line">    <span class="token comment">// 阻塞：按顺序立即更新</span>
+</span><span class="code-line">    a <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> b <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+</span><span class="code-line">    a <span class="token operator">=</span> b<span class="token punctuation">;</span>
+</span><span class="code-line">    b <span class="token operator">=</span> a<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%0d %0d"</span><span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// 2 2</span>
+</span><span class="code-line">  <span class="token keyword">end</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="赋值规则"><a aria-hidden="true" tabindex="-1" href="#赋值规则"><span class="icon icon-link"></span></a>赋值规则</h3><div class="wrap-body">
+<ul>
+<li>时序逻辑使用 <code>&#x3C;=</code></li>
+<li>组合逻辑使用 <code>=</code></li>
+<li>不要在同一个 <code>always</code> 块中混用两者</li>
+<li>不要在多个 <code>always</code> 块中给同一变量赋值</li>
+</ul>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="流程控制"><a aria-hidden="true" tabindex="-1" href="#流程控制"><span class="icon icon-link"></span></a>流程控制</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="if--else"><a aria-hidden="true" tabindex="-1" href="#if--else"><span class="icon icon-link"></span></a>if / else</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">reg</span>  <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> grade<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">6</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> score<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token important">always @</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword">begin</span>
+</span><span class="code-line">  <span class="token keyword">if</span> <span class="token punctuation">(</span>score <span class="token operator">>=</span> <span class="token number">90</span><span class="token punctuation">)</span>      grade <span class="token operator">=</span> <span class="token number">2'd2</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>score <span class="token operator">>=</span> <span class="token number">60</span><span class="token punctuation">)</span> grade <span class="token operator">=</span> <span class="token number">2'd1</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">else</span>                  grade <span class="token operator">=</span> <span class="token number">2'd0</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">end</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="case"><a aria-hidden="true" tabindex="-1" href="#case"><span class="icon icon-link"></span></a>case</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> sel<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">reg</span>  <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> y<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token important">always @</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword">begin</span>
+</span><span class="code-line">  <span class="token keyword">case</span> <span class="token punctuation">(</span>sel<span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token number">2'b00</span><span class="token punctuation">:</span>   y <span class="token operator">=</span> a<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token number">2'b01</span><span class="token punctuation">:</span>   y <span class="token operator">=</span> b<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token number">2'b10</span><span class="token punctuation">,</span>
+</span><span class="code-line">    <span class="token number">2'b11</span><span class="token punctuation">:</span>   y <span class="token operator">=</span> c<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">default</span><span class="token punctuation">:</span> y <span class="token operator">=</span> <span class="token number">4'b0</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">endcase</span>
+</span><span class="code-line"><span class="token keyword">end</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="casez"><a aria-hidden="true" tabindex="-1" href="#casez"><span class="icon icon-link"></span></a>casez</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> req<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">reg</span>  <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> idx<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">// 优先编码器，? 表示不关心的位</span>
+</span><span class="code-line"><span class="token important">always @</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword">begin</span>
+</span><span class="code-line">  <span class="token keyword">casez</span> <span class="token punctuation">(</span>req<span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token number">4'b1???</span><span class="token punctuation">:</span> idx <span class="token operator">=</span> <span class="token number">2'd3</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token number">4'b01??</span><span class="token punctuation">:</span> idx <span class="token operator">=</span> <span class="token number">2'd2</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token number">4'b001?</span><span class="token punctuation">:</span> idx <span class="token operator">=</span> <span class="token number">2'd1</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">default</span><span class="token punctuation">:</span> idx <span class="token operator">=</span> <span class="token number">2'd0</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">endcase</span>
+</span><span class="code-line"><span class="token keyword">end</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="循环"><a aria-hidden="true" tabindex="-1" href="#循环"><span class="icon icon-link"></span></a>循环</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> loops<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">integer</span> i<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">initial</span> <span class="token keyword">begin</span>
+</span><span class="code-line">    <span class="token keyword">for</span> <span class="token punctuation">(</span>i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&#x3C;</span> <span class="token number">3</span><span class="token punctuation">;</span> i <span class="token operator">=</span> i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line">      <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"for %0d"</span><span class="token punctuation">,</span> i<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line">    i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">while</span> <span class="token punctuation">(</span>i <span class="token operator">&#x3C;</span> <span class="token number">3</span><span class="token punctuation">)</span> i <span class="token operator">=</span> i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line">    <span class="token keyword">repeat</span> <span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span> <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"repeat"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line">    <span class="token comment">// 用命名块提前退出</span>
+</span><span class="code-line">    <span class="token keyword">begin</span> <span class="token punctuation">:</span> search
+</span><span class="code-line">      <span class="token keyword">forever</span> <span class="token keyword">begin</span>
+</span><span class="code-line">        i <span class="token operator">=</span> i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</span><span class="code-line">        <span class="token keyword">if</span> <span class="token punctuation">(</span>i <span class="token operator">==</span> <span class="token number">10</span><span class="token punctuation">)</span> <span class="token keyword">disable</span> search<span class="token punctuation">;</span>
+</span><span class="code-line">      <span class="token keyword">end</span>
+</span><span class="code-line">    <span class="token keyword">end</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"i = %0d"</span><span class="token punctuation">,</span> i<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// i = 10</span>
+</span><span class="code-line">  <span class="token keyword">end</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+<p>次数固定的 <code>for</code> 可以综合，会展开为并行的硬件</p>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="generate"><a aria-hidden="true" tabindex="-1" href="#generate"><span class="icon icon-link"></span></a>generate</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> xor_n #<span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token keyword">parameter</span> N <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">parameter</span> INVERT <span class="token operator">=</span> <span class="token number">0</span>
+</span><span class="code-line"><span class="token punctuation">)</span> <span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token keyword">input</span>  <span class="token punctuation">[</span>N<span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">output</span> <span class="token punctuation">[</span>N<span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> y
+</span><span class="code-line"><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">genvar</span> i<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">generate</span>
+</span><span class="code-line">    <span class="token keyword">for</span> <span class="token punctuation">(</span>i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&#x3C;</span> N<span class="token punctuation">;</span> i <span class="token operator">=</span> i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">begin</span> <span class="token punctuation">:</span> g_bit
+</span><span class="code-line">      <span class="token keyword">if</span> <span class="token punctuation">(</span>INVERT<span class="token punctuation">)</span>
+</span><span class="code-line">        <span class="token keyword">assign</span> y<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token operator">~</span><span class="token punctuation">(</span>a<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">^</span> b<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">      <span class="token keyword">else</span>
+</span><span class="code-line">        <span class="token keyword">assign</span> y<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">^</span> b<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">end</span>
+</span><span class="code-line">  <span class="token keyword">endgenerate</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+<p>在编译时按参数重复或选择硬件</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="function"><a aria-hidden="true" tabindex="-1" href="#function"><span class="icon icon-link"></span></a>function</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> parity <span class="token punctuation">(</span><span class="token keyword">input</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> d<span class="token punctuation">,</span> <span class="token keyword">output</span> p<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token comment">// 只能包含组合逻辑，不能有延时</span>
+</span><span class="code-line">  <span class="token keyword">function</span> odd<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">input</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> v<span class="token punctuation">;</span>
+</span><span class="code-line">    odd <span class="token operator">=</span> <span class="token operator">^</span>v<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">endfunction</span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token keyword">assign</span> p <span class="token operator">=</span> <span class="token function">odd</span><span class="token punctuation">(</span>d<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="task"><a aria-hidden="true" tabindex="-1" href="#task"><span class="icon icon-link"></span></a>task</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> use_task<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token comment">// 可以包含延时，可以有多个输出</span>
+</span><span class="code-line">  <span class="token keyword">task</span> add<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">input</span>  <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> a<span class="token punctuation">,</span> b<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">output</span> <span class="token punctuation">[</span><span class="token number">8</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> s<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">begin</span>
+</span><span class="code-line">      <span class="token number">#1</span> s <span class="token operator">=</span> a <span class="token operator">+</span> b<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">end</span>
+</span><span class="code-line">  <span class="token keyword">endtask</span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">8</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> r<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">initial</span> <span class="token keyword">begin</span>
+</span><span class="code-line">    <span class="token function">add</span><span class="token punctuation">(</span><span class="token number">8'd200</span><span class="token punctuation">,</span> <span class="token number">8'd100</span><span class="token punctuation">,</span> r<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%0d"</span><span class="token punctuation">,</span> r<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// 300</span>
+</span><span class="code-line">  <span class="token keyword">end</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="常用电路"><a aria-hidden="true" tabindex="-1" href="#常用电路"><span class="icon icon-link"></span></a>常用电路</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="计数器"><a aria-hidden="true" tabindex="-1" href="#计数器"><span class="icon icon-link"></span></a>计数器</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> counter8 <span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token keyword">input</span>            clk<span class="token punctuation">,</span> rst_n<span class="token punctuation">,</span> en<span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">output</span> <span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> q
+</span><span class="code-line"><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token important">always @</span><span class="token punctuation">(</span><span class="token keyword">posedge</span> clk <span class="token keyword">or</span> <span class="token keyword">negedge</span> rst_n<span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>rst_n<span class="token punctuation">)</span>  q <span class="token operator">&#x3C;=</span> <span class="token number">8'd0</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>en<span class="token punctuation">)</span> q <span class="token operator">&#x3C;=</span> q <span class="token operator">+</span> <span class="token number">8'd1</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="移位寄存器"><a aria-hidden="true" tabindex="-1" href="#移位寄存器"><span class="icon icon-link"></span></a>移位寄存器</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> shift8 <span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token keyword">input</span>            clk<span class="token punctuation">,</span> din<span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">output</span> <span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> q
+</span><span class="code-line"><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token important">always @</span><span class="token punctuation">(</span><span class="token keyword">posedge</span> clk<span class="token punctuation">)</span>
+</span><span class="code-line">    q <span class="token operator">&#x3C;=</span> <span class="token operator">{</span>q<span class="token punctuation">[</span><span class="token number">6</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> din<span class="token operator">}</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="上升沿检测"><a aria-hidden="true" tabindex="-1" href="#上升沿检测"><span class="icon icon-link"></span></a>上升沿检测</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> rise <span class="token punctuation">(</span><span class="token keyword">input</span> clk<span class="token punctuation">,</span> sig<span class="token punctuation">,</span> <span class="token keyword">output</span> pulse<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span> last<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token important">always @</span><span class="token punctuation">(</span><span class="token keyword">posedge</span> clk<span class="token punctuation">)</span> last <span class="token operator">&#x3C;=</span> sig<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">assign</span> pulse <span class="token operator">=</span> sig <span class="token operator">&#x26;</span> <span class="token operator">~</span>last<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2 row-span-2"><div class="wrap-header h3wrap"><h3 id="有限状态机"><a aria-hidden="true" tabindex="-1" href="#有限状态机"><span class="icon icon-link"></span></a>有限状态机</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2 row-span-2-->
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token comment">// 检测序列 101（可重叠）</span>
+</span><span class="code-line"><span class="token keyword">module</span> detect_101 <span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token keyword">input</span>  clk<span class="token punctuation">,</span> rst_n<span class="token punctuation">,</span> din<span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">output</span> found
+</span><span class="code-line"><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">localparam</span> IDLE <span class="token operator">=</span> <span class="token number">2'd0</span><span class="token punctuation">,</span> S1 <span class="token operator">=</span> <span class="token number">2'd1</span><span class="token punctuation">,</span>
+</span><span class="code-line">             S10  <span class="token operator">=</span> <span class="token number">2'd2</span><span class="token punctuation">,</span> S101 <span class="token operator">=</span> <span class="token number">2'd3</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> state<span class="token punctuation">,</span> next<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token comment">// 1. 状态寄存器</span>
+</span><span class="code-line">  <span class="token important">always @</span><span class="token punctuation">(</span><span class="token keyword">posedge</span> clk <span class="token keyword">or</span> <span class="token keyword">negedge</span> rst_n<span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>rst_n<span class="token punctuation">)</span> state <span class="token operator">&#x3C;=</span> IDLE<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">else</span>        state <span class="token operator">&#x3C;=</span> next<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token comment">// 2. 次态逻辑</span>
+</span><span class="code-line">  <span class="token important">always @</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token keyword">case</span> <span class="token punctuation">(</span>state<span class="token punctuation">)</span>
+</span><span class="code-line">      IDLE<span class="token punctuation">:</span>    next <span class="token operator">=</span> din <span class="token operator">?</span> S1   <span class="token punctuation">:</span> IDLE<span class="token punctuation">;</span>
+</span><span class="code-line">      S1<span class="token punctuation">:</span>      next <span class="token operator">=</span> din <span class="token operator">?</span> S1   <span class="token punctuation">:</span> S10<span class="token punctuation">;</span>
+</span><span class="code-line">      S10<span class="token punctuation">:</span>     next <span class="token operator">=</span> din <span class="token operator">?</span> S101 <span class="token punctuation">:</span> IDLE<span class="token punctuation">;</span>
+</span><span class="code-line">      S101<span class="token punctuation">:</span>    next <span class="token operator">=</span> din <span class="token operator">?</span> S1   <span class="token punctuation">:</span> S10<span class="token punctuation">;</span>
+</span><span class="code-line">      <span class="token keyword">default</span><span class="token punctuation">:</span> next <span class="token operator">=</span> IDLE<span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">endcase</span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token comment">// 3. 输出逻辑</span>
+</span><span class="code-line">  <span class="token keyword">assign</span> found <span class="token operator">=</span> <span class="token punctuation">(</span>state <span class="token operator">==</span> S101<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="单端口-ram"><a aria-hidden="true" tabindex="-1" href="#单端口-ram"><span class="icon icon-link"></span></a>单端口 RAM</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> ram <span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token keyword">input</span>            clk<span class="token punctuation">,</span> we<span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">input</span>      <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> addr<span class="token punctuation">,</span> din<span class="token punctuation">,</span>
+</span><span class="code-line">  <span class="token keyword">output</span> <span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> dout
+</span><span class="code-line"><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">7</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> mem <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">:</span><span class="token number">255</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token important">always @</span><span class="token punctuation">(</span><span class="token keyword">posedge</span> clk<span class="token punctuation">)</span> <span class="token keyword">begin</span>
+</span><span class="code-line">    <span class="token keyword">if</span> <span class="token punctuation">(</span>we<span class="token punctuation">)</span> mem<span class="token punctuation">[</span>addr<span class="token punctuation">]</span> <span class="token operator">&#x3C;=</span> din<span class="token punctuation">;</span>
+</span><span class="code-line">    dout <span class="token operator">&#x3C;=</span> mem<span class="token punctuation">[</span>addr<span class="token punctuation">]</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">end</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="两级同步器"><a aria-hidden="true" tabindex="-1" href="#两级同步器"><span class="icon icon-link"></span></a>两级同步器</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token comment">// 将异步信号同步到 clk 时钟域</span>
+</span><span class="code-line"><span class="token keyword">module</span> sync2 <span class="token punctuation">(</span><span class="token keyword">input</span> clk<span class="token punctuation">,</span> d<span class="token punctuation">,</span> <span class="token keyword">output</span> <span class="token keyword">reg</span> q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span> meta<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token important">always @</span><span class="token punctuation">(</span><span class="token keyword">posedge</span> clk<span class="token punctuation">)</span> <span class="token keyword">begin</span>
+</span><span class="code-line">    meta <span class="token operator">&#x3C;=</span> d<span class="token punctuation">;</span>
+</span><span class="code-line">    q    <span class="token operator">&#x3C;=</span> meta<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">end</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="测试平台"><a aria-hidden="true" tabindex="-1" href="#测试平台"><span class="icon icon-link"></span></a>测试平台</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist col-span-2 row-span-2"><div class="wrap-header h3wrap"><h3 id="完整示例"><a aria-hidden="true" tabindex="-1" href="#完整示例"><span class="icon icon-link"></span></a>完整示例</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2 row-span-2-->
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token constant">`timescale</span> <span class="token number">1</span>ns <span class="token operator">/</span> <span class="token number">1</span>ps
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">module</span> dut <span class="token punctuation">(</span><span class="token keyword">input</span> clk<span class="token punctuation">,</span> rst_n<span class="token punctuation">,</span> <span class="token keyword">output</span> <span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token important">always @</span><span class="token punctuation">(</span><span class="token keyword">posedge</span> clk <span class="token keyword">or</span> <span class="token keyword">negedge</span> rst_n<span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>rst_n<span class="token punctuation">)</span> q <span class="token operator">&#x3C;=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">else</span>        q <span class="token operator">&#x3C;=</span> q <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">module</span> tb<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span>        clk <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span>        rst_n <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">wire</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> q<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line">  dut u0 <span class="token punctuation">(</span><span class="token punctuation">.</span><span class="token function">clk</span><span class="token punctuation">(</span>clk<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token function">rst_n</span><span class="token punctuation">(</span>rst_n<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token function">q</span><span class="token punctuation">(</span>q<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token important">always</span> <span class="token number">#5</span> clk <span class="token operator">=</span> <span class="token operator">~</span>clk<span class="token punctuation">;</span>  <span class="token comment">// 100 MHz 时钟</span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token keyword">initial</span> <span class="token keyword">begin</span>
+</span><span class="code-line">    <span class="token kernel-function property">$dumpfile</span><span class="token punctuation">(</span><span class="token string">"wave.vcd"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// 导出波形</span>
+</span><span class="code-line">    <span class="token kernel-function property">$dumpvars</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> tb<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token number">#12</span> rst_n <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">repeat</span> <span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">)</span> @<span class="token punctuation">(</span><span class="token keyword">posedge</span> clk<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token number">#1</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">if</span> <span class="token punctuation">(</span>q <span class="token operator">!==</span> <span class="token number">4'd5</span><span class="token punctuation">)</span> <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"FAIL: q = %0d"</span><span class="token punctuation">,</span> q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token keyword">else</span>            <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"PASS"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token kernel-function property">$finish</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">end</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+<p>使用 <code>gtkwave wave.vcd</code> 查看波形</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="延时与事件"><a aria-hidden="true" tabindex="-1" href="#延时与事件"><span class="icon icon-link"></span></a>延时与事件</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">写法</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>#10</code></td>
+<td align="left">延时 10 个时间单位</td>
+</tr>
+<tr>
+<td align="left"><code>@(posedge clk)</code></td>
+<td align="left">等待上升沿</td>
+</tr>
+<tr>
+<td align="left"><code>@(negedge clk)</code></td>
+<td align="left">等待下降沿</td>
+</tr>
+<tr>
+<td align="left"><code>@(a or b)</code></td>
+<td align="left">等待任一信号变化</td>
+</tr>
+<tr>
+<td align="left"><code>wait (ready)</code></td>
+<td align="left">等待条件为真</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+<p>延时不可综合，仅用于仿真</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="系统任务"><a aria-hidden="true" tabindex="-1" href="#系统任务"><span class="icon icon-link"></span></a>系统任务</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">任务</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>$display</code></td>
+<td align="left">打印并换行</td>
+</tr>
+<tr>
+<td align="left"><code>$write</code></td>
+<td align="left">打印，不换行</td>
+</tr>
+<tr>
+<td align="left"><code>$monitor</code></td>
+<td align="left">信号变化时自动打印</td>
+</tr>
+<tr>
+<td align="left"><code>$time</code></td>
+<td align="left">当前仿真时间</td>
+</tr>
+<tr>
+<td align="left"><code>$random</code></td>
+<td align="left">32 位有符号随机数</td>
+</tr>
+<tr>
+<td align="left"><code>$readmemh</code></td>
+<td align="left">从十六进制文件加载存储器</td>
+</tr>
+<tr>
+<td align="left"><code>$finish</code></td>
+<td align="left">结束仿真</td>
+</tr>
+<tr>
+<td align="left"><code>$signed</code></td>
+<td align="left">转换为有符号数</td>
+</tr>
+<tr>
+<td align="left"><code>$clog2</code></td>
+<td align="left">以 2 为底的对数，向上取整</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="格式化占位符"><a aria-hidden="true" tabindex="-1" href="#格式化占位符"><span class="icon icon-link"></span></a>格式化占位符</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">占位符</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>%b</code></td>
+<td align="left">二进制</td>
+</tr>
+<tr>
+<td align="left"><code>%h</code></td>
+<td align="left">十六进制</td>
+</tr>
+<tr>
+<td align="left"><code>%d</code></td>
+<td align="left">十进制</td>
+</tr>
+<tr>
+<td align="left"><code>%0d</code></td>
+<td align="left">十进制，不补空格</td>
+</tr>
+<tr>
+<td align="left"><code>%s</code></td>
+<td align="left">字符串</td>
+</tr>
+<tr>
+<td align="left"><code>%t</code></td>
+<td align="left">时间</td>
+</tr>
+<tr>
+<td align="left"><code>%m</code></td>
+<td align="left">当前模块的层次路径</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="编译指令"><a aria-hidden="true" tabindex="-1" href="#编译指令"><span class="icon icon-link"></span></a>编译指令</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token constant">`timescale</span> <span class="token number">1</span>ns <span class="token operator">/</span> <span class="token number">1</span>ps  <span class="token comment">// 时间单位 / 精度</span>
+</span><span class="code-line"><span class="token constant">`define</span> WIDTH <span class="token number">8</span>
+</span><span class="code-line"><span class="token constant">`default_nettype</span> none <span class="token comment">// 禁止隐式声明线网</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">module</span> directives<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span> <span class="token punctuation">[</span><span class="token constant">`WIDTH</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> data <span class="token operator">=</span> <span class="token number">8'd3</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token constant">`ifdef</span> DEBUG
+</span><span class="code-line">  <span class="token keyword">initial</span> <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"data = %0d"</span><span class="token punctuation">,</span> data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token constant">`endif</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+<p>使用 <code>iverilog -DDEBUG</code> 定义宏</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="systemverilog"><a aria-hidden="true" tabindex="-1" href="#systemverilog"><span class="icon icon-link"></span></a>SystemVerilog</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="logic-与专用过程块"><a aria-hidden="true" tabindex="-1" href="#logic-与专用过程块"><span class="icon icon-link"></span></a>logic 与专用过程块</h3><div class="wrap-body">
+<pre><code class="language-systemverilog code-highlight"><span class="code-line">module sv_reg (
+</span><span class="code-line">  input  logic       clk, rst_n,
+</span><span class="code-line">  input  logic [7:0] d,
+</span><span class="code-line">  output logic [7:0] q,
+</span><span class="code-line">  output logic       zero
+</span><span class="code-line">);
+</span><span class="code-line">  // 时序逻辑
+</span><span class="code-line">  always_ff @(posedge clk or negedge rst_n)
+</span><span class="code-line">    if (!rst_n) q &#x3C;= '0;
+</span><span class="code-line">    else        q &#x3C;= d;
+</span><span class="code-line">
+</span><span class="code-line">  // 组合逻辑
+</span><span class="code-line">  always_comb zero = (q == '0);
+</span><span class="code-line">endmodule
+</span></code></pre>
+<p><code>logic</code> 可代替大部分 <code>reg</code> 和 <code>wire</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="枚举与结构体"><a aria-hidden="true" tabindex="-1" href="#枚举与结构体"><span class="icon icon-link"></span></a>枚举与结构体</h3><div class="wrap-body">
+<pre><code class="language-systemverilog code-highlight"><span class="code-line">module sv_types;
+</span><span class="code-line">  typedef enum logic [1:0] {
+</span><span class="code-line">    IDLE, RUN, DONE
+</span><span class="code-line">  } state_t;
+</span><span class="code-line">
+</span><span class="code-line">  typedef struct packed {
+</span><span class="code-line">    logic       valid;
+</span><span class="code-line">    logic [6:0] data;
+</span><span class="code-line">  } packet_t;
+</span><span class="code-line">
+</span><span class="code-line">  state_t  s = RUN;
+</span><span class="code-line">  packet_t p = 8'h85;
+</span><span class="code-line">
+</span><span class="code-line">  initial begin
+</span><span class="code-line">    $display("%s", s.name());  // RUN
+</span><span class="code-line">    $display("%0d", p.valid);  // 1
+</span><span class="code-line">    $display("%0d", p.data);   // 5
+</span><span class="code-line">  end
+</span><span class="code-line">endmodule
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="package"><a aria-hidden="true" tabindex="-1" href="#package"><span class="icon icon-link"></span></a>package</h3><div class="wrap-body">
+<pre><code class="language-systemverilog code-highlight"><span class="code-line">package math_pkg;
+</span><span class="code-line">  parameter int W = 8;
+</span><span class="code-line">  function automatic int max(int a, int b);
+</span><span class="code-line">    return a > b ? a : b;
+</span><span class="code-line">  endfunction
+</span><span class="code-line">endpackage
+</span><span class="code-line">
+</span><span class="code-line">module use_pkg;
+</span><span class="code-line">  import math_pkg::*;
+</span><span class="code-line">  initial $display("%0d", max(3, W)); // 8
+</span><span class="code-line">endmodule
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="循环与队列"><a aria-hidden="true" tabindex="-1" href="#循环与队列"><span class="icon icon-link"></span></a>循环与队列</h3><div class="wrap-body">
+<pre><code class="language-systemverilog code-highlight"><span class="code-line">module sv_loops;
+</span><span class="code-line">  int q[$];  // 队列
+</span><span class="code-line">  initial begin
+</span><span class="code-line">    for (int i = 0; i &#x3C; 3; i++)
+</span><span class="code-line">      q.push_back(i * i);
+</span><span class="code-line">    foreach (q[i])
+</span><span class="code-line">      $display("%0d", q[i]); // 0 1 4
+</span><span class="code-line">    $display("%0d", q.size()); // 3
+</span><span class="code-line">  end
+</span><span class="code-line">endmodule
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="断言"><a aria-hidden="true" tabindex="-1" href="#断言"><span class="icon icon-link"></span></a>断言</h3><div class="wrap-body">
+<pre><code class="language-systemverilog code-highlight"><span class="code-line">module sv_assert;
+</span><span class="code-line">  logic [3:0] a = 4'd3;
+</span><span class="code-line">  initial begin
+</span><span class="code-line">    assert (a &#x3C; 10)
+</span><span class="code-line">      else $error("a = %0d", a);
+</span><span class="code-line">  end
+</span><span class="code-line">endmodule
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="接口"><a aria-hidden="true" tabindex="-1" href="#接口"><span class="icon icon-link"></span></a>接口</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre><code class="language-systemverilog code-highlight"><span class="code-line">interface stream_if;
+</span><span class="code-line">  logic       valid;
+</span><span class="code-line">  logic [7:0] data;
+</span><span class="code-line">  modport src (output valid, data);
+</span><span class="code-line">  modport dst (input  valid, data);
+</span><span class="code-line">endinterface
+</span><span class="code-line">
+</span><span class="code-line">module producer (stream_if.src s);
+</span><span class="code-line">  assign s.valid = 1'b1;
+</span><span class="code-line">  assign s.data  = 8'h42;
+</span><span class="code-line">endmodule
+</span><span class="code-line">
+</span><span class="code-line">module sv_top;
+</span><span class="code-line">  stream_if bus ();
+</span><span class="code-line">  producer u0 (.s(bus));
+</span><span class="code-line">  initial #1 $display("%h", bus.data); // 42
+</span><span class="code-line">endmodule
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="常见错误"><a aria-hidden="true" tabindex="-1" href="#常见错误"><span class="icon icon-link"></span></a>常见错误</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="意外的锁存器"><a aria-hidden="true" tabindex="-1" href="#意外的锁存器"><span class="icon icon-link"></span></a>意外的锁存器</h3><div class="wrap-body">
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">wire</span> en<span class="token punctuation">,</span> d<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">reg</span>  bad<span class="token punctuation">,</span> good<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">// 错误：en 为 0 时 bad 保持旧值</span>
+</span><span class="code-line"><span class="token important">always @</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token keyword">if</span> <span class="token punctuation">(</span>en<span class="token punctuation">)</span> bad <span class="token operator">=</span> d<span class="token punctuation">;</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">// 正确：先给默认值</span>
+</span><span class="code-line"><span class="token important">always @</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword">begin</span>
+</span><span class="code-line">  good <span class="token operator">=</span> <span class="token number">1'b0</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">if</span> <span class="token punctuation">(</span>en<span class="token punctuation">)</span> good <span class="token operator">=</span> d<span class="token punctuation">;</span>
+</span><span class="code-line"><span class="token keyword">end</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="位宽与符号"><a aria-hidden="true" tabindex="-1" href="#位宽与符号"><span class="icon icon-link"></span></a>位宽与符号</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-verilog"><code class="language-verilog code-highlight"><span class="code-line"><span class="token keyword">module</span> pitfalls<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span>        <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> a <span class="token operator">=</span> <span class="token number">4'd15</span><span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span> <span class="token keyword">signed</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> s <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">4</span>'sd1<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span>        <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> sum4<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">reg</span>        <span class="token punctuation">[</span><span class="token number">4</span><span class="token punctuation">:</span><span class="token number">0</span><span class="token punctuation">]</span> sum5<span class="token punctuation">;</span>
+</span><span class="code-line">  <span class="token keyword">initial</span> <span class="token keyword">begin</span>
+</span><span class="code-line">    sum4 <span class="token operator">=</span> a <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</span><span class="code-line">    sum5 <span class="token operator">=</span> a <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%0d %0d"</span><span class="token punctuation">,</span> sum4<span class="token punctuation">,</span> sum5<span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// 0 16</span>
+</span><span class="code-line">    <span class="token comment">// 有符号数与无符号数混用时按无符号数比较</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%b"</span><span class="token punctuation">,</span> s <span class="token operator">&#x3C;</span> <span class="token number">4'd1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 0</span>
+</span><span class="code-line">    <span class="token kernel-function property">$display</span><span class="token punctuation">(</span><span class="token string">"%b"</span><span class="token punctuation">,</span> s <span class="token operator">&#x3C;</span> <span class="token kernel-function property">$signed</span><span class="token punctuation">(</span><span class="token number">4'd1</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 1</span>
+</span><span class="code-line">  <span class="token keyword">end</span>
+</span><span class="code-line"><span class="token keyword">endmodule</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-not-exist"><div class="wrap-header h2wrap"><h2 id="另见"><a aria-hidden="true" tabindex="-1" href="#另见"><span class="icon icon-link"></span></a>另见</h2><div class="wrap-body">
+<ul>
+<li><a href="https://steveicarus.github.io/iverilog/">Icarus Verilog 文档</a> <em>(steveicarus.github.io)</em></li>
+<li><a href="https://hdlbits.01xz.net/wiki/Main_Page">HDLBits 在线练习</a> <em>(hdlbits.01xz.net)</em></li>
+<li><a href="https://verilator.org/guide/latest/">Verilator 文档</a> <em>(verilator.org)</em></li>
+<li><a href="https://gtkwave.sourceforge.net/">GTKWave 波形查看器</a> <em>(gtkwave.sourceforge.net)</em></li>
+</ul>
+</div></div><div class="h2wrap-body"></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
