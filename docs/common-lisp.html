@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Common Lisp 备忘清单
+ &#x26;  common-lisp cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="Common Lisp 是一种通用的多范式编程语言，以宏系统、交互式开发和 CLOS 对象系统著称。本清单的示例基于 SBCL
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="common-lisp,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/common-lisp.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="common-lisp-备忘清单"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="1em" width="1em">
+  <path d="M107.946667 838.4l57.173333 23.893333v-385.28l-103.68 250.026667c-17.493333 43.52 3.413333 93.44 46.506667 111.36z m832-157.866667L728.32 169.813333a85.888 85.888 0 0 0-77.226667-52.48c-11.093333 0-22.613333 1.706667-33.706666 6.4L302.933333 253.866667a85.290667 85.290667 0 0 0-46.08 110.933333l211.626667 510.72a85.248 85.248 0 0 0 110.933333 46.08l314.026667-130.133333a85.077333 85.077333 0 0 0 46.506667-110.933334zM336.213333 373.333333c-23.466667 0-42.666667-19.2-42.666666-42.666666s19.2-42.666667 42.666666-42.666667 42.666667 19.2 42.666667 42.666667-19.2 42.666667-42.666667 42.666666z m-85.333333 469.333334c0 46.933333 38.4 85.333333 85.333333 85.333333h61.866667l-147.2-355.84v270.506667z"></path>
+</svg><a aria-hidden="true" tabindex="-1" href="#common-lisp-备忘清单"><span class="icon icon-link"></span></a>Common Lisp 备忘清单</h1><div class="wrap-body">
+<p><a href="https://common-lisp.net/">Common Lisp</a> 是一种通用的多范式编程语言，以宏系统、交互式开发和 CLOS 对象系统著称。本清单的示例基于 <a href="https://www.sbcl.org/">SBCL</a></p>
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#安装与运行">安装与运行</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#hello-world">Hello World</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#语法基础">语法基础</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#注释">注释</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#真与假">真与假</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#加载文件与库">加载文件与库</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#变量">变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#全局变量">全局变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#局部变量">局部变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#赋值">赋值</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#动态作用域">动态作用域</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#数据类型">数据类型</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#数字">数字</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#字符串">字符串</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#符号与关键字">符号与关键字</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#相等比较">相等比较</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#类型判断">类型判断</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#列表">列表</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#创建与访问">创建与访问</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#push-与-pop">push 与 pop</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#解构">解构</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#高阶函数">高阶函数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#排序与去重">排序与去重</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#关联列表与属性列表">关联列表与属性列表</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#数组与哈希表">数组与哈希表</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#数组">数组</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#可变长数组">可变长数组</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#哈希表">哈希表</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#结构体">结构体</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#函数">函数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#参数类型">参数类型</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#匿名函数与调用">匿名函数与调用</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#闭包">闭包</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#多返回值">多返回值</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#局部函数">局部函数</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#流程控制">流程控制</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#条件">条件</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#简单循环">简单循环</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#提前返回">提前返回</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#loop">loop</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#遍历哈希表">遍历哈希表</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#输入与输出">输入与输出</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#format-指令">format 指令</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#format-用法">format 用法</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#读写文件">读写文件</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#宏">宏</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#定义宏">定义宏</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#避免变量捕获">避免变量捕获</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#求值与引用">求值与引用</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#clos-面向对象">CLOS 面向对象</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#类">类</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#泛型函数与方法">泛型函数与方法</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#多重派发">多重派发</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#初始化与环绕方法">初始化与环绕方法</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#错误处理">错误处理</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#捕获错误">捕获错误</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#自定义条件">自定义条件</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#清理资源">清理资源</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#重启-restart">重启 (restart)</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#包与项目">包与项目</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#定义包">定义包</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#访问符号">访问符号</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#asdf-系统定义">ASDF 系统定义</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#生成可执行文件">生成可执行文件</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#调试与查询">调试与查询</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#另见">另见</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="安装与运行"><a aria-hidden="true" tabindex="-1" href="#安装与运行"><span class="icon icon-link"></span></a>安装与运行</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># macOS</span>
+</span><span class="code-line">$ brew <span class="token function">install</span> sbcl
+</span><span class="code-line"><span class="token comment"># Debian / Ubuntu</span>
+</span><span class="code-line">$ <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> sbcl
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 启动 REPL</span>
+</span><span class="code-line">$ sbcl
+</span><span class="code-line"><span class="token comment"># 运行脚本</span>
+</span><span class="code-line">$ sbcl <span class="token parameter variable">--script</span> hello.lisp
+</span></code></pre>
+<p>在 REPL 中输入 <code>(quit)</code> 退出</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="hello-world"><a aria-hidden="true" tabindex="-1" href="#hello-world"><span class="icon icon-link"></span></a>Hello World</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">hello</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">name</span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token string">"向 <span class="token argument">NAME</span> 问好"</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">t</span> <span class="token string">"Hello, ~a!~%"</span> name<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">hello</span> <span class="token string">"World"</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; 输出 Hello, World!</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="语法基础"><a aria-hidden="true" tabindex="-1" href="#语法基础"><span class="icon icon-link"></span></a>语法基础</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">+</span> <span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span>       <span class="token comment">; => 6</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">2</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>   <span class="token comment">; => 6</span>
+</span><span class="code-line"><span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span>        <span class="token comment">; => (1 2 3)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">list</span> <span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span>    <span class="token comment">; => (1 2 3)</span>
+</span></code></pre>
+<ul>
+<li>所有表达式都是 <code>(操作符 参数...)</code></li>
+<li><code>'</code> 即 <code>quote</code>，阻止求值</li>
+<li>符号不区分大小写，默认转为大写</li>
+</ul>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="注释"><a aria-hidden="true" tabindex="-1" href="#注释"><span class="icon icon-link"></span></a>注释</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token heading comment title">;;;; 文件头说明</span>
+</span><span class="code-line"><span class="token heading comment title">;;; 一段代码的说明</span>
+</span><span class="code-line"><span class="token comment">;; 代码块内的说明</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">+</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token comment">; 行尾说明</span>
+</span><span class="code-line">#| 多行
+</span><span class="code-line">   注释 |#
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="真与假"><a aria-hidden="true" tabindex="-1" href="#真与假"><span class="icon icon-link"></span></a>真与假</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token boolean">nil</span> <span class="token quoted-symbol variable symbol">'yes</span> <span class="token quoted-symbol variable symbol">'no</span><span class="token punctuation">)</span>  <span class="token comment">; => NO</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">'(</span><span class="token punctuation">)</span> <span class="token quoted-symbol variable symbol">'yes</span> <span class="token quoted-symbol variable symbol">'no</span><span class="token punctuation">)</span>  <span class="token comment">; => NO</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token number">0</span> <span class="token quoted-symbol variable symbol">'yes</span> <span class="token quoted-symbol variable symbol">'no</span><span class="token punctuation">)</span>    <span class="token comment">; => YES</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">eq</span> <span class="token boolean">nil</span> <span class="token punctuation">'(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>       <span class="token comment">; => T</span>
+</span></code></pre>
+<p>只有 <code>nil</code>（即空列表 <code>()</code>）为假，其余都为真</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="加载文件与库"><a aria-hidden="true" tabindex="-1" href="#加载文件与库"><span class="icon icon-link"></span></a>加载文件与库</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">load</span> <span class="token string">"utils.lisp"</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">;; 使用 Quicklisp 安装并加载库</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">ql</span><span class="token lisp-property property">:quickload</span> <span class="token string">"alexandria"</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">;; 使用 ASDF 加载系统</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">asdf</span><span class="token lisp-property property">:load-system</span> <span class="token string">"my-app"</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p><a href="https://www.quicklisp.org/">Quicklisp</a> 需要单独安装</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="变量"><a aria-hidden="true" tabindex="-1" href="#变量"><span class="icon icon-link"></span></a>变量</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="全局变量"><a aria-hidden="true" tabindex="-1" href="#全局变量"><span class="icon icon-link"></span></a>全局变量</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token comment">;; 已有值时不会重新赋值</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defvar"><span class="token keyword">defvar</span> <span class="token variable">*count*</span></span> <span class="token number">0</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">;; 每次都会重新赋值</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">defparameter</span> *debug* <span class="token boolean">t</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">;; 常量</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">defconstant</span> +max-size+ <span class="token number">100</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>约定：全局变量用 <code>*</code> 包围，常量用 <code>+</code> 包围</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="局部变量"><a aria-hidden="true" tabindex="-1" href="#局部变量"><span class="icon icon-link"></span></a>局部变量</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">x</span> <span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line">      <span class="token punctuation">(</span><span class="token car">y</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">+</span> x y<span class="token punctuation">)</span><span class="token punctuation">)</span>       <span class="token comment">; => 3</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">;; let* 可以引用前面的变量</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let*</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">x</span> <span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line">       <span class="token punctuation">(</span><span class="token car">y</span> <span class="token punctuation">(</span><span class="token car">+</span> x <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">list</span> x y<span class="token punctuation">)</span><span class="token punctuation">)</span>    <span class="token comment">; => (1 2)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="赋值"><a aria-hidden="true" tabindex="-1" href="#赋值"><span class="icon icon-link"></span></a>赋值</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">x</span> <span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line">      <span class="token punctuation">(</span><span class="token car">lst</span> <span class="token punctuation">(</span><span class="token car">list</span> <span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">setf</span> x <span class="token number">10</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">incf</span> x<span class="token punctuation">)</span>             <span class="token comment">; x = 11</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">decf</span> x <span class="token number">2</span><span class="token punctuation">)</span>           <span class="token comment">; x = 9</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">setf</span> <span class="token punctuation">(</span><span class="token car">first</span> lst<span class="token punctuation">)</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token comment">; 修改列表元素</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">list</span> x lst<span class="token punctuation">)</span><span class="token punctuation">)</span>        <span class="token comment">; => (9 (0 2 3))</span>
+</span></code></pre>
+<p><code>setf</code> 可以给任意“位置”赋值</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="动态作用域"><a aria-hidden="true" tabindex="-1" href="#动态作用域"><span class="icon icon-link"></span></a>动态作用域</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token defvar"><span class="token keyword">defvar</span> <span class="token variable">*level*</span></span> <span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">show-level</span> <span class="token punctuation">(</span><span class="token arguments"></span><span class="token punctuation">)</span></span> *level*<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">*level*</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">show-level</span><span class="token punctuation">)</span><span class="token punctuation">)</span>   <span class="token comment">; => 2</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">show-level</span><span class="token punctuation">)</span>      <span class="token comment">; => 1</span>
+</span></code></pre>
+<p>用 <code>defvar</code> / <code>defparameter</code> 定义的变量具有动态作用域</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="数据类型"><a aria-hidden="true" tabindex="-1" href="#数据类型"><span class="icon icon-link"></span></a>数据类型</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="数字"><a aria-hidden="true" tabindex="-1" href="#数字"><span class="icon icon-link"></span></a>数字</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">/</span> <span class="token number">7</span> <span class="token number">2</span><span class="token punctuation">)</span>            <span class="token comment">; => 7/2</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">/</span> <span class="token number">7</span> <span class="token number">2.0</span><span class="token punctuation">)</span>          <span class="token comment">; => 3.5</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">floor</span> <span class="token number">7</span> <span class="token number">2</span><span class="token punctuation">)</span>        <span class="token comment">; => 3</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">mod</span> <span class="token number">-7</span> <span class="token number">2</span><span class="token punctuation">)</span>         <span class="token comment">; => 1</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">rem</span> <span class="token number">-7</span> <span class="token number">2</span><span class="token punctuation">)</span>         <span class="token comment">; => -1</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">expt</span> <span class="token number">2</span> <span class="token number">100</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => 1267650600228229401496703205376</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">sqrt</span> <span class="token number">16</span><span class="token punctuation">)</span>          <span class="token comment">; => 4.0</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">max</span> <span class="token number">1</span> <span class="token number">5</span> <span class="token number">3</span><span class="token punctuation">)</span>        <span class="token comment">; => 5</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">parse-integer</span> <span class="token string">"42"</span><span class="token punctuation">)</span> <span class="token comment">; => 42</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="字符串"><a aria-hidden="true" tabindex="-1" href="#字符串"><span class="icon icon-link"></span></a>字符串</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">length</span> <span class="token string">"hello"</span><span class="token punctuation">)</span>          <span class="token comment">; => 5</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">char</span> <span class="token string">"hello"</span> <span class="token number">0</span><span class="token punctuation">)</span>          <span class="token comment">; => #\h</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">string-upcase</span> <span class="token string">"hello"</span><span class="token punctuation">)</span>   <span class="token comment">; => "HELLO"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">subseq</span> <span class="token string">"hello"</span> <span class="token number">1</span> <span class="token number">3</span><span class="token punctuation">)</span>      <span class="token comment">; => "el"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">reverse</span> <span class="token string">"hello"</span><span class="token punctuation">)</span>         <span class="token comment">; => "olleh"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">search</span> <span class="token string">"lo"</span> <span class="token string">"hello"</span><span class="token punctuation">)</span>     <span class="token comment">; => 3</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">string=</span> <span class="token string">"a"</span> <span class="token string">"a"</span><span class="token punctuation">)</span>         <span class="token comment">; => T</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">string-trim</span> <span class="token string">" "</span> <span class="token string">" hi "</span><span class="token punctuation">)</span>  <span class="token comment">; => "hi"</span>
+</span><span class="code-line"><span class="token comment">;; 拼接</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">concatenate</span> <span class="token quoted-symbol variable symbol">'string</span> <span class="token string">"foo"</span> <span class="token string">"bar"</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => "foobar"</span>
+</span><span class="code-line"><span class="token comment">;; 转换为字符串</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">princ-to-string</span> <span class="token number">42</span><span class="token punctuation">)</span>      <span class="token comment">; => "42"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"~a-~a"</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span>  <span class="token comment">; => "1-2"</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="符号与关键字"><a aria-hidden="true" tabindex="-1" href="#符号与关键字"><span class="icon icon-link"></span></a>符号与关键字</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token quoted-symbol variable symbol">'foo</span>             <span class="token comment">; => FOO</span>
+</span><span class="code-line"><span class="token lisp-property property">:name</span>            <span class="token comment">; => :NAME</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">symbol-name</span> <span class="token lisp-property property">:a</span><span class="token punctuation">)</span> <span class="token comment">; => "A"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">keywordp</span> <span class="token lisp-property property">:a</span><span class="token punctuation">)</span>    <span class="token comment">; => T</span>
+</span></code></pre>
+<p>关键字以 <code>:</code> 开头，求值为自身</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="相等比较"><a aria-hidden="true" tabindex="-1" href="#相等比较"><span class="icon icon-link"></span></a>相等比较</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">函数</th>
+<th align="left">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>=</code></td>
+<td align="left">数字</td>
+</tr>
+<tr>
+<td align="left"><code>eq</code></td>
+<td align="left">同一对象，常用于符号</td>
+</tr>
+<tr>
+<td align="left"><code>eql</code></td>
+<td align="left">同 <code>eq</code>，也比较同类型的数字和字符</td>
+</tr>
+<tr>
+<td align="left"><code>equal</code></td>
+<td align="left">列表与字符串的内容</td>
+</tr>
+<tr>
+<td align="left"><code>equalp</code></td>
+<td align="left">同 <code>equal</code>，忽略大小写与数字类型</td>
+</tr>
+<tr>
+<td align="left"><code>string=</code></td>
+<td align="left">字符串</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="类型判断"><a aria-hidden="true" tabindex="-1" href="#类型判断"><span class="icon icon-link"></span></a>类型判断</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">numberp</span> <span class="token number">1</span><span class="token punctuation">)</span>        <span class="token comment">; => T</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">stringp</span> <span class="token string">"a"</span><span class="token punctuation">)</span>      <span class="token comment">; => T</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">symbolp</span> <span class="token quoted-symbol variable symbol">'a</span><span class="token punctuation">)</span>       <span class="token comment">; => T</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">listp</span> <span class="token punctuation">'(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>       <span class="token comment">; => T</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">null</span> <span class="token boolean">nil</span><span class="token punctuation">)</span>         <span class="token comment">; => T</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">typep</span> <span class="token number">1</span> <span class="token quoted-symbol variable symbol">'integer</span><span class="token punctuation">)</span> <span class="token comment">; => T</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="列表"><a aria-hidden="true" tabindex="-1" href="#列表"><span class="icon icon-link"></span></a>列表</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="创建与访问"><a aria-hidden="true" tabindex="-1" href="#创建与访问"><span class="icon icon-link"></span></a>创建与访问</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">cons</span> <span class="token number">1</span> <span class="token punctuation">'(</span><span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>        <span class="token comment">; => (1 2 3)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">cons</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span>             <span class="token comment">; => (1 . 2)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">first</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>       <span class="token comment">; => 1</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">rest</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>        <span class="token comment">; => (2 3)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">second</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>      <span class="token comment">; => 2</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">nth</span> <span class="token number">2</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>       <span class="token comment">; => 3</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">last</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>        <span class="token comment">; => (3)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">length</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>      <span class="token comment">; => 3</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">append</span> <span class="token punctuation">'(</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">'(</span><span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>   <span class="token comment">; => (1 2 3)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">reverse</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>     <span class="token comment">; => (3 2 1)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">member</span> <span class="token number">2</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>    <span class="token comment">; => (2 3)</span>
+</span></code></pre>
+<p><code>first</code> / <code>rest</code> 等同于传统的 <code>car</code> / <code>cdr</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="push-与-pop"><a aria-hidden="true" tabindex="-1" href="#push-与-pop"><span class="icon icon-link"></span></a>push 与 pop</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">stack</span> <span class="token punctuation">'(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">push</span> <span class="token number">1</span> stack<span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">push</span> <span class="token number">2</span> stack<span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">list</span> <span class="token punctuation">(</span><span class="token car">pop</span> stack<span class="token punctuation">)</span> stack<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (2 (1))</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="解构"><a aria-hidden="true" tabindex="-1" href="#解构"><span class="icon icon-link"></span></a>解构</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">destructuring-bind</span> <span class="token punctuation">(</span><span class="token car">a</span> <span class="token punctuation">(</span><span class="token car">b</span> c<span class="token punctuation">)</span> &#x26;rest d<span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token number">4</span> <span class="token number">5</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">list</span> a b c d<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (1 2 3 (4 5))</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="高阶函数"><a aria-hidden="true" tabindex="-1" href="#高阶函数"><span class="icon icon-link"></span></a>高阶函数</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">mapcar</span> #'1+ <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>        <span class="token comment">; => (2 3 4)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">mapcar</span> <span class="token quoted-symbol variable symbol">#'+</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token punctuation">'(</span><span class="token number">10</span> <span class="token number">20</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment">; => (11 22)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">remove-if</span> <span class="token quoted-symbol variable symbol">#'evenp</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment">; => (1 3)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">remove-if-not</span> <span class="token quoted-symbol variable symbol">#'evenp</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (2)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">reduce</span> <span class="token quoted-symbol variable symbol">#'+</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span>       <span class="token comment">; => 10</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">find-if</span> <span class="token quoted-symbol variable symbol">#'evenp</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>    <span class="token comment">; => 2</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">count-if</span> <span class="token quoted-symbol variable symbol">#'oddp</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>    <span class="token comment">; => 2</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">position</span> <span class="token number">3</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>         <span class="token comment">; => 2</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">every</span> <span class="token quoted-symbol variable symbol">#'numberp</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>      <span class="token comment">; => T</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">some</span> <span class="token quoted-symbol variable symbol">#'evenp</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>         <span class="token comment">; => NIL</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="排序与去重"><a aria-hidden="true" tabindex="-1" href="#排序与去重"><span class="icon icon-link"></span></a>排序与去重</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token comment">;; sort 会破坏原列表，先复制</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">sort</span> <span class="token punctuation">(</span><span class="token car">copy-list</span> <span class="token punctuation">'(</span><span class="token number">3</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token quoted-symbol variable symbol">#'&#x3C;</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (1 2 3)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">sort</span> <span class="token punctuation">(</span><span class="token car">list</span> <span class="token string">"bb"</span> <span class="token string">"a"</span><span class="token punctuation">)</span> <span class="token quoted-symbol variable symbol">#'&#x3C;</span> <span class="token lisp-property property">:key</span> <span class="token quoted-symbol variable symbol">#'length</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => ("a" "bb")</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">remove-duplicates</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">1</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (2 1 3)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="关联列表与属性列表"><a aria-hidden="true" tabindex="-1" href="#关联列表与属性列表"><span class="icon icon-link"></span></a>关联列表与属性列表</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token comment">;; 关联列表 (alist)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">cdr</span> <span class="token punctuation">(</span><span class="token car">assoc</span> <span class="token quoted-symbol variable symbol">'b</span> <span class="token punctuation">'(</span><span class="token punctuation">(</span><span class="token car">a</span> <span class="token punctuation">.</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">b</span> <span class="token punctuation">.</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => 2</span>
+</span><span class="code-line"><span class="token comment">;; 字符串键需要指定 :test</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">cdr</span> <span class="token punctuation">(</span><span class="token car">assoc</span> <span class="token string">"b"</span> <span class="token punctuation">'(</span><span class="token punctuation">(</span><span class="token string">"b"</span> <span class="token punctuation">.</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">            <span class="token lisp-property property">:test</span> <span class="token quoted-symbol variable symbol">#'string=</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => 2</span>
+</span><span class="code-line"><span class="token comment">;; 属性列表 (plist)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">getf</span> <span class="token punctuation">'(</span><span class="token lisp-property property">:x</span> <span class="token number">1</span> <span class="token lisp-property property">:y</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token lisp-property property">:y</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => 2</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="数组与哈希表"><a aria-hidden="true" tabindex="-1" href="#数组与哈希表"><span class="icon icon-link"></span></a>数组与哈希表</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="数组"><a aria-hidden="true" tabindex="-1" href="#数组"><span class="icon icon-link"></span></a>数组</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">v</span> <span class="token punctuation">(</span><span class="token car">vector</span> <span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">setf</span> <span class="token punctuation">(</span><span class="token car">aref</span> v <span class="token number">0</span><span class="token punctuation">)</span> <span class="token number">10</span><span class="token punctuation">)</span>
+</span><span class="code-line">  v<span class="token punctuation">)</span>            <span class="token comment">; => #(10 2 3)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">;; 二维数组</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">m</span> <span class="token punctuation">(</span><span class="token car">make-array</span> <span class="token punctuation">'(</span><span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span>
+</span><span class="code-line">                     <span class="token lisp-property property">:initial-element</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">setf</span> <span class="token punctuation">(</span><span class="token car">aref</span> m <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token number">5</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">array-dimensions</span> m<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">; => (2 3)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="可变长数组"><a aria-hidden="true" tabindex="-1" href="#可变长数组"><span class="icon icon-link"></span></a>可变长数组</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">v</span> <span class="token punctuation">(</span><span class="token car">make-array</span> <span class="token number">0</span> <span class="token lisp-property property">:adjustable</span> <span class="token boolean">t</span>
+</span><span class="code-line">                       <span class="token lisp-property property">:fill-pointer</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">vector-push-extend</span> <span class="token quoted-symbol variable symbol">'a</span> v<span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">vector-push-extend</span> <span class="token quoted-symbol variable symbol">'b</span> v<span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">length</span> v<span class="token punctuation">)</span><span class="token punctuation">)</span>   <span class="token comment">; => 2</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="哈希表"><a aria-hidden="true" tabindex="-1" href="#哈希表"><span class="icon icon-link"></span></a>哈希表</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token comment">;; 字符串键需要使用 equal</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defvar"><span class="token keyword">defvar</span> <span class="token variable">*ages*</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">make-hash-table</span> <span class="token lisp-property property">:test</span> <span class="token quoted-symbol variable symbol">#'equal</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">setf</span> <span class="token punctuation">(</span><span class="token car">gethash</span> <span class="token string">"Tom"</span> *ages*<span class="token punctuation">)</span> <span class="token number">20</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">gethash</span> <span class="token string">"Tom"</span> *ages*<span class="token punctuation">)</span>     <span class="token comment">; => 20</span>
+</span><span class="code-line"><span class="token comment">;; 默认值</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">gethash</span> <span class="token string">"Bob"</span> *ages* <span class="token number">0</span><span class="token punctuation">)</span>   <span class="token comment">; => 0</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">hash-table-count</span> *ages*<span class="token punctuation">)</span>  <span class="token comment">; => 1</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">;; 遍历</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">maphash</span> <span class="token punctuation">(</span><span class="token lambda"><span class="token keyword">lambda</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">k</span> <span class="token argument variable">v</span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">           <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">t</span> <span class="token string">"~a: ~a~%"</span> k v<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">         *ages*<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; 输出 Tom: 20</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">remhash</span> <span class="token string">"Tom"</span> *ages*<span class="token punctuation">)</span>     <span class="token comment">; => T</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="结构体"><a aria-hidden="true" tabindex="-1" href="#结构体"><span class="icon icon-link"></span></a>结构体</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">defstruct</span> point <span class="token punctuation">(</span><span class="token car">x</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">y</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defvar"><span class="token keyword">defvar</span> <span class="token variable">*p*</span></span> <span class="token punctuation">(</span><span class="token car">make-point</span> <span class="token lisp-property property">:x</span> <span class="token number">1</span> <span class="token lisp-property property">:y</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">point-x</span> *p*<span class="token punctuation">)</span>            <span class="token comment">; => 1</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">setf</span> <span class="token punctuation">(</span><span class="token car">point-y</span> *p*<span class="token punctuation">)</span> <span class="token number">5</span><span class="token punctuation">)</span>
+</span><span class="code-line">*p*                      <span class="token comment">; => #S(POINT :X 1 :Y 5)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">point-p</span> *p*<span class="token punctuation">)</span>            <span class="token comment">; => T</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="函数"><a aria-hidden="true" tabindex="-1" href="#函数"><span class="icon icon-link"></span></a>函数</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="参数类型"><a aria-hidden="true" tabindex="-1" href="#参数类型"><span class="icon icon-link"></span></a>参数类型</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token comment">;; 可选参数</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">greet</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">name</span> <span class="token other-marker-vars"><span class="token lisp-marker">&#x26;optional</span> <span class="token varform"><span class="token punctuation">(</span><span class="token car">msg</span> <span class="token string">"Hi"</span><span class="token punctuation">)</span></span></span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"~a, ~a"</span> msg name<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">greet</span> <span class="token string">"Tom"</span><span class="token punctuation">)</span>            <span class="token comment">; => "Hi, Tom"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">greet</span> <span class="token string">"Tom"</span> <span class="token string">"Hey"</span><span class="token punctuation">)</span>      <span class="token comment">; => "Hey, Tom"</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">;; 关键字参数</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">area</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token keys"><span class="token lisp-marker">&#x26;key</span> <span class="token varform"><span class="token punctuation">(</span><span class="token car">w</span> <span class="token number">1</span><span class="token punctuation">)</span></span> <span class="token varform"><span class="token punctuation">(</span><span class="token car">h</span> <span class="token number">1</span><span class="token punctuation">)</span></span></span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">*</span> w h<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">area</span> <span class="token lisp-property property">:w</span> <span class="token number">2</span> <span class="token lisp-property property">:h</span> <span class="token number">3</span><span class="token punctuation">)</span>         <span class="token comment">; => 6</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">;; 剩余参数</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">total</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token rest-vars"><span class="token lisp-marker">&#x26;rest</span> <span class="token argument variable">nums</span></span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">apply</span> <span class="token quoted-symbol variable symbol">#'+</span> nums<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">total</span> <span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span>            <span class="token comment">; => 6</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="匿名函数与调用"><a aria-hidden="true" tabindex="-1" href="#匿名函数与调用"><span class="icon icon-link"></span></a>匿名函数与调用</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">funcall</span> <span class="token punctuation">(</span><span class="token lambda"><span class="token keyword">lambda</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">x</span></span><span class="token punctuation">)</span></span> <span class="token punctuation">(</span><span class="token car">*</span> x x<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token comment">; => 9</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">funcall</span> <span class="token quoted-symbol variable symbol">#'+</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span>                <span class="token comment">; => 3</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">apply</span> <span class="token quoted-symbol variable symbol">#'+</span> <span class="token number">1</span> <span class="token punctuation">'(</span><span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>             <span class="token comment">; => 6</span>
+</span></code></pre>
+<p><code>#'f</code> 即 <code>(function f)</code>，函数和变量的命名空间相互独立</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="闭包"><a aria-hidden="true" tabindex="-1" href="#闭包"><span class="icon icon-link"></span></a>闭包</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">make-counter</span> <span class="token punctuation">(</span><span class="token arguments"></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">n</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token punctuation">(</span><span class="token lambda"><span class="token keyword">lambda</span> <span class="token punctuation">(</span><span class="token arguments"></span><span class="token punctuation">)</span></span> <span class="token punctuation">(</span><span class="token car">incf</span> n<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defvar"><span class="token keyword">defvar</span> <span class="token variable">*c*</span></span> <span class="token punctuation">(</span><span class="token car">make-counter</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">funcall</span> *c*<span class="token punctuation">)</span>   <span class="token comment">; => 1</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">funcall</span> *c*<span class="token punctuation">)</span>   <span class="token comment">; => 2</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="多返回值"><a aria-hidden="true" tabindex="-1" href="#多返回值"><span class="icon icon-link"></span></a>多返回值</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">multiple-value-bind</span> <span class="token punctuation">(</span><span class="token car">q</span> r<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">floor</span> <span class="token number">7</span> <span class="token number">2</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">list</span> q r<span class="token punctuation">)</span><span class="token punctuation">)</span>                     <span class="token comment">; => (3 1)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">multiple-value-list</span> <span class="token punctuation">(</span><span class="token car">floor</span> <span class="token number">7</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">; => (3 1)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">nth-value</span> <span class="token number">1</span> <span class="token punctuation">(</span><span class="token car">floor</span> <span class="token number">7</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>         <span class="token comment">; => 1</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">min-max</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">lst</span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">values</span> <span class="token punctuation">(</span><span class="token car">reduce</span> <span class="token quoted-symbol variable symbol">#'min</span> lst<span class="token punctuation">)</span>
+</span><span class="code-line">          <span class="token punctuation">(</span><span class="token car">reduce</span> <span class="token quoted-symbol variable symbol">#'max</span> lst<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="局部函数"><a aria-hidden="true" tabindex="-1" href="#局部函数"><span class="icon icon-link"></span></a>局部函数</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">flet</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">sq</span> <span class="token punctuation">(</span><span class="token car">x</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">*</span> x x<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">sq</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span>                   <span class="token comment">; => 16</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">;; labels 支持递归</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">labels</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">fact</span> <span class="token punctuation">(</span><span class="token car">n</span><span class="token punctuation">)</span>
+</span><span class="code-line">           <span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token car">&#x3C;=</span> n <span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line">               <span class="token number">1</span>
+</span><span class="code-line">               <span class="token punctuation">(</span><span class="token car">*</span> n <span class="token punctuation">(</span><span class="token car">fact</span> <span class="token punctuation">(</span>1- n<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">fact</span> <span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">)</span>                 <span class="token comment">; => 120</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="流程控制"><a aria-hidden="true" tabindex="-1" href="#流程控制"><span class="icon icon-link"></span></a>流程控制</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="条件"><a aria-hidden="true" tabindex="-1" href="#条件"><span class="icon icon-link"></span></a>条件</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token car">></span> <span class="token number">3</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token quoted-symbol variable symbol">'yes</span> <span class="token quoted-symbol variable symbol">'no</span><span class="token punctuation">)</span>       <span class="token comment">; => YES</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">when</span> <span class="token punctuation">(</span><span class="token car">></span> <span class="token number">3</span> <span class="token number">2</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">print</span> <span class="token string">"可以有多个表达式"</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token quoted-symbol variable symbol">'done</span><span class="token punctuation">)</span>                    <span class="token comment">; => DONE</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">unless</span> <span class="token boolean">nil</span> <span class="token quoted-symbol variable symbol">'ok</span><span class="token punctuation">)</span>            <span class="token comment">; => OK</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">n</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token keyword">cond</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">plusp</span> n<span class="token punctuation">)</span> <span class="token quoted-symbol variable symbol">'positive</span><span class="token punctuation">)</span>
+</span><span class="code-line">        <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">zerop</span> n<span class="token punctuation">)</span> <span class="token quoted-symbol variable symbol">'zero</span><span class="token punctuation">)</span>
+</span><span class="code-line">        <span class="token punctuation">(</span><span class="token boolean">t</span> <span class="token quoted-symbol variable symbol">'negative</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>     <span class="token comment">; => ZERO</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">case</span> <span class="token number">2</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token number">1</span> <span class="token quoted-symbol variable symbol">'one</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token quoted-symbol variable symbol">'few</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">otherwise</span> <span class="token quoted-symbol variable symbol">'many</span><span class="token punctuation">)</span><span class="token punctuation">)</span>        <span class="token comment">; => FEW</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">or</span> <span class="token boolean">nil</span> <span class="token number">5</span><span class="token punctuation">)</span>                  <span class="token comment">; => 5</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">and</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span>                   <span class="token comment">; => 2</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="简单循环"><a aria-hidden="true" tabindex="-1" href="#简单循环"><span class="icon icon-link"></span></a>简单循环</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">dotimes</span> <span class="token punctuation">(</span><span class="token car">i</span> <span class="token number">3</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">t</span> <span class="token string">"~a "</span> i<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; 输出 0 1 2</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">dolist</span> <span class="token punctuation">(</span><span class="token car">x</span> <span class="token punctuation">'(</span><span class="token car">a</span> b<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">t</span> <span class="token string">"~a "</span> x<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; 输出 A B</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="提前返回"><a aria-hidden="true" tabindex="-1" href="#提前返回"><span class="icon icon-link"></span></a>提前返回</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">find-even</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">lst</span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">dolist</span> <span class="token punctuation">(</span><span class="token car">x</span> lst<span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token punctuation">(</span><span class="token keyword">when</span> <span class="token punctuation">(</span><span class="token car">evenp</span> x<span class="token punctuation">)</span>
+</span><span class="code-line">      <span class="token punctuation">(</span><span class="token car">return-from</span> find-even x<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">find-even</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">4</span> <span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">)</span>   <span class="token comment">; => 4</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2 row-span-2"><div class="wrap-header h3wrap"><h3 id="loop"><a aria-hidden="true" tabindex="-1" href="#loop"><span class="icon icon-link"></span></a>loop</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2 row-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">loop</span> for i from <span class="token number">1</span> to <span class="token number">5</span> collect <span class="token punctuation">(</span><span class="token car">*</span> i i<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (1 4 9 16 25)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">loop</span> for i from <span class="token number">0</span> below <span class="token number">10</span> by <span class="token number">3</span> collect i<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (0 3 6 9)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">loop</span> for i downfrom <span class="token number">3</span> to <span class="token number">1</span> collect i<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (3 2 1)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">loop</span> for x in <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span> <span class="token number">4</span><span class="token punctuation">)</span> when <span class="token punctuation">(</span><span class="token car">evenp</span> x<span class="token punctuation">)</span> sum x<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => 6</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">loop</span> for x in <span class="token punctuation">'(</span><span class="token car">a</span> b<span class="token punctuation">)</span> for i from <span class="token number">0</span> collect <span class="token punctuation">(</span><span class="token car">list</span> i x<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => ((0 A) (1 B))</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">loop</span> for c across <span class="token string">"abc"</span> collect c<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (#\a #\b #\c)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">loop</span> for x in <span class="token punctuation">'(</span><span class="token number">3</span> <span class="token number">9</span> <span class="token number">5</span><span class="token punctuation">)</span> maximize x<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => 9</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">loop</span> for <span class="token punctuation">(</span><span class="token car">k</span> <span class="token punctuation">.</span> v<span class="token punctuation">)</span> in <span class="token punctuation">'(</span><span class="token punctuation">(</span><span class="token car">a</span> <span class="token punctuation">.</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">b</span> <span class="token punctuation">.</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span> collect v<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (1 2)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">n</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">loop</span> while <span class="token punctuation">(</span><span class="token car">></span> n <span class="token number">10</span><span class="token punctuation">)</span> do <span class="token punctuation">(</span><span class="token car">setf</span> n <span class="token punctuation">(</span><span class="token car">floor</span> n <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  n<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => 6</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="遍历哈希表"><a aria-hidden="true" tabindex="-1" href="#遍历哈希表"><span class="icon icon-link"></span></a>遍历哈希表</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">h</span> <span class="token punctuation">(</span><span class="token car">make-hash-table</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">setf</span> <span class="token punctuation">(</span><span class="token car">gethash</span> <span class="token lisp-property property">:a</span> h<span class="token punctuation">)</span> <span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">loop</span> for k being the hash-keys of h
+</span><span class="code-line">          using <span class="token punctuation">(</span><span class="token car">hash-value</span> v<span class="token punctuation">)</span>
+</span><span class="code-line">        collect <span class="token punctuation">(</span><span class="token car">list</span> k v<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => ((:A 1))</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="输入与输出"><a aria-hidden="true" tabindex="-1" href="#输入与输出"><span class="icon icon-link"></span></a>输入与输出</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="format-指令"><a aria-hidden="true" tabindex="-1" href="#format-指令"><span class="icon icon-link"></span></a>format 指令</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">指令</th>
+<th align="left">说明</th>
+<th align="left">示例结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>~a</code></td>
+<td align="left">便于阅读的形式</td>
+<td align="left"><code>hi</code></td>
+</tr>
+<tr>
+<td align="left"><code>~s</code></td>
+<td align="left">可被读取的形式</td>
+<td align="left"><code>"hi"</code></td>
+</tr>
+<tr>
+<td align="left"><code>~d</code></td>
+<td align="left">十进制整数</td>
+<td align="left"><code>42</code></td>
+</tr>
+<tr>
+<td align="left"><code>~5d</code></td>
+<td align="left">宽度为 5，左侧补空格</td>
+<td align="left"><code>42</code></td>
+</tr>
+<tr>
+<td align="left"><code>~5,'0d</code></td>
+<td align="left">用 0 填充</td>
+<td align="left"><code>00042</code></td>
+</tr>
+<tr>
+<td align="left"><code>~,2f</code></td>
+<td align="left">两位小数</td>
+<td align="left"><code>3.14</code></td>
+</tr>
+<tr>
+<td align="left"><code>~x</code> <code>~b</code></td>
+<td align="left">十六进制、二进制</td>
+<td align="left"><code>2A</code> <code>101010</code></td>
+</tr>
+<tr>
+<td align="left"><code>~%</code></td>
+<td align="left">换行</td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><code>~~</code></td>
+<td align="left">波浪号</td>
+<td align="left"><code>~</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="format-用法"><a aria-hidden="true" tabindex="-1" href="#format-用法"><span class="icon icon-link"></span></a>format 用法</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"~{~a~^, ~}"</span> <span class="token punctuation">'(</span><span class="token number">1</span> <span class="token number">2</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => "1, 2, 3"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"~5,'0d"</span> <span class="token number">42</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => "00042"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"~,2f"</span> <span class="token number">3.14159</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => "3.14"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"~:d"</span> <span class="token number">1234567</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => "1,234,567"</span>
+</span></code></pre>
+<p>第一个参数为 <code>t</code> 时输出到标准输出，为 <code>nil</code> 时返回字符串</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="读写文件"><a aria-hidden="true" tabindex="-1" href="#读写文件"><span class="icon icon-link"></span></a>读写文件</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">with-open-file</span> <span class="token punctuation">(</span><span class="token car">out</span> <span class="token string">"demo.txt"</span>
+</span><span class="code-line">                     <span class="token lisp-property property">:direction</span> <span class="token lisp-property property">:output</span>
+</span><span class="code-line">                     <span class="token lisp-property property">:if-exists</span> <span class="token lisp-property property">:supersede</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">format</span> out <span class="token string">"line 1~%line 2~%"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">with-open-file</span> <span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token string">"demo.txt"</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">loop</span> for line = <span class="token punctuation">(</span><span class="token car">read-line</span> in <span class="token boolean">nil</span><span class="token punctuation">)</span>
+</span><span class="code-line">        while line
+</span><span class="code-line">        collect line<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => ("line 1" "line 2")</span>
+</span></code></pre>
+<p><code>with-open-file</code> 会自动关闭文件</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="宏"><a aria-hidden="true" tabindex="-1" href="#宏"><span class="icon icon-link"></span></a>宏</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="定义宏"><a aria-hidden="true" tabindex="-1" href="#定义宏"><span class="icon icon-link"></span></a>定义宏</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defmacro</span> <span class="token function">my-unless</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">test</span> <span class="token rest-vars"><span class="token lisp-marker">&#x26;body</span> <span class="token argument variable">body</span></span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token punctuation">`(</span><span class="token keyword">if</span> <span class="token splice symbol variable">,test</span> <span class="token boolean">nil</span> <span class="token punctuation">(</span><span class="token car">progn</span> <span class="token splice symbol variable">,@body</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">my-unless</span> <span class="token boolean">nil</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span>       <span class="token comment">; => 2</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">;; 查看展开结果</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">macroexpand-1</span> <span class="token punctuation">'(</span><span class="token car">my-unless</span> a b<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (IF A NIL (PROGN B))</span>
+</span></code></pre>
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">语法</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>`</code></td>
+<td align="left">模板，默认不求值</td>
+</tr>
+<tr>
+<td align="left"><code>,x</code></td>
+<td align="left">插入 <code>x</code> 的值</td>
+</tr>
+<tr>
+<td align="left"><code>,@x</code></td>
+<td align="left">将列表 <code>x</code> 展开插入</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="避免变量捕获"><a aria-hidden="true" tabindex="-1" href="#避免变量捕获"><span class="icon icon-link"></span></a>避免变量捕获</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defmacro</span> <span class="token function">swap</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">a</span> <span class="token argument variable">b</span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">tmp</span> <span class="token punctuation">(</span><span class="token car">gensym</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token punctuation">`(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token splice symbol variable">,tmp</span> <span class="token splice symbol variable">,a</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">       <span class="token punctuation">(</span><span class="token car">setf</span> <span class="token splice symbol variable">,a</span> <span class="token splice symbol variable">,b</span>
+</span><span class="code-line">             <span class="token splice symbol variable">,b</span> <span class="token splice symbol variable">,tmp</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">x</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">y</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">swap</span> x y<span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">list</span> x y<span class="token punctuation">)</span><span class="token punctuation">)</span>     <span class="token comment">; => (2 1)</span>
+</span></code></pre>
+<p>用 <code>gensym</code> 生成唯一的符号</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="求值与引用"><a aria-hidden="true" tabindex="-1" href="#求值与引用"><span class="icon icon-link"></span></a>求值与引用</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">x</span> <span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">`(</span><span class="token car">x</span> <span class="token splice symbol variable">,x</span> <span class="token punctuation">,(</span><span class="token car">+</span> x <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment">; => (X 5 6)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">eval</span> <span class="token punctuation">'(</span><span class="token car">+</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>      <span class="token comment">; => 3</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="clos-面向对象"><a aria-hidden="true" tabindex="-1" href="#clos-面向对象"><span class="icon icon-link"></span></a>CLOS 面向对象</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="类"><a aria-hidden="true" tabindex="-1" href="#类"><span class="icon icon-link"></span></a>类</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">defclass</span> animal <span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">name</span> <span class="token lisp-property property">:initarg</span> <span class="token lisp-property property">:name</span>
+</span><span class="code-line">         <span class="token lisp-property property">:accessor</span> name<span class="token punctuation">)</span>
+</span><span class="code-line">   <span class="token punctuation">(</span><span class="token car">legs</span> <span class="token lisp-property property">:initarg</span> <span class="token lisp-property property">:legs</span>
+</span><span class="code-line">         <span class="token lisp-property property">:initform</span> <span class="token number">4</span>
+</span><span class="code-line">         <span class="token lisp-property property">:reader</span> legs<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defvar"><span class="token keyword">defvar</span> <span class="token variable">*cat*</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">make-instance</span> <span class="token quoted-symbol variable symbol">'animal</span> <span class="token lisp-property property">:name</span> <span class="token string">"Kitty"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">name</span> *cat*<span class="token punctuation">)</span>               <span class="token comment">; => "Kitty"</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">legs</span> *cat*<span class="token punctuation">)</span>               <span class="token comment">; => 4</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">setf</span> <span class="token punctuation">(</span><span class="token car">name</span> *cat*<span class="token punctuation">)</span> <span class="token string">"Tom"</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">slot-value</span> *cat* <span class="token quoted-symbol variable symbol">'name</span><span class="token punctuation">)</span>   <span class="token comment">; => "Tom"</span>
+</span></code></pre>
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>:initarg</code></td>
+<td align="left">创建时使用的关键字</td>
+</tr>
+<tr>
+<td align="left"><code>:initform</code></td>
+<td align="left">默认值</td>
+</tr>
+<tr>
+<td align="left"><code>:accessor</code></td>
+<td align="left">生成读写方法</td>
+</tr>
+<tr>
+<td align="left"><code>:reader</code></td>
+<td align="left">只生成读方法</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="泛型函数与方法"><a aria-hidden="true" tabindex="-1" href="#泛型函数与方法"><span class="icon icon-link"></span></a>泛型函数与方法</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">defclass</span> dog <span class="token punctuation">(</span><span class="token car">animal</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">defgeneric</span> speak <span class="token punctuation">(</span><span class="token car">x</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">defmethod</span> speak <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">x</span> animal<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"~a"</span> <span class="token punctuation">(</span><span class="token car">name</span> x<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">defmethod</span> speak <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">x</span> dog<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"~a: 汪"</span> <span class="token punctuation">(</span><span class="token car">call-next-method</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">speak</span> <span class="token punctuation">(</span><span class="token car">make-instance</span> <span class="token quoted-symbol variable symbol">'dog</span> <span class="token lisp-property property">:name</span> <span class="token string">"Rex"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => "Rex: 汪"</span>
+</span></code></pre>
+<p>方法属于泛型函数，而不是类</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="多重派发"><a aria-hidden="true" tabindex="-1" href="#多重派发"><span class="icon icon-link"></span></a>多重派发</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">defmethod</span> combine <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">a</span> number<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">b</span> number<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">+</span> a b<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">defmethod</span> combine <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">a</span> string<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">b</span> string<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">concatenate</span> <span class="token quoted-symbol variable symbol">'string</span> a b<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">combine</span> <span class="token number">1</span> <span class="token number">2</span><span class="token punctuation">)</span>       <span class="token comment">; => 3</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">combine</span> <span class="token string">"a"</span> <span class="token string">"b"</span><span class="token punctuation">)</span>   <span class="token comment">; => "ab"</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="初始化与环绕方法"><a aria-hidden="true" tabindex="-1" href="#初始化与环绕方法"><span class="icon icon-link"></span></a>初始化与环绕方法</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">defclass</span> account <span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">balance</span> <span class="token lisp-property property">:initarg</span> <span class="token lisp-property property">:balance</span> <span class="token lisp-property property">:accessor</span> balance<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">defmethod</span> initialize-instance <span class="token lisp-property property">:after</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">a</span> account<span class="token punctuation">)</span> &#x26;key<span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token keyword">when</span> <span class="token punctuation">(</span><span class="token car">minusp</span> <span class="token punctuation">(</span><span class="token car">balance</span> a<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">setf</span> <span class="token punctuation">(</span><span class="token car">balance</span> a<span class="token punctuation">)</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">balance</span> <span class="token punctuation">(</span><span class="token car">make-instance</span> <span class="token quoted-symbol variable symbol">'account</span> <span class="token lisp-property property">:balance</span> <span class="token number">-5</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment">; => 0</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">defmethod</span> balance <span class="token lisp-property property">:around</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">a</span> account<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">2</span> <span class="token punctuation">(</span><span class="token car">call-next-method</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">balance</span> <span class="token punctuation">(</span><span class="token car">make-instance</span> <span class="token quoted-symbol variable symbol">'account</span> <span class="token lisp-property property">:balance</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment">; => 20</span>
+</span></code></pre>
+<p>还可以使用 <code>:before</code> 方法</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="错误处理"><a aria-hidden="true" tabindex="-1" href="#错误处理"><span class="icon icon-link"></span></a>错误处理</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="捕获错误"><a aria-hidden="true" tabindex="-1" href="#捕获错误"><span class="icon icon-link"></span></a>捕获错误</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">handler-case</span> <span class="token punctuation">(</span><span class="token car">/</span> <span class="token number">1</span> <span class="token number">0</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">division-by-zero</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token quoted-symbol variable symbol">'div-zero</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token keyword">error</span> <span class="token punctuation">(</span><span class="token car">e</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">princ-to-string</span> e<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => DIV-ZERO</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment">;; 忽略错误，返回 NIL</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">ignore-errors</span> <span class="token punctuation">(</span><span class="token keyword">error</span> <span class="token string">"oops"</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">; => NIL</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="自定义条件"><a aria-hidden="true" tabindex="-1" href="#自定义条件"><span class="icon icon-link"></span></a>自定义条件</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">define-condition</span> my-error <span class="token punctuation">(</span><span class="token car">error</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">code</span> <span class="token lisp-property property">:initarg</span> <span class="token lisp-property property">:code</span> <span class="token lisp-property property">:reader</span> code<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">handler-case</span> <span class="token punctuation">(</span><span class="token keyword">error</span> <span class="token quoted-symbol variable symbol">'my-error</span> <span class="token lisp-property property">:code</span> <span class="token number">42</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">my-error</span> <span class="token punctuation">(</span><span class="token car">e</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">code</span> e<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => 42</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="清理资源"><a aria-hidden="true" tabindex="-1" href="#清理资源"><span class="icon icon-link"></span></a>清理资源</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">unwind-protect</span>
+</span><span class="code-line">     <span class="token punctuation">(</span><span class="token car">print</span> <span class="token string">"执行操作"</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">print</span> <span class="token string">"总会执行"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>类似其他语言的 <code>finally</code></p>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="重启-restart"><a aria-hidden="true" tabindex="-1" href="#重启-restart"><span class="icon icon-link"></span></a>重启 (restart)</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">parse-item</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">s</span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">restart-case</span> <span class="token punctuation">(</span><span class="token car">parse-integer</span> s<span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token punctuation">(</span><span class="token car">use-value</span> <span class="token punctuation">(</span><span class="token car">v</span><span class="token punctuation">)</span> v<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">handler-bind</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword">error</span> <span class="token punctuation">(</span><span class="token lambda"><span class="token keyword">lambda</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">e</span></span><span class="token punctuation">)</span></span>
+</span><span class="code-line">                        <span class="token punctuation">(</span><span class="token declare keyword">declare</span> <span class="token punctuation">(</span><span class="token car">ignore</span> e<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">                        <span class="token punctuation">(</span><span class="token car">invoke-restart</span> <span class="token quoted-symbol variable symbol">'use-value</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token car">mapcar</span> <span class="token quoted-symbol variable symbol">#'parse-item</span> <span class="token punctuation">'(</span><span class="token string">"1"</span> <span class="token string">"x"</span> <span class="token string">"3"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment">; => (1 0 3)</span>
+</span></code></pre>
+<p><code>handler-bind</code> 不展开调用栈，可以从出错的位置继续执行</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="包与项目"><a aria-hidden="true" tabindex="-1" href="#包与项目"><span class="icon icon-link"></span></a>包与项目</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="定义包"><a aria-hidden="true" tabindex="-1" href="#定义包"><span class="icon icon-link"></span></a>定义包</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">defpackage</span> <span class="token lisp-property property">:my-app</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token lisp-property property">:use</span> <span class="token lisp-property property">:cl</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token punctuation">(</span><span class="token lisp-property property">:export</span> #<span class="token lisp-property property">:main</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">in-package</span> <span class="token lisp-property property">:my-app</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">main</span> <span class="token punctuation">(</span><span class="token arguments"></span><span class="token punctuation">)</span></span> <span class="token punctuation">(</span><span class="token car">print</span> <span class="token string">"started"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="访问符号"><a aria-hidden="true" tabindex="-1" href="#访问符号"><span class="icon icon-link"></span></a>访问符号</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">写法</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>my-app:main</code></td>
+<td align="left">已导出的符号</td>
+</tr>
+<tr>
+<td align="left"><code>my-app::helper</code></td>
+<td align="left">内部符号</td>
+</tr>
+<tr>
+<td align="left"><code>:main</code></td>
+<td align="left">关键字</td>
+</tr>
+<tr>
+<td align="left"><code>#:main</code></td>
+<td align="left">不属于任何包的符号</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="asdf-系统定义"><a aria-hidden="true" tabindex="-1" href="#asdf-系统定义"><span class="icon icon-link"></span></a>ASDF 系统定义</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token comment">;; my-app.asd</span>
+</span><span class="code-line"><span class="token punctuation">(</span><span class="token car">asdf</span><span class="token lisp-property property">:defsystem</span> <span class="token string">"my-app"</span>
+</span><span class="code-line">  <span class="token lisp-property property">:depends-on</span> <span class="token punctuation">(</span><span class="token string">"alexandria"</span><span class="token punctuation">)</span>
+</span><span class="code-line">  <span class="token lisp-property property">:serial</span> <span class="token boolean">t</span>
+</span><span class="code-line">  <span class="token lisp-property property">:components</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token lisp-property property">:file</span> <span class="token string">"package"</span><span class="token punctuation">)</span>
+</span><span class="code-line">               <span class="token punctuation">(</span><span class="token lisp-property property">:file</span> <span class="token string">"main"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="生成可执行文件"><a aria-hidden="true" tabindex="-1" href="#生成可执行文件"><span class="icon icon-link"></span></a>生成可执行文件</h3><div class="wrap-body">
+<pre class="language-lisp"><code class="language-lisp code-highlight"><span class="code-line"><span class="token punctuation">(</span><span class="token car">sb-ext</span><span class="token lisp-property property">:save-lisp-and-die</span> <span class="token string">"my-app"</span>
+</span><span class="code-line">  <span class="token lisp-property property">:toplevel</span> <span class="token quoted-symbol variable symbol">#'my-app</span><span class="token lisp-property property">:main</span>
+</span><span class="code-line">  <span class="token lisp-property property">:executable</span> <span class="token boolean">t</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>仅适用于 SBCL</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="调试与查询"><a aria-hidden="true" tabindex="-1" href="#调试与查询"><span class="icon icon-link"></span></a>调试与查询</h3><div class="wrap-body">
+<table class="show-header">
+<thead>
+<tr>
+<th align="left">表达式</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>(describe 'car)</code></td>
+<td align="left">查看符号的说明</td>
+</tr>
+<tr>
+<td align="left"><code>(documentation 'car 'function)</code></td>
+<td align="left">文档字符串</td>
+</tr>
+<tr>
+<td align="left"><code>(apropos "string-")</code></td>
+<td align="left">搜索符号</td>
+</tr>
+<tr>
+<td align="left"><code>(inspect obj)</code></td>
+<td align="left">交互式查看对象</td>
+</tr>
+<tr>
+<td align="left"><code>(trace fn)</code> <code>(untrace fn)</code></td>
+<td align="left">开启、关闭调用跟踪</td>
+</tr>
+<tr>
+<td align="left"><code>(time (fn))</code></td>
+<td align="left">测量运行时间与内存</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header-->
+</div></div></div></div></div><div class="wrap h2body-not-exist"><div class="wrap-header h2wrap"><h2 id="另见"><a aria-hidden="true" tabindex="-1" href="#另见"><span class="icon icon-link"></span></a>另见</h2><div class="wrap-body">
+<ul>
+<li><a href="https://common-lisp.net/">Common Lisp 官方社区</a> <em>(common-lisp.net)</em></li>
+<li><a href="https://lispcookbook.github.io/cl-cookbook/">Common Lisp Cookbook</a> <em>(lispcookbook.github.io)</em></li>
+<li><a href="https://www.lispworks.com/documentation/HyperSpec/Front/">Common Lisp HyperSpec</a> <em>(lispworks.com)</em></li>
+<li><a href="https://gigamonkeys.com/book/">Practical Common Lisp</a> <em>(gigamonkeys.com)</em></li>
+<li><a href="https://www.sbcl.org/manual/">SBCL 手册</a> <em>(sbcl.org)</em></li>
+</ul>
+</div></div><div class="h2wrap-body"></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
