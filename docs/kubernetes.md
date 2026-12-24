@@ -35,8 +35,8 @@ $ kubectl describe po
 $ kubectl get po --show-labels # 查看容器组的labels
 $ kubectl get po -l app=nginx
 $ kubectl get po -o yaml
-$ kubectl get pod [pod_name] -o yaml --export
-$ kubectl get pod [pod_name] -o yaml --export > nameoffile.yaml 
+$ kubectl get pod [pod_name] -o yaml
+$ kubectl get pod [pod_name] -o yaml > nameoffile.yaml
 # 以yaml格式导出容器组信息到yaml文件
 $ kubectl get pods --field-selector status.phase=Running     
 # 使用字段选择器筛选出容器组信息
@@ -322,9 +322,9 @@ $ kubectl create deploy [deploy_name] \
 <!--rehype:wrap-class=col-span-2-->
 
 ```bash
-$ kubectl create deploy [deploy_name] --image=nginx --dry-run -o yaml > deploy.yaml
-$ kubectl get po [pod_name] -o yaml --export > pod.yaml
-$ kubectl run nginx --image=nginx:alpine --dry-run -o -yaml > deploy.yaml
+$ kubectl create deploy [deploy_name] --image=nginx --dry-run=client -o yaml > deploy.yaml
+$ kubectl get po [pod_name] -o yaml > pod.yaml
+$ kubectl run nginx --image=nginx:alpine --dry-run=client -o yaml > deploy.yaml
 ```
 
 ### 容器交互
