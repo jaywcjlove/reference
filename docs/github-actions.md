@@ -145,9 +145,9 @@ jobs:
       output2: ${{ steps.step2.outputs.test }}
     steps:
       - id: step1
-        run: echo "::set-output name=test::hello"
+        run: echo "test=hello" >> "$GITHUB_OUTPUT"
       - id: step2
-        run: echo "::set-output name=test::world"
+        run: echo "test=world" >> "$GITHUB_OUTPUT"
   job2:
     runs-on: ubuntu-latest
     needs: job1
