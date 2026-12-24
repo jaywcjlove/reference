@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Maven 备忘清单
+ &#x26;  maven cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="Maven 是 Apache 的项目构建与依赖管理工具，主要用于 Java 项目，通过 pom.xml 描述项目。本清单基于 Maven 3
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="maven,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/maven.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="maven-备忘清单"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="1em" width="1em">
+  <path d="M107.946667 838.4l57.173333 23.893333v-385.28l-103.68 250.026667c-17.493333 43.52 3.413333 93.44 46.506667 111.36z m832-157.866667L728.32 169.813333a85.888 85.888 0 0 0-77.226667-52.48c-11.093333 0-22.613333 1.706667-33.706666 6.4L302.933333 253.866667a85.290667 85.290667 0 0 0-46.08 110.933333l211.626667 510.72a85.248 85.248 0 0 0 110.933333 46.08l314.026667-130.133333a85.077333 85.077333 0 0 0 46.506667-110.933334zM336.213333 373.333333c-23.466667 0-42.666667-19.2-42.666666-42.666666s19.2-42.666667 42.666666-42.666667 42.666667 19.2 42.666667 42.666667-19.2 42.666667-42.666667 42.666666z m-85.333333 469.333334c0 46.933333 38.4 85.333333 85.333333 85.333333h61.866667l-147.2-355.84v270.506667z"></path>
+</svg><a aria-hidden="true" tabindex="-1" href="#maven-备忘清单"><span class="icon icon-link"></span></a>Maven 备忘清单</h1><div class="wrap-body">
+<p><a href="https://maven.apache.org">Maven</a> 是 Apache 的项目构建与依赖管理工具，主要用于 Java 项目，通过 <code>pom.xml</code> 描述项目。本清单基于 Maven 3</p>
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#安装">安装</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#创建项目">创建项目</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#标准目录结构">标准目录结构</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#常用命令">常用命令</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#maven-wrapper">Maven Wrapper</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#pomxml">pom.xml</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#最小的-pomxml">最小的 pom.xml</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#坐标">坐标</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#属性">属性</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#依赖">依赖</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#资源过滤">资源过滤</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#依赖管理">依赖管理</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#依赖范围-scope">依赖范围 scope</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#查看依赖">查看依赖</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#统一管理版本">统一管理版本</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#排除传递依赖">排除传递依赖</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#检查更新">检查更新</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#版本冲突规则">版本冲突规则</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#生命周期">生命周期</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#default-生命周期">default 生命周期</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#clean-与-site-生命周期">clean 与 site 生命周期</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#阶段与插件目标">阶段与插件目标</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#jar-打包的默认绑定">jar 打包的默认绑定</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#命令行选项">命令行选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#常用选项">常用选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#多模块选项">多模块选项</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#测试相关">测试相关</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#排查问题">排查问题</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#插件">插件</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#编译器版本">编译器版本</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#可执行-jar">可执行 jar</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#包含依赖的-jar">包含依赖的 jar</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#运行主类">运行主类</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#安装本地-jar">安装本地 jar</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#多模块与-profile">多模块与 Profile</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#父-pom">父 POM</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#子模块">子模块</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#构建部分模块">构建部分模块</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#定义-profile">定义 Profile</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#激活-profile">激活 Profile</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#仓库与-settingsxml">仓库与 settings.xml</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#配置镜像">配置镜像</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#仓库认证">仓库认证</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#代理">代理</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#额外的仓库">额外的仓库</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#发布到仓库">发布到仓库</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#另见">另见</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="安装"><a aria-hidden="true" tabindex="-1" href="#安装"><span class="icon icon-link"></span></a>安装</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># macOS / Linux (Homebrew)</span>
+</span><span class="code-line">$ brew <span class="token function">install</span> maven
+</span><span class="code-line"><span class="token comment"># Debian / Ubuntu</span>
+</span><span class="code-line">$ <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> maven
+</span><span class="code-line"><span class="token comment"># SDKMAN</span>
+</span><span class="code-line">$ sdk <span class="token function">install</span> maven
+</span></code></pre>
+<p>查看版本与所用的 JDK</p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ mvn <span class="token parameter variable">-v</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="创建项目"><a aria-hidden="true" tabindex="-1" href="#创建项目"><span class="icon icon-link"></span></a>创建项目</h3><div class="wrap-body">
+<pre class="wrap-text"><code class="language-bash code-highlight"><span class="code-line">$ mvn archetype:generate <span class="token punctuation">\</span>
+</span><span class="code-line">  <span class="token parameter variable">-DgroupId</span><span class="token operator">=</span>com.example <span class="token punctuation">\</span>
+</span><span class="code-line">  <span class="token parameter variable">-DartifactId</span><span class="token operator">=</span>my-app <span class="token punctuation">\</span>
+</span><span class="code-line">  <span class="token parameter variable">-DarchetypeArtifactId</span><span class="token operator">=</span>maven-archetype-quickstart <span class="token punctuation">\</span>
+</span><span class="code-line">  <span class="token parameter variable">-DinteractiveMode</span><span class="token operator">=</span>false
+</span></code></pre>
+<!--rehype:className=wrap-text-->
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="标准目录结构"><a aria-hidden="true" tabindex="-1" href="#标准目录结构"><span class="icon icon-link"></span></a>标准目录结构</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">my-app
+</span><span class="code-line">├── pom.xml
+</span><span class="code-line">├── src
+</span><span class="code-line">│   ├── main
+</span><span class="code-line">│   │   ├── <span class="token function">java</span>       <span class="token comment"># 源代码</span>
+</span><span class="code-line">│   │   ├── resources  <span class="token comment"># 资源文件</span>
+</span><span class="code-line">│   │   └── webapp     <span class="token comment"># Web 应用文件</span>
+</span><span class="code-line">│   └── <span class="token builtin class-name">test</span>
+</span><span class="code-line">│       ├── <span class="token function">java</span>       <span class="token comment"># 测试代码</span>
+</span><span class="code-line">│       └── resources  <span class="token comment"># 测试资源</span>
+</span><span class="code-line">└── target             <span class="token comment"># 构建输出</span>
+</span></code></pre>
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">位置</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>~/.m2/repository</code></td>
+<td align="left">本地仓库</td>
+</tr>
+<tr>
+<td align="left"><code>~/.m2/settings.xml</code></td>
+<td align="left">用户配置</td>
+</tr>
+<tr>
+<td align="left"><code>.mvn/maven.config</code></td>
+<td align="left">项目默认命令行参数</td>
+</tr>
+<tr>
+<td align="left"><code>.mvn/jvm.config</code></td>
+<td align="left">项目默认 JVM 参数</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="常用命令"><a aria-hidden="true" tabindex="-1" href="#常用命令"><span class="icon icon-link"></span></a>常用命令</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ mvn clean         <span class="token comment"># 删除 target 目录</span>
+</span><span class="code-line">$ mvn compile       <span class="token comment"># 编译源代码</span>
+</span><span class="code-line">$ mvn <span class="token builtin class-name">test</span>          <span class="token comment"># 运行单元测试</span>
+</span><span class="code-line">$ mvn package       <span class="token comment"># 打包 (jar / war)</span>
+</span><span class="code-line">$ mvn verify        <span class="token comment"># 运行集成测试检查</span>
+</span><span class="code-line">$ mvn <span class="token function">install</span>       <span class="token comment"># 安装到本地仓库</span>
+</span><span class="code-line">$ mvn deploy        <span class="token comment"># 发布到远程仓库</span>
+</span><span class="code-line">$ mvn clean package <span class="token comment"># 清理后重新打包</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="maven-wrapper"><a aria-hidden="true" tabindex="-1" href="#maven-wrapper"><span class="icon icon-link"></span></a>Maven Wrapper</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 为项目生成 mvnw 脚本</span>
+</span><span class="code-line">$ mvn wrapper:wrapper
+</span><span class="code-line"><span class="token comment"># 指定 Maven 版本</span>
+</span><span class="code-line">$ mvn wrapper:wrapper <span class="token parameter variable">-Dmaven</span><span class="token operator">=</span><span class="token number">3.10</span>.3
+</span><span class="code-line"><span class="token comment"># 使用项目指定的 Maven 版本构建</span>
+</span><span class="code-line">$ ./mvnw clean verify
+</span></code></pre>
+<p>使用 <code>mvnw</code> 时无需预先安装 Maven</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="pomxml"><a aria-hidden="true" tabindex="-1" href="#pomxml"><span class="icon icon-link"></span></a>pom.xml</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="最小的-pomxml"><a aria-hidden="true" tabindex="-1" href="#最小的-pomxml"><span class="icon icon-link"></span></a>最小的 pom.xml</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>project</span> <span class="token attr-name">xmlns</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>http://maven.apache.org/POM/4.0.0<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>modelVersion</span><span class="token punctuation">></span></span>4.0.0<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>modelVersion</span><span class="token punctuation">></span></span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>com.example<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>my-app<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>version</span><span class="token punctuation">></span></span>1.0-SNAPSHOT<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>version</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>packaging</span><span class="token punctuation">></span></span>jar<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>packaging</span><span class="token punctuation">></span></span>
+</span><span class="code-line">
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>properties</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>maven.compiler.release</span><span class="token punctuation">></span></span>21<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>maven.compiler.release</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>project.build.sourceEncoding</span><span class="token punctuation">></span></span>UTF-8<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>project.build.sourceEncoding</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>properties</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>project</span><span class="token punctuation">></span></span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="坐标"><a aria-hidden="true" tabindex="-1" href="#坐标"><span class="icon icon-link"></span></a>坐标</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">元素</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>groupId</code></td>
+<td align="left">组织或项目组，如 <code>com.example</code></td>
+</tr>
+<tr>
+<td align="left"><code>artifactId</code></td>
+<td align="left">项目名</td>
+</tr>
+<tr>
+<td align="left"><code>version</code></td>
+<td align="left">版本，<code>-SNAPSHOT</code> 为开发版本</td>
+</tr>
+<tr>
+<td align="left"><code>packaging</code></td>
+<td align="left"><code>jar</code>(默认)、<code>war</code>、<code>pom</code> 等</td>
+</tr>
+<tr>
+<td align="left"><code>classifier</code></td>
+<td align="left">附加构件，如 <code>sources</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="属性"><a aria-hidden="true" tabindex="-1" href="#属性"><span class="icon icon-link"></span></a>属性</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>properties</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>junit.version</span><span class="token punctuation">></span></span>6.1.3<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>junit.version</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>properties</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">引用</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>${junit.version}</code></td>
+<td align="left">自定义属性</td>
+</tr>
+<tr>
+<td align="left"><code>${project.version}</code></td>
+<td align="left">项目版本</td>
+</tr>
+<tr>
+<td align="left"><code>${project.basedir}</code></td>
+<td align="left"><code>pom.xml</code> 所在目录</td>
+</tr>
+<tr>
+<td align="left"><code>${env.HOME}</code></td>
+<td align="left">环境变量</td>
+</tr>
+<tr>
+<td align="left"><code>${java.version}</code></td>
+<td align="left">Java 系统属性</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="依赖"><a aria-hidden="true" tabindex="-1" href="#依赖"><span class="icon icon-link"></span></a>依赖</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>dependencies</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>dependency</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>org.junit.jupiter<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>junit-jupiter<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>version</span><span class="token punctuation">></span></span>6.1.3<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>version</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>scope</span><span class="token punctuation">></span></span>test<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>scope</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>dependency</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>dependencies</span><span class="token punctuation">></span></span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="资源过滤"><a aria-hidden="true" tabindex="-1" href="#资源过滤"><span class="icon icon-link"></span></a>资源过滤</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>build</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>resources</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>resource</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>directory</span><span class="token punctuation">></span></span>src/main/resources<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>directory</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>filtering</span><span class="token punctuation">></span></span>true<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>filtering</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>resource</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>resources</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>build</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<p>启用后，资源文件中的 <code>${...}</code> 会被替换为属性值</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="依赖管理"><a aria-hidden="true" tabindex="-1" href="#依赖管理"><span class="icon icon-link"></span></a>依赖管理</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="依赖范围-scope"><a aria-hidden="true" tabindex="-1" href="#依赖范围-scope"><span class="icon icon-link"></span></a>依赖范围 scope</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table class="show-header left-align">
+<thead>
+<tr>
+<th align="left">范围</th>
+<th align="left">编译</th>
+<th align="left">测试</th>
+<th align="left">运行</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>compile</code></td>
+<td align="left">✓</td>
+<td align="left">✓</td>
+<td align="left">✓</td>
+<td align="left">默认范围</td>
+</tr>
+<tr>
+<td align="left"><code>provided</code></td>
+<td align="left">✓</td>
+<td align="left">✓</td>
+<td align="left">-</td>
+<td align="left">由 JDK 或容器提供，如 Servlet API</td>
+</tr>
+<tr>
+<td align="left"><code>runtime</code></td>
+<td align="left">-</td>
+<td align="left">✓</td>
+<td align="left">✓</td>
+<td align="left">编译时不需要，如 JDBC 驱动</td>
+</tr>
+<tr>
+<td align="left"><code>test</code></td>
+<td align="left">-</td>
+<td align="left">✓</td>
+<td align="left">-</td>
+<td align="left">仅用于测试，如 JUnit</td>
+</tr>
+<tr>
+<td align="left"><code>system</code></td>
+<td align="left">✓</td>
+<td align="left">✓</td>
+<td align="left">-</td>
+<td align="left">使用本地文件路径，不推荐</td>
+</tr>
+<tr>
+<td align="left"><code>import</code></td>
+<td align="left">-</td>
+<td align="left">-</td>
+<td align="left">-</td>
+<td align="left">仅用于 <code>dependencyManagement</code> 中的 <code>pom</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=show-header left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="查看依赖"><a aria-hidden="true" tabindex="-1" href="#查看依赖"><span class="icon icon-link"></span></a>查看依赖</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 依赖树</span>
+</span><span class="code-line">$ mvn dependency:tree
+</span><span class="code-line"><span class="token comment"># 只看某个依赖的来源</span>
+</span><span class="code-line">$ mvn dependency:tree <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-Dincludes</span><span class="token operator">=</span>org.slf4j
+</span><span class="code-line"><span class="token comment"># 查找未声明或未使用的依赖</span>
+</span><span class="code-line">$ mvn dependency:analyze
+</span><span class="code-line"><span class="token comment"># 预先下载依赖</span>
+</span><span class="code-line">$ mvn dependency:go-offline
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="统一管理版本"><a aria-hidden="true" tabindex="-1" href="#统一管理版本"><span class="icon icon-link"></span></a>统一管理版本</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>dependencyManagement</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>dependencies</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token comment">&#x3C;!-- 导入 BOM --></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>dependency</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>org.junit<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>junit-bom<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>version</span><span class="token punctuation">></span></span>6.1.3<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>version</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>type</span><span class="token punctuation">></span></span>pom<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>type</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>scope</span><span class="token punctuation">></span></span>import<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>scope</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>dependency</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>dependencies</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>dependencyManagement</span><span class="token punctuation">></span></span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>dependencies</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token comment">&#x3C;!-- 无需再写版本 --></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>dependency</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>org.junit.jupiter<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>junit-jupiter<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>scope</span><span class="token punctuation">></span></span>test<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>scope</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>dependency</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>dependencies</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<p><code>dependencyManagement</code> 只声明版本，不会引入依赖</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="排除传递依赖"><a aria-hidden="true" tabindex="-1" href="#排除传递依赖"><span class="icon icon-link"></span></a>排除传递依赖</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>dependency</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>com.example<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>lib<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>version</span><span class="token punctuation">></span></span>1.0<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>version</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>exclusions</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>exclusion</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>commons-logging<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>commons-logging<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>exclusion</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>exclusions</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>dependency</span><span class="token punctuation">></span></span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="检查更新"><a aria-hidden="true" tabindex="-1" href="#检查更新"><span class="icon icon-link"></span></a>检查更新</h3><div class="wrap-body">
+<pre class="wrap-text"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 依赖的新版本</span>
+</span><span class="code-line">$ mvn versions:display-dependency-updates
+</span><span class="code-line"><span class="token comment"># 插件的新版本</span>
+</span><span class="code-line">$ mvn versions:display-plugin-updates
+</span><span class="code-line"><span class="token comment"># 修改项目版本</span>
+</span><span class="code-line">$ mvn versions:set <span class="token parameter variable">-DnewVersion</span><span class="token operator">=</span><span class="token number">1.1</span>.0
+</span></code></pre>
+<!--rehype:className=wrap-text-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="版本冲突规则"><a aria-hidden="true" tabindex="-1" href="#版本冲突规则"><span class="icon icon-link"></span></a>版本冲突规则</h3><div class="wrap-body">
+<ul>
+<li><strong>最近者优先</strong>：依赖树中层级最浅的版本生效</li>
+<li><strong>先声明者优先</strong>：层级相同时，先声明的生效</li>
+<li>在 <code>pom.xml</code> 中直接声明的版本优先于传递依赖</li>
+<li><code>dependencyManagement</code> 中的版本优先于传递依赖的版本</li>
+</ul>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="生命周期"><a aria-hidden="true" tabindex="-1" href="#生命周期"><span class="icon icon-link"></span></a>生命周期</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="default-生命周期"><a aria-hidden="true" tabindex="-1" href="#default-生命周期"><span class="icon icon-link"></span></a>default 生命周期</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">阶段</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>validate</code></td>
+<td align="left">校验项目信息</td>
+</tr>
+<tr>
+<td align="left"><code>compile</code></td>
+<td align="left">编译源代码</td>
+</tr>
+<tr>
+<td align="left"><code>test</code></td>
+<td align="left">运行单元测试</td>
+</tr>
+<tr>
+<td align="left"><code>package</code></td>
+<td align="left">打包，如生成 JAR</td>
+</tr>
+<tr>
+<td align="left"><code>integration-test</code></td>
+<td align="left">运行集成测试</td>
+</tr>
+<tr>
+<td align="left"><code>verify</code></td>
+<td align="left">检查集成测试结果</td>
+</tr>
+<tr>
+<td align="left"><code>install</code></td>
+<td align="left">安装到本地仓库</td>
+</tr>
+<tr>
+<td align="left"><code>deploy</code></td>
+<td align="left">发布到远程仓库</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p>执行某个阶段时，会依次执行它<strong>之前的所有阶段</strong></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="clean-与-site-生命周期"><a aria-hidden="true" tabindex="-1" href="#clean-与-site-生命周期"><span class="icon icon-link"></span></a>clean 与 site 生命周期</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">阶段</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>clean</code></td>
+<td align="left">删除上次构建的输出</td>
+</tr>
+<tr>
+<td align="left"><code>site</code></td>
+<td align="left">生成项目站点文档</td>
+</tr>
+<tr>
+<td align="left"><code>site-deploy</code></td>
+<td align="left">发布站点文档</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p>三个生命周期相互独立，可组合使用：<code>mvn clean install</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="阶段与插件目标"><a aria-hidden="true" tabindex="-1" href="#阶段与插件目标"><span class="icon icon-link"></span></a>阶段与插件目标</h3><div class="wrap-body">
+<pre class="wrap-text"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 执行阶段</span>
+</span><span class="code-line">$ mvn package
+</span><span class="code-line"><span class="token comment"># 执行插件目标 (插件前缀:目标)</span>
+</span><span class="code-line">$ mvn dependency:tree
+</span><span class="code-line"><span class="token comment"># 同时执行</span>
+</span><span class="code-line">$ mvn clean dependency:copy-dependencies package
+</span></code></pre>
+<!--rehype:className=wrap-text-->
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="jar-打包的默认绑定"><a aria-hidden="true" tabindex="-1" href="#jar-打包的默认绑定"><span class="icon icon-link"></span></a>jar 打包的默认绑定</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">阶段</th>
+<th align="left">插件目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>process-resources</code></td>
+<td align="left"><code>resources:resources</code></td>
+</tr>
+<tr>
+<td align="left"><code>compile</code></td>
+<td align="left"><code>compiler:compile</code></td>
+</tr>
+<tr>
+<td align="left"><code>process-test-resources</code></td>
+<td align="left"><code>resources:testResources</code></td>
+</tr>
+<tr>
+<td align="left"><code>test-compile</code></td>
+<td align="left"><code>compiler:testCompile</code></td>
+</tr>
+<tr>
+<td align="left"><code>test</code></td>
+<td align="left"><code>surefire:test</code></td>
+</tr>
+<tr>
+<td align="left"><code>package</code></td>
+<td align="left"><code>jar:jar</code></td>
+</tr>
+<tr>
+<td align="left"><code>install</code></td>
+<td align="left"><code>install:install</code></td>
+</tr>
+<tr>
+<td align="left"><code>deploy</code></td>
+<td align="left"><code>deploy:deploy</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="命令行选项"><a aria-hidden="true" tabindex="-1" href="#命令行选项"><span class="icon icon-link"></span></a>命令行选项</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="常用选项"><a aria-hidden="true" tabindex="-1" href="#常用选项"><span class="icon icon-link"></span></a>常用选项</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-D key=value</code></td>
+<td align="left">定义用户属性</td>
+</tr>
+<tr>
+<td align="left"><code>-P &#x3C;id></code></td>
+<td align="left">激活 profile</td>
+</tr>
+<tr>
+<td align="left"><code>-f &#x3C;file></code></td>
+<td align="left">指定 POM 文件或目录</td>
+</tr>
+<tr>
+<td align="left"><code>-s &#x3C;file></code></td>
+<td align="left">指定用户 <code>settings.xml</code></td>
+</tr>
+<tr>
+<td align="left"><code>-o</code></td>
+<td align="left">离线模式</td>
+</tr>
+<tr>
+<td align="left"><code>-U</code></td>
+<td align="left">强制检查快照更新</td>
+</tr>
+<tr>
+<td align="left"><code>-B</code></td>
+<td align="left">非交互(批处理)模式</td>
+</tr>
+<tr>
+<td align="left"><code>-q</code></td>
+<td align="left">只输出错误</td>
+</tr>
+<tr>
+<td align="left"><code>-X</code></td>
+<td align="left">输出调试信息</td>
+</tr>
+<tr>
+<td align="left"><code>-e</code></td>
+<td align="left">输出错误堆栈</td>
+</tr>
+<tr>
+<td align="left"><code>-ntp</code></td>
+<td align="left">不显示下载进度</td>
+</tr>
+<tr>
+<td align="left"><code>-T 4</code> / <code>-T 1C</code></td>
+<td align="left">4 个线程 / 每核 1 个线程</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="多模块选项"><a aria-hidden="true" tabindex="-1" href="#多模块选项"><span class="icon icon-link"></span></a>多模块选项</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>-pl &#x3C;模块></code></td>
+<td align="left">只构建指定模块</td>
+</tr>
+<tr>
+<td align="left"><code>-am</code></td>
+<td align="left">同时构建其依赖的模块</td>
+</tr>
+<tr>
+<td align="left"><code>-amd</code></td>
+<td align="left">同时构建依赖它的模块</td>
+</tr>
+<tr>
+<td align="left"><code>-rf &#x3C;模块></code></td>
+<td align="left">从指定模块继续构建</td>
+</tr>
+<tr>
+<td align="left"><code>-N</code></td>
+<td align="left">不构建子模块</td>
+</tr>
+<tr>
+<td align="left"><code>-ff</code></td>
+<td align="left">遇到失败立即停止(默认)</td>
+</tr>
+<tr>
+<td align="left"><code>-fae</code></td>
+<td align="left">最后才报告失败</td>
+</tr>
+<tr>
+<td align="left"><code>-fn</code></td>
+<td align="left">忽略所有失败</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="测试相关"><a aria-hidden="true" tabindex="-1" href="#测试相关"><span class="icon icon-link"></span></a>测试相关</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 运行单个测试类</span>
+</span><span class="code-line">$ mvn <span class="token builtin class-name">test</span> <span class="token parameter variable">-Dtest</span><span class="token operator">=</span>UserTest
+</span><span class="code-line"><span class="token comment"># 运行单个测试方法</span>
+</span><span class="code-line">$ mvn <span class="token builtin class-name">test</span> <span class="token parameter variable">-Dtest</span><span class="token operator">=</span>UserTest<span class="token comment">#login</span>
+</span><span class="code-line"><span class="token comment"># 使用通配符</span>
+</span><span class="code-line">$ mvn <span class="token builtin class-name">test</span> <span class="token parameter variable">-Dtest</span><span class="token operator">=</span><span class="token string">'User*Test'</span>
+</span><span class="code-line"><span class="token comment"># 不运行测试，但仍编译测试代码</span>
+</span><span class="code-line">$ mvn package <span class="token parameter variable">-DskipTests</span>
+</span><span class="code-line"><span class="token comment"># 不编译也不运行测试</span>
+</span><span class="code-line">$ mvn package <span class="token parameter variable">-Dmaven.test.skip</span><span class="token operator">=</span>true
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="排查问题"><a aria-hidden="true" tabindex="-1" href="#排查问题"><span class="icon icon-link"></span></a>排查问题</h3><div class="wrap-body">
+<pre class="wrap-text"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 合并父 POM 后的完整 POM</span>
+</span><span class="code-line">$ mvn help:effective-pom
+</span><span class="code-line"><span class="token comment"># 实际生效的 settings.xml</span>
+</span><span class="code-line">$ mvn help:effective-settings
+</span><span class="code-line"><span class="token comment"># 当前激活的 profile</span>
+</span><span class="code-line">$ mvn help:active-profiles
+</span><span class="code-line"><span class="token comment"># 查看插件的用法</span>
+</span><span class="code-line">$ mvn help:describe <span class="token parameter variable">-Dplugin</span><span class="token operator">=</span>compiler <span class="token parameter variable">-Ddetail</span>
+</span></code></pre>
+<!--rehype:className=wrap-text-->
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="插件"><a aria-hidden="true" tabindex="-1" href="#插件"><span class="icon icon-link"></span></a>插件</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="编译器版本"><a aria-hidden="true" tabindex="-1" href="#编译器版本"><span class="icon icon-link"></span></a>编译器版本</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>plugin</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>org.apache.maven.plugins<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>maven-compiler-plugin<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>version</span><span class="token punctuation">></span></span>3.16.0<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>version</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>configuration</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>release</span><span class="token punctuation">></span></span>21<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>release</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>configuration</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>plugin</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<p>等同于设置属性 <code>maven.compiler.release</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="可执行-jar"><a aria-hidden="true" tabindex="-1" href="#可执行-jar"><span class="icon icon-link"></span></a>可执行 jar</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>plugin</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>org.apache.maven.plugins<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>maven-jar-plugin<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>version</span><span class="token punctuation">></span></span>3.5.1<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>version</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>configuration</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>archive</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>manifest</span><span class="token punctuation">></span></span>
+</span><span class="code-line">        <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>mainClass</span><span class="token punctuation">></span></span>com.example.App<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>mainClass</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>manifest</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>archive</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>configuration</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>plugin</span><span class="token punctuation">></span></span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="包含依赖的-jar"><a aria-hidden="true" tabindex="-1" href="#包含依赖的-jar"><span class="icon icon-link"></span></a>包含依赖的 jar</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="wrap-text"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>plugin</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>org.apache.maven.plugins<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>maven-shade-plugin<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>version</span><span class="token punctuation">></span></span>3.6.2<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>version</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>executions</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>execution</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>phase</span><span class="token punctuation">></span></span>package<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>phase</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>goals</span><span class="token punctuation">></span></span>
+</span><span class="code-line">        <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>goal</span><span class="token punctuation">></span></span>shade<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>goal</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>goals</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>configuration</span><span class="token punctuation">></span></span>
+</span><span class="code-line">        <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>transformers</span><span class="token punctuation">></span></span>
+</span><span class="code-line">          <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>transformer</span> <span class="token attr-name">implementation</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span>
+</span></span></span><span class="code-line"><span class="token tag"><span class="token attr-value"><span class="token punctuation">"</span>org.apache.maven.plugins.shade.resource.ManifestResourceTransformer<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+</span><span class="code-line">            <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>mainClass</span><span class="token punctuation">></span></span>com.example.App<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>mainClass</span><span class="token punctuation">></span></span>
+</span><span class="code-line">          <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>transformer</span><span class="token punctuation">></span></span>
+</span><span class="code-line">        <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>transformers</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>configuration</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>execution</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>executions</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>plugin</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<!--rehype:className=wrap-text-->
+<p>以上插件写在 <code>&#x3C;build>&#x3C;plugins></code> 中</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="运行主类"><a aria-hidden="true" tabindex="-1" href="#运行主类"><span class="icon icon-link"></span></a>运行主类</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ mvn compile exec:java <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-Dexec.mainClass</span><span class="token operator">=</span>com.example.App <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-Dexec.args</span><span class="token operator">=</span><span class="token string">"a b"</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="安装本地-jar"><a aria-hidden="true" tabindex="-1" href="#安装本地-jar"><span class="icon icon-link"></span></a>安装本地 jar</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ mvn install:install-file <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-Dfile</span><span class="token operator">=</span>lib.jar <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-DgroupId</span><span class="token operator">=</span>com.example <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-DartifactId</span><span class="token operator">=</span>lib <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-Dversion</span><span class="token operator">=</span><span class="token number">1.0</span> <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-Dpackaging</span><span class="token operator">=</span>jar
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="多模块与-profile"><a aria-hidden="true" tabindex="-1" href="#多模块与-profile"><span class="icon icon-link"></span></a>多模块与 Profile</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="父-pom"><a aria-hidden="true" tabindex="-1" href="#父-pom"><span class="icon icon-link"></span></a>父 POM</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>com.example<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>parent<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>version</span><span class="token punctuation">></span></span>1.0<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>version</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>packaging</span><span class="token punctuation">></span></span>pom<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>packaging</span><span class="token punctuation">></span></span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>modules</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>module</span><span class="token punctuation">></span></span>core<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>module</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>module</span><span class="token punctuation">></span></span>web<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>module</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>modules</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<p>父 POM 的 <code>packaging</code> 必须是 <code>pom</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="子模块"><a aria-hidden="true" tabindex="-1" href="#子模块"><span class="icon icon-link"></span></a>子模块</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>parent</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>groupId</span><span class="token punctuation">></span></span>com.example<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>groupId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>parent<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>version</span><span class="token punctuation">></span></span>1.0<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>version</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>parent</span><span class="token punctuation">></span></span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>artifactId</span><span class="token punctuation">></span></span>web<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>artifactId</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<p><code>groupId</code> 和 <code>version</code> 继承自父 POM</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="构建部分模块"><a aria-hidden="true" tabindex="-1" href="#构建部分模块"><span class="icon icon-link"></span></a>构建部分模块</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 构建 web 及其依赖的模块</span>
+</span><span class="code-line">$ mvn <span class="token parameter variable">-pl</span> web <span class="token parameter variable">-am</span> package
+</span><span class="code-line"><span class="token comment"># 构建 core 及依赖它的模块</span>
+</span><span class="code-line">$ mvn <span class="token parameter variable">-pl</span> core <span class="token parameter variable">-amd</span> package
+</span><span class="code-line"><span class="token comment"># 从 web 模块继续失败的构建</span>
+</span><span class="code-line">$ mvn <span class="token function">install</span> <span class="token parameter variable">-rf</span> :web
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="定义-profile"><a aria-hidden="true" tabindex="-1" href="#定义-profile"><span class="icon icon-link"></span></a>定义 Profile</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>profiles</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>profile</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>id</span><span class="token punctuation">></span></span>dev<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>id</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>activation</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>activeByDefault</span><span class="token punctuation">></span></span>true<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>activeByDefault</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>activation</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>properties</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>db.url</span><span class="token punctuation">></span></span>jdbc:h2:mem:dev<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>db.url</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>properties</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>profile</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>profile</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>id</span><span class="token punctuation">></span></span>ci<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>id</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>activation</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>property</span><span class="token punctuation">></span></span>
+</span><span class="code-line">        <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>name</span><span class="token punctuation">></span></span>env.CI<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>name</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>property</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>activation</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>profile</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>profiles</span><span class="token punctuation">></span></span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="激活-profile"><a aria-hidden="true" tabindex="-1" href="#激活-profile"><span class="icon icon-link"></span></a>激活 Profile</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 激活</span>
+</span><span class="code-line">$ mvn package <span class="token parameter variable">-P</span> prod
+</span><span class="code-line"><span class="token comment"># 激活多个</span>
+</span><span class="code-line">$ mvn package <span class="token parameter variable">-P</span> prod,docker
+</span><span class="code-line"><span class="token comment"># 停用</span>
+</span><span class="code-line">$ mvn package <span class="token parameter variable">-P</span> <span class="token string">'!dev'</span>
+</span></code></pre>
+<p>还可以按 JDK 版本、操作系统、属性或文件是否存在自动激活</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="仓库与-settingsxml"><a aria-hidden="true" tabindex="-1" href="#仓库与-settingsxml"><span class="icon icon-link"></span></a>仓库与 settings.xml</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="配置镜像"><a aria-hidden="true" tabindex="-1" href="#配置镜像"><span class="icon icon-link"></span></a>配置镜像</h3><div class="wrap-body">
+<pre class="wrap-text"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>settings</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>mirrors</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>mirror</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>id</span><span class="token punctuation">></span></span>aliyun<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>id</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>mirrorOf</span><span class="token punctuation">></span></span>central<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>mirrorOf</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>url</span><span class="token punctuation">></span></span>https://maven.aliyun.com/repository/public<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>url</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>mirror</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>mirrors</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>settings</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<!--rehype:className=wrap-text-->
+<p>写在 <code>~/.m2/settings.xml</code> 中</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="仓库认证"><a aria-hidden="true" tabindex="-1" href="#仓库认证"><span class="icon icon-link"></span></a>仓库认证</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>settings</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>servers</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>server</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>id</span><span class="token punctuation">></span></span>company<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>id</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>username</span><span class="token punctuation">></span></span>${env.MAVEN_USER}<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>username</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>password</span><span class="token punctuation">></span></span>${env.MAVEN_PASS}<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>password</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>server</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>servers</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>settings</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<p><code>id</code> 需与 <code>pom.xml</code> 中仓库的 <code>id</code> 一致</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="代理"><a aria-hidden="true" tabindex="-1" href="#代理"><span class="icon icon-link"></span></a>代理</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>settings</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>proxies</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>proxy</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>active</span><span class="token punctuation">></span></span>true<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>active</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>protocol</span><span class="token punctuation">></span></span>http<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>protocol</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>host</span><span class="token punctuation">></span></span>127.0.0.1<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>host</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>port</span><span class="token punctuation">></span></span>7890<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>port</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>nonProxyHosts</span><span class="token punctuation">></span></span>localhost<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>nonProxyHosts</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>proxy</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>proxies</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>settings</span><span class="token punctuation">></span></span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="额外的仓库"><a aria-hidden="true" tabindex="-1" href="#额外的仓库"><span class="icon icon-link"></span></a>额外的仓库</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>repositories</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>repository</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>id</span><span class="token punctuation">></span></span>company<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>id</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>url</span><span class="token punctuation">></span></span>https://repo.example.com/maven<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>url</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>snapshots</span><span class="token punctuation">></span></span>
+</span><span class="code-line">      <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>enabled</span><span class="token punctuation">></span></span>true<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>enabled</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>snapshots</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>repository</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>repositories</span><span class="token punctuation">></span></span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="发布到仓库"><a aria-hidden="true" tabindex="-1" href="#发布到仓库"><span class="icon icon-link"></span></a>发布到仓库</h3><div class="wrap-body">
+<pre class="language-xml"><code class="language-xml code-highlight"><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>distributionManagement</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>repository</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>id</span><span class="token punctuation">></span></span>company<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>id</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>url</span><span class="token punctuation">></span></span>https://repo.example.com/releases<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>url</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>repository</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>snapshotRepository</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>id</span><span class="token punctuation">></span></span>company<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>id</span><span class="token punctuation">></span></span>
+</span><span class="code-line">    <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;</span>url</span><span class="token punctuation">></span></span>https://repo.example.com/snapshots<span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>url</span><span class="token punctuation">></span></span>
+</span><span class="code-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>snapshotRepository</span><span class="token punctuation">></span></span>
+</span><span class="code-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&#x3C;/</span>distributionManagement</span><span class="token punctuation">></span></span>
+</span></code></pre>
+<p>配置后执行 <code>mvn deploy</code></p>
+</div></div></div></div></div><div class="wrap h2body-not-exist"><div class="wrap-header h2wrap"><h2 id="另见"><a aria-hidden="true" tabindex="-1" href="#另见"><span class="icon icon-link"></span></a>另见</h2><div class="wrap-body">
+<ul>
+<li><a href="https://maven.apache.org">Maven 官网</a> <em>(maven.apache.org)</em></li>
+<li><a href="https://maven.apache.org/pom.html">POM 参考</a> <em>(maven.apache.org)</em></li>
+<li><a href="https://maven.apache.org/settings.html">settings.xml 参考</a> <em>(maven.apache.org)</em></li>
+<li><a href="https://maven.apache.org/plugins/">Maven 插件列表</a> <em>(maven.apache.org)</em></li>
+<li><a href="https://central.sonatype.com">Maven 中央仓库</a> <em>(central.sonatype.com)</em></li>
+</ul>
+</div></div><div class="h2wrap-body"></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
