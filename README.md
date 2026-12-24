@@ -326,6 +326,7 @@ Quick Reference
 [CocoaPods](./docs/cocoapods.md)<!--rehype:style=background:rgb(251 0 6);&class=tag&data-lang=C/C++-->
 [Cargo](./docs/cargo.md)<!--rehype:style=background:rgb(71 71 71);&class=tag&data-lang=Rust-->
 [Homebrew](./docs/homebrew.md)<!--rehype:style=background:rgb(252 185 87);&class=tag&data-lang=macOS-->
+[Maven](./docs/maven.md)<!--rehype:style=background:rgb(199 26 54);&class=tag&data-lang=Java-->
 [Pacman](./docs/pacman.md)<!--rehype:style=background:rgb(24 147 209);&class=tag contributing&data-lang=Linux-->
 [YUM](./docs/yum.md)<!--rehype:style=background:rgb(86 86 123);-->
 [SDKMAN](./docs/sdkman.md)<!--rehype:style=background:rgb(0 118 198);-->
