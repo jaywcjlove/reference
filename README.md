@@ -178,6 +178,7 @@ Quick Reference
 [Swift](./docs/swift.md)<!--rehype:style=background:rgb(240 81 57);-->
 [SwiftUI](./docs/swiftui.md)<!--rehype:style=background:rgb(10 127 247);&class=tag&data-lang=swift-->
 [Spring Boot](./docs/springboot.md)<!--rehype:style=background:rgb(0 149 0);&class=tag&data-lang=Java-->
+[VB.NET](./docs/vbnet.md)<!--rehype:style=background:rgb(81 43 212);-->
 [Verilog](./docs/verilog.md)<!--rehype:style=background:rgb(26 52 143);-->
 [Minio](./docs/minio.md)<!--rehype:style=background:rgb(3 3 128);-->
 <!--rehype:class=home-card-->
