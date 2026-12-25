@@ -728,7 +728,7 @@ Quick Reference
 [docs.willxup.top](https://docs.willxup.top)<!--rehype:target=_blank-->
 [wangchunfei.com](https://ref.wangchunfei.com/)<!--rehype:target=_blank-->
 [object.cool](https://r.object.cool)<!--rehype:target=_blank-->
-[jeremyjone.com](https://ref.jeremyjone.com/)<!--rehype:target=_blank-->
+[jeremyjone.com](https://ref.jeremyjone.com/)<!--rehype:target=_blank&class=contributing&data-info=👆每天自动同步-->
 [gistudy.net](https://reference.gistudy.net/)<!--rehype:target=_blank-->
 [deyout.com](https://ref.deyout.com)<!--rehype:target=_blank-->
 [const.team](https://reference.const.team)<!--rehype:target=_blank-->
