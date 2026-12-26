@@ -41,7 +41,7 @@ export HOMEBREW_INSTALL_FROM_API=1
 `brew install git`         | `安装`一个软件包
 `brew reinstall git`       | 重新`安装`一个软件包
 `brew uninstall git`       | `删除`/`卸载`软件包
-`brew switch git 2.5.0`    | 切换软件包的版本
+`brew install node@24`      | 安装 Homebrew 提供的 Node.js 24 系列。安装后不会自动切换默认版本，可将该配方的 `bin` 目录置于 `PATH` 前面。见[版本化配方](https://docs.brew.sh/Versions)
 `brew unlink git`          | 取消软件包的链接
 `brew link git`            | 链接已有的软件包
 `brew cleanup git`         | 删除旧版本的软件包及依赖
