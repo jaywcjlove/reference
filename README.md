@@ -237,6 +237,7 @@ Quick Reference
 [React Native](./docs/react-native.md)<!--rehype:style=background:rgb(34 143 173);&class=tag&data-lang=React-->
 [Tauri](./docs/tauri.md)<!--rehype:style=background:rgb(103 214 237);&class=contributing-->
 [Wails](./docs/wails.md)<!--rehype:style=background:rgb(194 106 107);&class=contributing-->
+[Qt 6 Widgets QSS](./docs/qt-qss.md)<!--rehype:style=background:rgb(44 111 79);-->
 <!--rehype:class=home-card-->
 
 ## Nodejs
