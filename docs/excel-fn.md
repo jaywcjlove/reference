@@ -167,7 +167,7 @@ Excel 函数备忘清单
 
 | 示例 | 场景 |
 | --- | --- |
-| `=WEBSERVICE("https://api.exchangerate.host/latest?base=CNY")` | 获取网页/API 原始数据 |
+| `=WEBSERVICE("https://allratestoday.com/api/compat/exchangerate-host/latest?base=CNY")` | 获取网页/API 原始数据 |
 | `=FILTERXML(B2,"//rate[@currency='USD']")` | 从 XML 中提取节点值 |
 | `=ENCODEURL(A2)` | URL 参数编码 |
 | `=NUMBERVALUE(FILTERXML(WEBSERVICE("https://example.com/data.xml"),"//price"))` | 抓取并转换网页数字 |
