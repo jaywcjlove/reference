@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>RabbitMQ 备忘清单
+ &#x26;  rabbitmq cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="这是一份 RabbitMQ 消息队列的快速参考备忘单，包含安装、命令行管理、交换机、队列以及消息确认的常用写法。
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="rabbitmq,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/rabbitmq.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="rabbitmq-备忘清单"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="1em" width="1em">
+  <path d="M107.946667 838.4l57.173333 23.893333v-385.28l-103.68 250.026667c-17.493333 43.52 3.413333 93.44 46.506667 111.36z m832-157.866667L728.32 169.813333a85.888 85.888 0 0 0-77.226667-52.48c-11.093333 0-22.613333 1.706667-33.706666 6.4L302.933333 253.866667a85.290667 85.290667 0 0 0-46.08 110.933333l211.626667 510.72a85.248 85.248 0 0 0 110.933333 46.08l314.026667-130.133333a85.077333 85.077333 0 0 0 46.506667-110.933334zM336.213333 373.333333c-23.466667 0-42.666667-19.2-42.666666-42.666666s19.2-42.666667 42.666666-42.666667 42.666667 19.2 42.666667 42.666667-19.2 42.666667-42.666667 42.666666z m-85.333333 469.333334c0 46.933333 38.4 85.333333 85.333333 85.333333h61.866667l-147.2-355.84v270.506667z"></path>
+</svg><a aria-hidden="true" tabindex="-1" href="#rabbitmq-备忘清单"><span class="icon icon-link"></span></a>RabbitMQ 备忘清单</h1><div class="wrap-body">
+<p>这是一份 <a href="https://www.rabbitmq.com/docs">RabbitMQ</a> 消息队列的快速参考备忘单，包含安装、命令行管理、交换机、队列以及消息确认的常用写法。</p>
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#核心概念">核心概念</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#docker-启动">Docker 启动</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#默认端口">默认端口</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#客户端安装">客户端安装</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#连接地址">连接地址</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#命令行管理">命令行管理</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#服务与节点">服务与节点</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#用户与权限">用户与权限</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#虚拟主机">虚拟主机</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#查看运行情况">查看运行情况</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#清空与删除队列">清空与删除队列</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#插件">插件</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#策略">策略</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#交换机">交换机</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#交换机类型">交换机类型</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#topic-通配符">topic 通配符</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#发布订阅-fanout">发布订阅 (fanout)</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#主题订阅-topic">主题订阅 (topic)</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#收发消息">收发消息</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#生产者-python">生产者 (Python)</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#消费者-python">消费者 (Python)</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#生产者-nodejs">生产者 (Node.js)</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#消费者-nodejs">消费者 (Node.js)</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#可靠性">可靠性</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#消息确认">消息确认</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#发布确认">发布确认</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#死信队列">死信队列</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#队列参数">队列参数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#仲裁队列">仲裁队列</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#另见">另见</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="核心概念"><a aria-hidden="true" tabindex="-1" href="#核心概念"><span class="icon icon-link"></span></a>核心概念</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<table class="style-list">
+<thead>
+<tr>
+<th align="left">名称</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>Producer</code></td>
+<td align="left">生产者，发送消息</td>
+</tr>
+<tr>
+<td align="left"><code>Consumer</code></td>
+<td align="left">消费者，接收消息</td>
+</tr>
+<tr>
+<td align="left"><code>Exchange</code></td>
+<td align="left">交换机，按规则把消息路由到队列</td>
+</tr>
+<tr>
+<td align="left"><code>Queue</code></td>
+<td align="left">队列，存储消息</td>
+</tr>
+<tr>
+<td align="left"><code>Binding</code></td>
+<td align="left">交换机与队列之间的绑定关系</td>
+</tr>
+<tr>
+<td align="left"><code>Routing Key</code></td>
+<td align="left">路由键，交换机据此选择队列</td>
+</tr>
+<tr>
+<td align="left"><code>Connection</code></td>
+<td align="left">客户端与服务器的 TCP 连接</td>
+</tr>
+<tr>
+<td align="left"><code>Channel</code></td>
+<td align="left">连接内的轻量级信道，大部分操作在此完成</td>
+</tr>
+<tr>
+<td align="left"><code>Virtual Host</code></td>
+<td align="left">虚拟主机，隔离交换机、队列和权限</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=style-list-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="docker-启动"><a aria-hidden="true" tabindex="-1" href="#docker-启动"><span class="icon icon-link"></span></a>Docker 启动</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ <span class="token function">docker</span> run <span class="token parameter variable">-d</span> <span class="token parameter variable">--name</span> rabbitmq <span class="token punctuation">\</span>
+</span><span class="code-line">  <span class="token parameter variable">-p</span> <span class="token number">5672</span>:5672 <span class="token punctuation">\</span>
+</span><span class="code-line">  <span class="token parameter variable">-p</span> <span class="token number">15672</span>:15672 <span class="token punctuation">\</span>
+</span><span class="code-line">  rabbitmq:4-management
+</span></code></pre>
+<p>管理界面 <a href="http://localhost:15672">http://localhost:15672</a>，默认账号密码均为 <code>guest</code>（仅允许从本机登录）</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="默认端口"><a aria-hidden="true" tabindex="-1" href="#默认端口"><span class="icon icon-link"></span></a>默认端口</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">端口</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>5672</code></td>
+<td align="left">AMQP 0-9-1 与 AMQP 1.0</td>
+</tr>
+<tr>
+<td align="left"><code>5671</code></td>
+<td align="left">AMQP（TLS）</td>
+</tr>
+<tr>
+<td align="left"><code>15672</code></td>
+<td align="left">管理界面与 HTTP API</td>
+</tr>
+<tr>
+<td align="left"><code>15692</code></td>
+<td align="left">Prometheus 指标</td>
+</tr>
+<tr>
+<td align="left"><code>4369</code></td>
+<td align="left">epmd，节点发现</td>
+</tr>
+<tr>
+<td align="left"><code>25672</code></td>
+<td align="left">节点间与命令行工具通信</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="客户端安装"><a aria-hidden="true" tabindex="-1" href="#客户端安装"><span class="icon icon-link"></span></a>客户端安装</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># Python</span>
+</span><span class="code-line">$ pip <span class="token function">install</span> pika
+</span><span class="code-line"><span class="token comment"># Node.js</span>
+</span><span class="code-line">$ <span class="token function">npm</span> <span class="token function">install</span> amqplib
+</span><span class="code-line"><span class="token comment"># Go</span>
+</span><span class="code-line">$ go get github.com/rabbitmq/amqp091-go
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="连接地址"><a aria-hidden="true" tabindex="-1" href="#连接地址"><span class="icon icon-link"></span></a>连接地址</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">amqp://用户名:密码@主机:端口/虚拟主机
+</span><span class="code-line"><span class="token comment"># 默认虚拟主机 / 需要写成 %2F</span>
+</span><span class="code-line">amqp://guest:guest@localhost:5672/%2F
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="命令行管理"><a aria-hidden="true" tabindex="-1" href="#命令行管理"><span class="icon icon-link"></span></a>命令行管理</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="服务与节点"><a aria-hidden="true" tabindex="-1" href="#服务与节点"><span class="icon icon-link"></span></a>服务与节点</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 查看节点状态</span>
+</span><span class="code-line">$ rabbitmqctl status
+</span><span class="code-line"><span class="token comment"># 查看集群状态</span>
+</span><span class="code-line">$ rabbitmqctl cluster_status
+</span><span class="code-line"><span class="token comment"># 停止 / 启动应用（不退出 Erlang 节点）</span>
+</span><span class="code-line">$ rabbitmqctl stop_app
+</span><span class="code-line">$ rabbitmqctl start_app
+</span><span class="code-line"><span class="token comment"># 检查节点是否正常运行</span>
+</span><span class="code-line">$ rabbitmq-diagnostics check_running
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="用户与权限"><a aria-hidden="true" tabindex="-1" href="#用户与权限"><span class="icon icon-link"></span></a>用户与权限</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ rabbitmqctl list_users
+</span><span class="code-line">$ rabbitmqctl add_user admin 密码
+</span><span class="code-line">$ rabbitmqctl change_password admin 新密码
+</span><span class="code-line">$ rabbitmqctl set_user_tags admin administrator
+</span><span class="code-line"><span class="token comment"># 依次为 配置、写、读 权限的正则</span>
+</span><span class="code-line">$ rabbitmqctl set_permissions <span class="token parameter variable">-p</span> / admin <span class="token string">".*"</span> <span class="token string">".*"</span> <span class="token string">".*"</span>
+</span><span class="code-line">$ rabbitmqctl delete_user guest
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="虚拟主机"><a aria-hidden="true" tabindex="-1" href="#虚拟主机"><span class="icon icon-link"></span></a>虚拟主机</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ rabbitmqctl list_vhosts
+</span><span class="code-line">$ rabbitmqctl add_vhost dev
+</span><span class="code-line">$ rabbitmqctl delete_vhost dev
+</span><span class="code-line">$ rabbitmqctl list_permissions <span class="token parameter variable">-p</span> dev
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="查看运行情况"><a aria-hidden="true" tabindex="-1" href="#查看运行情况"><span class="icon icon-link"></span></a>查看运行情况</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 队列名称、待投递数、未确认数、消费者数</span>
+</span><span class="code-line">$ rabbitmqctl list_queues name messages_ready messages_unacknowledged consumers
+</span><span class="code-line">$ rabbitmqctl list_exchanges name <span class="token builtin class-name">type</span> durable
+</span><span class="code-line">$ rabbitmqctl list_bindings
+</span><span class="code-line">$ rabbitmqctl list_connections name user state
+</span><span class="code-line">$ rabbitmqctl list_consumers
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="清空与删除队列"><a aria-hidden="true" tabindex="-1" href="#清空与删除队列"><span class="icon icon-link"></span></a>清空与删除队列</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 清空队列中的消息</span>
+</span><span class="code-line">$ rabbitmqctl purge_queue tasks
+</span><span class="code-line"><span class="token comment"># 删除队列</span>
+</span><span class="code-line">$ rabbitmqctl delete_queue tasks
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="插件"><a aria-hidden="true" tabindex="-1" href="#插件"><span class="icon icon-link"></span></a>插件</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">$ rabbitmq-plugins list
+</span><span class="code-line">$ rabbitmq-plugins <span class="token builtin class-name">enable</span> rabbitmq_management
+</span><span class="code-line">$ rabbitmq-plugins disable rabbitmq_management
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="策略"><a aria-hidden="true" tabindex="-1" href="#策略"><span class="icon icon-link"></span></a>策略</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 名称以 cache. 开头的队列：消息 60 秒过期，最多 1000 条</span>
+</span><span class="code-line">$ rabbitmqctl set_policy cache-limit <span class="token string">"^cache\."</span> <span class="token punctuation">\</span>
+</span><span class="code-line">  <span class="token string">'{"message-ttl":60000,"max-length":1000}'</span> <span class="token punctuation">\</span>
+</span><span class="code-line">  --apply-to queues
+</span><span class="code-line">$ rabbitmqctl list_policies
+</span><span class="code-line">$ rabbitmqctl clear_policy cache-limit
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="交换机"><a aria-hidden="true" tabindex="-1" href="#交换机"><span class="icon icon-link"></span></a>交换机</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="交换机类型"><a aria-hidden="true" tabindex="-1" href="#交换机类型"><span class="icon icon-link"></span></a>交换机类型</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">类型</th>
+<th align="left">路由规则</th>
+<th align="left">场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>direct</code></td>
+<td align="left">路由键与绑定键完全相同</td>
+<td align="left">按级别、类型分发</td>
+</tr>
+<tr>
+<td align="left"><code>fanout</code></td>
+<td align="left">忽略路由键，发给所有绑定的队列</td>
+<td align="left">广播</td>
+</tr>
+<tr>
+<td align="left"><code>topic</code></td>
+<td align="left">路由键与通配符模式匹配</td>
+<td align="left">多维度订阅</td>
+</tr>
+<tr>
+<td align="left"><code>headers</code></td>
+<td align="left">根据消息头匹配，忽略路由键</td>
+<td align="left">按属性分发</td>
+</tr>
+<tr>
+<td align="left">默认 <code>""</code></td>
+<td align="left">路由键等于队列名</td>
+<td align="left">直接发送到队列</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="topic-通配符"><a aria-hidden="true" tabindex="-1" href="#topic-通配符"><span class="icon icon-link"></span></a>topic 通配符</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">模式</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>*</code></td>
+<td align="left">匹配一个单词</td>
+</tr>
+<tr>
+<td align="left"><code>#</code></td>
+<td align="left">匹配零个或多个单词</td>
+</tr>
+<tr>
+<td align="left"><code>*.error</code></td>
+<td align="left">匹配 <code>app.error</code>，不匹配 <code>app.db.error</code></td>
+</tr>
+<tr>
+<td align="left"><code>app.#</code></td>
+<td align="left">匹配 <code>app</code>、<code>app.error</code>、<code>app.db.error</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="发布订阅-fanout"><a aria-hidden="true" tabindex="-1" href="#发布订阅-fanout"><span class="icon icon-link"></span></a>发布订阅 (fanout)</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">import</span> pika
+</span><span class="code-line">
+</span><span class="code-line">connection <span class="token operator">=</span> pika<span class="token punctuation">.</span>BlockingConnection<span class="token punctuation">(</span>
+</span><span class="code-line">    pika<span class="token punctuation">.</span>ConnectionParameters<span class="token punctuation">(</span><span class="token string">'localhost'</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel <span class="token operator">=</span> connection<span class="token punctuation">.</span>channel<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">channel<span class="token punctuation">.</span>exchange_declare<span class="token punctuation">(</span>
+</span><span class="code-line">    exchange<span class="token operator">=</span><span class="token string">'logs'</span><span class="token punctuation">,</span> exchange_type<span class="token operator">=</span><span class="token string">'fanout'</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 临时队列：名称由服务器生成，连接断开后删除</span>
+</span><span class="code-line">result <span class="token operator">=</span> channel<span class="token punctuation">.</span>queue_declare<span class="token punctuation">(</span>
+</span><span class="code-line">    queue<span class="token operator">=</span><span class="token string">''</span><span class="token punctuation">,</span> exclusive<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>queue_bind<span class="token punctuation">(</span>
+</span><span class="code-line">    exchange<span class="token operator">=</span><span class="token string">'logs'</span><span class="token punctuation">,</span> queue<span class="token operator">=</span>result<span class="token punctuation">.</span>method<span class="token punctuation">.</span>queue<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">channel<span class="token punctuation">.</span>basic_publish<span class="token punctuation">(</span>
+</span><span class="code-line">    exchange<span class="token operator">=</span><span class="token string">'logs'</span><span class="token punctuation">,</span> routing_key<span class="token operator">=</span><span class="token string">''</span><span class="token punctuation">,</span> body<span class="token operator">=</span><span class="token string">'广播消息'</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="主题订阅-topic"><a aria-hidden="true" tabindex="-1" href="#主题订阅-topic"><span class="icon icon-link"></span></a>主题订阅 (topic)</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">channel<span class="token punctuation">.</span>exchange_declare<span class="token punctuation">(</span>exchange<span class="token operator">=</span><span class="token string">'events'</span><span class="token punctuation">,</span> exchange_type<span class="token operator">=</span><span class="token string">'topic'</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>queue_declare<span class="token punctuation">(</span>queue<span class="token operator">=</span><span class="token string">'errors'</span><span class="token punctuation">,</span> durable<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>queue_bind<span class="token punctuation">(</span>exchange<span class="token operator">=</span><span class="token string">'events'</span><span class="token punctuation">,</span> queue<span class="token operator">=</span><span class="token string">'errors'</span><span class="token punctuation">,</span> routing_key<span class="token operator">=</span><span class="token string">'#.error'</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">channel<span class="token punctuation">.</span>basic_publish<span class="token punctuation">(</span>exchange<span class="token operator">=</span><span class="token string">'events'</span><span class="token punctuation">,</span> routing_key<span class="token operator">=</span><span class="token string">'app.db.error'</span><span class="token punctuation">,</span> body<span class="token operator">=</span><span class="token string">'连接失败'</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="收发消息"><a aria-hidden="true" tabindex="-1" href="#收发消息"><span class="icon icon-link"></span></a>收发消息</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="生产者-python"><a aria-hidden="true" tabindex="-1" href="#生产者-python"><span class="icon icon-link"></span></a>生产者 (Python)</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">import</span> pika
+</span><span class="code-line">
+</span><span class="code-line">connection <span class="token operator">=</span> pika<span class="token punctuation">.</span>BlockingConnection<span class="token punctuation">(</span>
+</span><span class="code-line">    pika<span class="token punctuation">.</span>ConnectionParameters<span class="token punctuation">(</span><span class="token string">'localhost'</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel <span class="token operator">=</span> connection<span class="token punctuation">.</span>channel<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># durable：队列在服务器重启后保留</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>queue_declare<span class="token punctuation">(</span>queue<span class="token operator">=</span><span class="token string">'tasks'</span><span class="token punctuation">,</span> durable<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">channel<span class="token punctuation">.</span>basic_publish<span class="token punctuation">(</span>
+</span><span class="code-line">    exchange<span class="token operator">=</span><span class="token string">''</span><span class="token punctuation">,</span>
+</span><span class="code-line">    routing_key<span class="token operator">=</span><span class="token string">'tasks'</span><span class="token punctuation">,</span>
+</span><span class="code-line">    body<span class="token operator">=</span><span class="token string">'你好'</span><span class="token punctuation">,</span>
+</span><span class="code-line">    properties<span class="token operator">=</span>pika<span class="token punctuation">.</span>BasicProperties<span class="token punctuation">(</span>
+</span><span class="code-line">        <span class="token comment"># 消息写入磁盘</span>
+</span><span class="code-line">        delivery_mode<span class="token operator">=</span>pika<span class="token punctuation">.</span>DeliveryMode<span class="token punctuation">.</span>Persistent
+</span><span class="code-line">    <span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">connection<span class="token punctuation">.</span>close<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="消费者-python"><a aria-hidden="true" tabindex="-1" href="#消费者-python"><span class="icon icon-link"></span></a>消费者 (Python)</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">import</span> pika
+</span><span class="code-line">
+</span><span class="code-line">connection <span class="token operator">=</span> pika<span class="token punctuation">.</span>BlockingConnection<span class="token punctuation">(</span>
+</span><span class="code-line">    pika<span class="token punctuation">.</span>ConnectionParameters<span class="token punctuation">(</span><span class="token string">'localhost'</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel <span class="token operator">=</span> connection<span class="token punctuation">.</span>channel<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>queue_declare<span class="token punctuation">(</span>queue<span class="token operator">=</span><span class="token string">'tasks'</span><span class="token punctuation">,</span> durable<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">def</span> <span class="token function">callback</span><span class="token punctuation">(</span>ch<span class="token punctuation">,</span> method<span class="token punctuation">,</span> properties<span class="token punctuation">,</span> body<span class="token punctuation">)</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token keyword">print</span><span class="token punctuation">(</span>body<span class="token punctuation">.</span>decode<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">    <span class="token comment"># 处理完成后再确认</span>
+</span><span class="code-line">    ch<span class="token punctuation">.</span>basic_ack<span class="token punctuation">(</span>delivery_tag<span class="token operator">=</span>method<span class="token punctuation">.</span>delivery_tag<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 每个消费者最多同时持有 1 条未确认消息</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>basic_qos<span class="token punctuation">(</span>prefetch_count<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>basic_consume<span class="token punctuation">(</span>
+</span><span class="code-line">    queue<span class="token operator">=</span><span class="token string">'tasks'</span><span class="token punctuation">,</span> on_message_callback<span class="token operator">=</span>callback<span class="token punctuation">)</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>start_consuming<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="生产者-nodejs"><a aria-hidden="true" tabindex="-1" href="#生产者-nodejs"><span class="icon icon-link"></span></a>生产者 (Node.js)</h3><div class="wrap-body">
+<pre class="language-js"><code class="language-js code-highlight"><span class="code-line"><span class="token keyword module">import</span> <span class="token imports">amqp</span> <span class="token keyword module">from</span> <span class="token string">'amqplib'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">const</span> conn <span class="token operator">=</span> <span class="token keyword control-flow">await</span> amqp<span class="token punctuation">.</span><span class="token method function property-access">connect</span><span class="token punctuation">(</span><span class="token string">'amqp://localhost'</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword">const</span> ch <span class="token operator">=</span> <span class="token keyword control-flow">await</span> conn<span class="token punctuation">.</span><span class="token method function property-access">createChannel</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword control-flow">await</span> ch<span class="token punctuation">.</span><span class="token method function property-access">assertQueue</span><span class="token punctuation">(</span><span class="token string">'tasks'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">durable</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+</span><span class="code-line">ch<span class="token punctuation">.</span><span class="token method function property-access">sendToQueue</span><span class="token punctuation">(</span><span class="token string">'tasks'</span><span class="token punctuation">,</span> <span class="token maybe-class-name">Buffer</span><span class="token punctuation">.</span><span class="token keyword module">from</span><span class="token punctuation">(</span><span class="token string">'你好'</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+</span><span class="code-line">  <span class="token literal-property property">persistent</span><span class="token operator">:</span> <span class="token boolean">true</span>
+</span><span class="code-line"><span class="token punctuation">}</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword control-flow">await</span> ch<span class="token punctuation">.</span><span class="token method function property-access">close</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword control-flow">await</span> conn<span class="token punctuation">.</span><span class="token method function property-access">close</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="消费者-nodejs"><a aria-hidden="true" tabindex="-1" href="#消费者-nodejs"><span class="icon icon-link"></span></a>消费者 (Node.js)</h3><div class="wrap-body">
+<pre class="language-js"><code class="language-js code-highlight"><span class="code-line"><span class="token keyword module">import</span> <span class="token imports">amqp</span> <span class="token keyword module">from</span> <span class="token string">'amqplib'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">const</span> conn <span class="token operator">=</span> <span class="token keyword control-flow">await</span> amqp<span class="token punctuation">.</span><span class="token method function property-access">connect</span><span class="token punctuation">(</span><span class="token string">'amqp://localhost'</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword">const</span> ch <span class="token operator">=</span> <span class="token keyword control-flow">await</span> conn<span class="token punctuation">.</span><span class="token method function property-access">createChannel</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword control-flow">await</span> ch<span class="token punctuation">.</span><span class="token method function property-access">assertQueue</span><span class="token punctuation">(</span><span class="token string">'tasks'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">durable</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword control-flow">await</span> ch<span class="token punctuation">.</span><span class="token method function property-access">prefetch</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword control-flow">await</span> ch<span class="token punctuation">.</span><span class="token method function property-access">consume</span><span class="token punctuation">(</span><span class="token string">'tasks'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">msg</span><span class="token punctuation">)</span> <span class="token arrow operator">=></span> <span class="token punctuation">{</span>
+</span><span class="code-line">  <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>msg <span class="token operator">===</span> <span class="token keyword null nil">null</span><span class="token punctuation">)</span> <span class="token keyword control-flow">return</span>
+</span><span class="code-line">  <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>msg<span class="token punctuation">.</span><span class="token property-access">content</span><span class="token punctuation">.</span><span class="token method function property-access">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">  ch<span class="token punctuation">.</span><span class="token method function property-access">ack</span><span class="token punctuation">(</span>msg<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">}</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="可靠性"><a aria-hidden="true" tabindex="-1" href="#可靠性"><span class="icon icon-link"></span></a>可靠性</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="消息确认"><a aria-hidden="true" tabindex="-1" href="#消息确认"><span class="icon icon-link"></span></a>消息确认</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">方法</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>basic_ack</code></td>
+<td align="left">确认成功，消息从队列删除</td>
+</tr>
+<tr>
+<td align="left"><code>basic_nack</code></td>
+<td align="left">拒绝一条或多条消息</td>
+</tr>
+<tr>
+<td align="left"><code>basic_reject</code></td>
+<td align="left">拒绝一条消息</td>
+</tr>
+<tr>
+<td align="left"><code>requeue=True</code></td>
+<td align="left">重新放回队列</td>
+</tr>
+<tr>
+<td align="left"><code>requeue=False</code></td>
+<td align="left">丢弃，或转入死信交换机</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p>消费者断开连接时，未确认的消息会自动重新入队</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="发布确认"><a aria-hidden="true" tabindex="-1" href="#发布确认"><span class="icon icon-link"></span></a>发布确认</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">channel<span class="token punctuation">.</span>confirm_delivery<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">try</span><span class="token punctuation">:</span>
+</span><span class="code-line">    channel<span class="token punctuation">.</span>basic_publish<span class="token punctuation">(</span>
+</span><span class="code-line">        exchange<span class="token operator">=</span><span class="token string">''</span><span class="token punctuation">,</span> routing_key<span class="token operator">=</span><span class="token string">'tasks'</span><span class="token punctuation">,</span>
+</span><span class="code-line">        body<span class="token operator">=</span><span class="token string">'你好'</span><span class="token punctuation">,</span> mandatory<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword">except</span> pika<span class="token punctuation">.</span>exceptions<span class="token punctuation">.</span>UnroutableError<span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">'没有队列能接收该消息'</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword">except</span> pika<span class="token punctuation">.</span>exceptions<span class="token punctuation">.</span>NackError<span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">'服务器拒绝了该消息'</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="死信队列"><a aria-hidden="true" tabindex="-1" href="#死信队列"><span class="icon icon-link"></span></a>死信队列</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">channel<span class="token punctuation">.</span>exchange_declare<span class="token punctuation">(</span>
+</span><span class="code-line">    exchange<span class="token operator">=</span><span class="token string">'dlx'</span><span class="token punctuation">,</span> exchange_type<span class="token operator">=</span><span class="token string">'direct'</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>queue_declare<span class="token punctuation">(</span>queue<span class="token operator">=</span><span class="token string">'dead'</span><span class="token punctuation">,</span> durable<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>queue_bind<span class="token punctuation">(</span>
+</span><span class="code-line">    exchange<span class="token operator">=</span><span class="token string">'dlx'</span><span class="token punctuation">,</span> queue<span class="token operator">=</span><span class="token string">'dead'</span><span class="token punctuation">,</span>
+</span><span class="code-line">    routing_key<span class="token operator">=</span><span class="token string">'tasks'</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">channel<span class="token punctuation">.</span>queue_declare<span class="token punctuation">(</span>
+</span><span class="code-line">    queue<span class="token operator">=</span><span class="token string">'tasks'</span><span class="token punctuation">,</span> durable<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+</span><span class="code-line">    arguments<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">'x-dead-letter-exchange'</span><span class="token punctuation">:</span> <span class="token string">'dlx'</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>消息被拒绝且不重新入队、过期、或队列超长时进入死信交换机</p>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="队列参数"><a aria-hidden="true" tabindex="-1" href="#队列参数"><span class="icon icon-link"></span></a>队列参数</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table class="style-list">
+<thead>
+<tr>
+<th align="left">参数</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>x-queue-type</code></td>
+<td align="left">队列类型：<code>classic</code>、<code>quorum</code>、<code>stream</code></td>
+</tr>
+<tr>
+<td align="left"><code>x-message-ttl</code></td>
+<td align="left">消息过期时间（毫秒）</td>
+</tr>
+<tr>
+<td align="left"><code>x-expires</code></td>
+<td align="left">队列闲置多久后删除（毫秒）</td>
+</tr>
+<tr>
+<td align="left"><code>x-max-length</code></td>
+<td align="left">最多保存的消息条数</td>
+</tr>
+<tr>
+<td align="left"><code>x-overflow</code></td>
+<td align="left">超长时的处理：<code>drop-head</code>、<code>reject-publish</code></td>
+</tr>
+<tr>
+<td align="left"><code>x-dead-letter-exchange</code></td>
+<td align="left">死信交换机</td>
+</tr>
+<tr>
+<td align="left"><code>x-dead-letter-routing-key</code></td>
+<td align="left">死信的路由键，默认沿用原路由键</td>
+</tr>
+<tr>
+<td align="left"><code>x-single-active-consumer</code></td>
+<td align="left">同一时间只有一个消费者接收消息</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=style-list-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="仲裁队列"><a aria-hidden="true" tabindex="-1" href="#仲裁队列"><span class="icon icon-link"></span></a>仲裁队列</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token comment"># 多副本队列，适合需要高可用的场景</span>
+</span><span class="code-line">channel<span class="token punctuation">.</span>queue_declare<span class="token punctuation">(</span>
+</span><span class="code-line">    queue<span class="token operator">=</span><span class="token string">'orders'</span><span class="token punctuation">,</span>
+</span><span class="code-line">    durable<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+</span><span class="code-line">    arguments<span class="token operator">=</span><span class="token punctuation">{</span>
+</span><span class="code-line">        <span class="token string">'x-queue-type'</span><span class="token punctuation">:</span> <span class="token string">'quorum'</span><span class="token punctuation">,</span>
+</span><span class="code-line">        <span class="token string">'x-delivery-limit'</span><span class="token punctuation">:</span> <span class="token number">5</span>
+</span><span class="code-line">    <span class="token punctuation">}</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>投递超过 <code>x-delivery-limit</code> 次的消息会被丢弃或转入死信交换机</p>
+</div></div></div></div></div><div class="wrap h2body-not-exist"><div class="wrap-header h2wrap"><h2 id="另见"><a aria-hidden="true" tabindex="-1" href="#另见"><span class="icon icon-link"></span></a>另见</h2><div class="wrap-body">
+<ul>
+<li><a href="https://www.rabbitmq.com/docs">RabbitMQ 官方文档</a> <em>(rabbitmq.com)</em></li>
+<li><a href="https://www.rabbitmq.com/tutorials">RabbitMQ 入门教程</a> <em>(rabbitmq.com)</em></li>
+<li><a href="https://www.rabbitmq.com/docs/man/rabbitmqctl.8">rabbitmqctl 命令手册</a> <em>(rabbitmq.com)</em></li>
+</ul>
+</div></div><div class="h2wrap-body"></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
