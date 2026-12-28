@@ -218,6 +218,8 @@ Quick Reference
 [Vue 3](./docs/vue.md)<!--rehype:style=background:rgb(64 184 131);&class=tag&class=contributing tag&data-lang=Vue-->
 [</> htmx](./docs/htmx.md)<!--rehype:style=background:rgb(52 101 164);-->
 [Pinia](./docs/pinia.md)<!--rehype:style=background:rgb(44 136 50);&class=tag&data-lang=Vue-->
+[Axios](./docs/axios.md)<!--rehype:style=background:rgb(90 41 228);-->
+[Element Plus](./docs/element-plus.md)<!--rehype:style=background:rgb(64 158 255);&class=tag&data-lang=Vue-->
 <!--rehype:class=home-card-->
 
 ## CSS
