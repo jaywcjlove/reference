@@ -321,6 +321,7 @@ Quick Reference
 [Linux Command](./docs/linux-command.md)<!--rehype:style=background:rgb(215 89 62);&class=tag&data-lang=命令速查-->
 [Mitmproxy](./docs/mitmproxy.md)<!--rehype:style=background:rgb(4 92 135);-->
 [nginx](./docs/nginx.md)<!--rehype:style=background:rgb(0 153 0);-->
+[Prometheus](./docs/prometheus.md)<!--rehype:style=background:rgb(230 82 44);-->
 [RegEx 正则表达式](./docs/regex.md)<!--rehype:style=background:rgb(149 36 155);-->
 [Semver 语义化版本](./docs/semver.md)<!--rehype:style=background:rgb(106 111 141);-->
 [Vim](./docs/vim.md)<!--rehype:style=background:rgb(9 150 8);-->
