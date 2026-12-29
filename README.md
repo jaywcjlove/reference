@@ -159,6 +159,7 @@ Quick Reference
 
 [Bash](./docs/bash.md)<!--rehype:style=background:rgb(72 143 223);-->
 [Powershell](./docs/powershell.md)<!--rehype:style=background:rgb(0 81 197);-->
+[PowerCLI](./docs/powercli.md)<!--rehype:style=background:rgb(17 120 181);&class=tag&data-lang=VMware-->
 [C 语言](./docs/c.md)<!--rehype:style=background:rgb(92 107 192);-->
 [C#](./docs/cs.md)<!--rehype:style=background:rgb(6 147 13);&class=contributing-->
 [C++](./docs/cpp.md)<!--rehype:style=background:rgb(6 147 13);&class=contributing-->
@@ -331,6 +332,7 @@ Quick Reference
 
 [Emacs](./docs/emacs.md)<!--rehype:style=background:rgb(98 36 134);-->
 [Linux Command](./docs/linux-command.md)<!--rehype:style=background:rgb(215 89 62);&class=tag&data-lang=命令速查-->
+[ESXCLI](./docs/esxcli.md)<!--rehype:style=background:rgb(96 112 120);&class=tag&data-lang=VMware-->
 [Mitmproxy](./docs/mitmproxy.md)<!--rehype:style=background:rgb(4 92 135);-->
 [nginx](./docs/nginx.md)<!--rehype:style=background:rgb(0 153 0);-->
 [Prometheus](./docs/prometheus.md)<!--rehype:style=background:rgb(230 82 44);-->
