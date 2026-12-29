@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Prometheus 备忘清单
+ &#x26;  prometheus cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="Prometheus 是开源的监控与告警系统，本清单列出常用配置、PromQL 查询语句和告警规则，基于 v3
+
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="prometheus,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/prometheus.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="prometheus-备忘清单"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="1em" width="1em">
+  <path d="M107.946667 838.4l57.173333 23.893333v-385.28l-103.68 250.026667c-17.493333 43.52 3.413333 93.44 46.506667 111.36z m832-157.866667L728.32 169.813333a85.888 85.888 0 0 0-77.226667-52.48c-11.093333 0-22.613333 1.706667-33.706666 6.4L302.933333 253.866667a85.290667 85.290667 0 0 0-46.08 110.933333l211.626667 510.72a85.248 85.248 0 0 0 110.933333 46.08l314.026667-130.133333a85.077333 85.077333 0 0 0 46.506667-110.933334zM336.213333 373.333333c-23.466667 0-42.666667-19.2-42.666666-42.666666s19.2-42.666667 42.666666-42.666667 42.666667 19.2 42.666667 42.666667-19.2 42.666667-42.666667 42.666666z m-85.333333 469.333334c0 46.933333 38.4 85.333333 85.333333 85.333333h61.866667l-147.2-355.84v270.506667z"></path>
+</svg><a aria-hidden="true" tabindex="-1" href="#prometheus-备忘清单"><span class="icon icon-link"></span></a>Prometheus 备忘清单</h1><div class="wrap-body">
+<p style="padding-top: 12px;"><a href="https://prometheus.io">Prometheus</a> 是开源的监控与告警系统，本清单列出常用配置、PromQL 查询语句和告警规则，基于 v3</p>
+<!--rehype:style=padding-top: 12px;-->
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#快速启动">快速启动</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#最小配置">最小配置</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#检查与重载">检查与重载</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#指标类型">指标类型</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#指标格式">指标格式</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#常用端口">常用端口</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#promql-基础">PromQL 基础</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#选择器">选择器</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#标签匹配">标签匹配</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#时间单位">时间单位</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#时间偏移">时间偏移</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#运算符">运算符</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#子查询">子查询</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#聚合与函数">聚合与函数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#聚合运算符">聚合运算符</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#counter-函数">Counter 函数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#gauge-函数">Gauge 函数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#时间段聚合">时间段聚合</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#分位数">分位数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#其它函数">其它函数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#改写标签">改写标签</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#向量匹配">向量匹配</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#常用查询">常用查询</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#cpu-使用率">CPU 使用率</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#内存使用率">内存使用率</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#磁盘">磁盘</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#网络流量">网络流量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#错误率">错误率</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#存活检查">存活检查</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#规则与告警">规则与告警</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#引用规则文件">引用规则文件</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#记录规则">记录规则</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#告警规则">告警规则</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#alertmanager">Alertmanager</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#告警状态">告警状态</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#测试规则">测试规则</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#配置与接口">配置与接口</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#服务发现">服务发现</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#重写标签">重写标签</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#数据保留">数据保留</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#http-api">HTTP API</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#命令行查询">命令行查询</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#另见">另见</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="快速启动"><a aria-hidden="true" tabindex="-1" href="#快速启动"><span class="icon icon-link"></span></a>快速启动</h3><div class="wrap-body">
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ <span class="token function">docker</span> run <span class="token parameter variable">-p</span> <span class="token number">9090</span>:9090 prom/prometheus
+</span></code></pre>
+<p>挂载自己的配置文件</p>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ <span class="token function">docker</span> run <span class="token parameter variable">-p</span> <span class="token number">9090</span>:9090 <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-v</span> ./prometheus.yml:/etc/prometheus/prometheus.yml <span class="token punctuation">\</span>
+</span><span class="code-line">    prom/prometheus
+</span></code></pre>
+<p>启动后访问 <code>http://localhost:9090</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="最小配置"><a aria-hidden="true" tabindex="-1" href="#最小配置"><span class="icon icon-link"></span></a>最小配置</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">global</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">scrape_interval</span><span class="token punctuation">:</span> 15s      <span class="token comment"># 默认 1m</span>
+</span><span class="code-line">  <span class="token key atrule">evaluation_interval</span><span class="token punctuation">:</span> 15s  <span class="token comment"># 默认 1m</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">scrape_configs</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token punctuation">-</span> <span class="token key atrule">job_name</span><span class="token punctuation">:</span> node
+</span><span class="code-line">    <span class="token key atrule">static_configs</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">targets</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"10.0.0.1:9100"</span><span class="token punctuation">]</span>
+</span><span class="code-line">        <span class="token key atrule">labels</span><span class="token punctuation">:</span>
+</span><span class="code-line">          <span class="token key atrule">env</span><span class="token punctuation">:</span> prod
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="检查与重载"><a aria-hidden="true" tabindex="-1" href="#检查与重载"><span class="icon icon-link"></span></a>检查与重载</h3><div class="wrap-body">
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ promtool check config prometheus.yml
+</span><span class="code-line">$ promtool check rules rules.yml
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 重载配置</span>
+</span><span class="code-line">$ <span class="token function">kill</span> <span class="token parameter variable">-HUP</span> <span class="token operator">&#x3C;</span>pid<span class="token operator">></span>
+</span><span class="code-line"><span class="token comment"># 需要启动参数 --web.enable-lifecycle</span>
+</span><span class="code-line">$ <span class="token function">curl</span> <span class="token parameter variable">-X</span> POST localhost:9090/-/reload
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="指标类型"><a aria-hidden="true" tabindex="-1" href="#指标类型"><span class="icon icon-link"></span></a>指标类型</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">类型</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>Counter</code></td>
+<td align="left">只增不减，如请求总数</td>
+</tr>
+<tr>
+<td align="left"><code>Gauge</code></td>
+<td align="left">可增可减，如内存用量</td>
+</tr>
+<tr>
+<td align="left"><code>Histogram</code></td>
+<td align="left">按桶统计分布，如请求耗时</td>
+</tr>
+<tr>
+<td align="left"><code>Summary</code></td>
+<td align="left">在客户端计算分位数</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="指标格式"><a aria-hidden="true" tabindex="-1" href="#指标格式"><span class="icon icon-link"></span></a>指标格式</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># HELP http_requests_total 请求总数</span>
+</span><span class="code-line"><span class="token comment"># TYPE http_requests_total counter</span>
+</span><span class="code-line">http_requests_total<span class="token punctuation">{</span>method<span class="token operator">=</span><span class="token string">"GET"</span>,code<span class="token operator">=</span><span class="token string">"200"</span><span class="token punctuation">}</span> <span class="token number">1027</span>
+</span><span class="code-line">http_requests_total<span class="token punctuation">{</span>method<span class="token operator">=</span><span class="token string">"GET"</span>,code<span class="token operator">=</span><span class="token string">"500"</span><span class="token punctuation">}</span> <span class="token number">3</span>
+</span></code></pre>
+<p><code>名称{标签="值"} 样本值</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="常用端口"><a aria-hidden="true" tabindex="-1" href="#常用端口"><span class="icon icon-link"></span></a>常用端口</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">组件</th>
+<th align="left">端口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Prometheus</td>
+<td align="left"><code>9090</code></td>
+</tr>
+<tr>
+<td align="left">Pushgateway</td>
+<td align="left"><code>9091</code></td>
+</tr>
+<tr>
+<td align="left">Alertmanager</td>
+<td align="left"><code>9093</code></td>
+</tr>
+<tr>
+<td align="left">node_exporter</td>
+<td align="left"><code>9100</code></td>
+</tr>
+<tr>
+<td align="left">mysqld_exporter</td>
+<td align="left"><code>9104</code></td>
+</tr>
+<tr>
+<td align="left">blackbox_exporter</td>
+<td align="left"><code>9115</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="promql-基础"><a aria-hidden="true" tabindex="-1" href="#promql-基础"><span class="icon icon-link"></span></a>PromQL 基础</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="选择器"><a aria-hidden="true" tabindex="-1" href="#选择器"><span class="icon icon-link"></span></a>选择器</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 瞬时向量</span>
+</span><span class="code-line">http_requests_total
+</span><span class="code-line">http_requests_total<span class="token punctuation">{</span>job<span class="token operator">=</span><span class="token string">"api"</span>, <span class="token assign-left variable">code</span><span class="token operator">=</span><span class="token string">"200"</span><span class="token punctuation">}</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 区间向量：最近 5 分钟</span>
+</span><span class="code-line">http_requests_total<span class="token punctuation">{</span>job<span class="token operator">=</span><span class="token string">"api"</span><span class="token punctuation">}</span><span class="token punctuation">[</span>5m<span class="token punctuation">]</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="标签匹配"><a aria-hidden="true" tabindex="-1" href="#标签匹配"><span class="icon icon-link"></span></a>标签匹配</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">符号</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>=</code></td>
+<td align="left">等于</td>
+</tr>
+<tr>
+<td align="left"><code>!=</code></td>
+<td align="left">不等于</td>
+</tr>
+<tr>
+<td align="left"><code>=~</code></td>
+<td align="left">匹配正则</td>
+</tr>
+<tr>
+<td align="left"><code>!~</code></td>
+<td align="left">不匹配正则</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">http_requests_total<span class="token punctuation">{</span>code<span class="token operator">=~</span><span class="token string">"5.."</span>, path<span class="token operator">!</span>~<span class="token string">"/health.*"</span><span class="token punctuation">}</span>
+</span></code></pre>
+<p>正则需匹配整个标签值</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="时间单位"><a aria-hidden="true" tabindex="-1" href="#时间单位"><span class="icon icon-link"></span></a>时间单位</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">单位</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>ms</code></td>
+<td align="left">毫秒</td>
+</tr>
+<tr>
+<td align="left"><code>s</code></td>
+<td align="left">秒</td>
+</tr>
+<tr>
+<td align="left"><code>m</code></td>
+<td align="left">分钟</td>
+</tr>
+<tr>
+<td align="left"><code>h</code></td>
+<td align="left">小时</td>
+</tr>
+<tr>
+<td align="left"><code>d</code></td>
+<td align="left">天</td>
+</tr>
+<tr>
+<td align="left"><code>w</code></td>
+<td align="left">周</td>
+</tr>
+<tr>
+<td align="left"><code>y</code></td>
+<td align="left">年（365 天）</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p>可以组合，如 <code>1h30m</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="时间偏移"><a aria-hidden="true" tabindex="-1" href="#时间偏移"><span class="icon icon-link"></span></a>时间偏移</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 1 小时前的值</span>
+</span><span class="code-line">http_requests_total offset 1h
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 指定时间戳</span>
+</span><span class="code-line">http_requests_total @ <span class="token number">1767225600</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 与昨天同一时刻相比</span>
+</span><span class="code-line">sum<span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span>
+</span><span class="code-line">  / sum<span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">[</span>5m<span class="token punctuation">]</span> offset 1d<span class="token punctuation">))</span>
+</span></code></pre>
+<p><code>offset</code> 与 <code>@</code> 必须紧跟在选择器之后</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="运算符"><a aria-hidden="true" tabindex="-1" href="#运算符"><span class="icon icon-link"></span></a>运算符</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">类别</th>
+<th align="left">运算符</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">算术</td>
+<td align="left"><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> <code>^</code></td>
+</tr>
+<tr>
+<td align="left">比较</td>
+<td align="left"><code>==</code> <code>!=</code> <code>></code> <code>&#x3C;</code> <code>>=</code> <code>&#x3C;=</code></td>
+</tr>
+<tr>
+<td align="left">集合</td>
+<td align="left"><code>and</code> <code>or</code> <code>unless</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p>比较运算默认用于过滤，加 <code>bool</code> 则返回 <code>0</code> 或 <code>1</code></p>
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">node_load1 <span class="token operator">></span> <span class="token number">4</span>
+</span><span class="code-line">node_load1 <span class="token operator">></span> bool <span class="token number">4</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="子查询"><a aria-hidden="true" tabindex="-1" href="#子查询"><span class="icon icon-link"></span></a>子查询</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 最近 1 小时内每分钟计算一次 QPS，取最大值</span>
+</span><span class="code-line">max_over_time<span class="token punctuation">(</span>
+</span><span class="code-line">  rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">[</span>1h:1m<span class="token punctuation">]</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="聚合与函数"><a aria-hidden="true" tabindex="-1" href="#聚合与函数"><span class="icon icon-link"></span></a>聚合与函数</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="聚合运算符"><a aria-hidden="true" tabindex="-1" href="#聚合运算符"><span class="icon icon-link"></span></a>聚合运算符</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">运算符</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>sum</code></td>
+<td align="left">求和</td>
+</tr>
+<tr>
+<td align="left"><code>avg</code></td>
+<td align="left">平均值</td>
+</tr>
+<tr>
+<td align="left"><code>min</code> / <code>max</code></td>
+<td align="left">最小值 / 最大值</td>
+</tr>
+<tr>
+<td align="left"><code>count</code></td>
+<td align="left">序列数量</td>
+</tr>
+<tr>
+<td align="left"><code>count_values</code></td>
+<td align="left">统计各个值出现的次数</td>
+</tr>
+<tr>
+<td align="left"><code>topk</code> / <code>bottomk</code></td>
+<td align="left">最大 / 最小的 k 个序列</td>
+</tr>
+<tr>
+<td align="left"><code>quantile</code></td>
+<td align="left">分位数</td>
+</tr>
+<tr>
+<td align="left"><code>stddev</code> / <code>stdvar</code></td>
+<td align="left">标准差 / 方差</td>
+</tr>
+<tr>
+<td align="left"><code>group</code></td>
+<td align="left">分组，结果值均为 1</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 只保留指定标签</span>
+</span><span class="code-line"><span class="token function">sum</span> by <span class="token punctuation">(</span>job<span class="token punctuation">)</span> <span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 去掉指定标签</span>
+</span><span class="code-line"><span class="token function">sum</span> without <span class="token punctuation">(</span>instance<span class="token punctuation">)</span> <span class="token punctuation">(</span>node_load1<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 请求量最高的 5 个接口</span>
+</span><span class="code-line">topk<span class="token punctuation">(</span><span class="token number">5</span>, <span class="token function">sum</span> by <span class="token punctuation">(</span>path<span class="token punctuation">)</span> <span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="counter-函数"><a aria-hidden="true" tabindex="-1" href="#counter-函数"><span class="icon icon-link"></span></a>Counter 函数</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">函数</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>rate(v[5m])</code></td>
+<td align="left">每秒平均增长率</td>
+</tr>
+<tr>
+<td align="left"><code>irate(v[5m])</code></td>
+<td align="left">按最后两个样本计算的瞬时增长率</td>
+</tr>
+<tr>
+<td align="left"><code>increase(v[1h])</code></td>
+<td align="left">时间段内的增长量</td>
+</tr>
+<tr>
+<td align="left"><code>resets(v[1h])</code></td>
+<td align="left">计数器重置次数</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p>先 <code>rate</code> 再 <code>sum</code>，顺序反过来会算错计数器重置</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="gauge-函数"><a aria-hidden="true" tabindex="-1" href="#gauge-函数"><span class="icon icon-link"></span></a>Gauge 函数</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">函数</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>delta(v[1h])</code></td>
+<td align="left">首尾差值</td>
+</tr>
+<tr>
+<td align="left"><code>deriv(v[1h])</code></td>
+<td align="left">每秒变化率（线性回归）</td>
+</tr>
+<tr>
+<td align="left"><code>predict_linear(v[4h], 3600)</code></td>
+<td align="left">预测 3600 秒后的值</td>
+</tr>
+<tr>
+<td align="left"><code>changes(v[1h])</code></td>
+<td align="left">值变化的次数</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="时间段聚合"><a aria-hidden="true" tabindex="-1" href="#时间段聚合"><span class="icon icon-link"></span></a>时间段聚合</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line">avg_over_time<span class="token punctuation">(</span>node_load1<span class="token punctuation">[</span>1h<span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span><span class="code-line">max_over_time<span class="token punctuation">(</span>node_load1<span class="token punctuation">[</span>1h<span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span><span class="code-line">min_over_time<span class="token punctuation">(</span>node_load1<span class="token punctuation">[</span>1h<span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span><span class="code-line">quantile_over_time<span class="token punctuation">(</span><span class="token number">0.95</span>, node_load1<span class="token punctuation">[</span>1h<span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span><span class="code-line">last_over_time<span class="token punctuation">(</span>node_load1<span class="token punctuation">[</span>1h<span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="分位数"><a aria-hidden="true" tabindex="-1" href="#分位数"><span class="icon icon-link"></span></a>分位数</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 各服务 95% 的请求耗时</span>
+</span><span class="code-line">histogram_quantile<span class="token punctuation">(</span>
+</span><span class="code-line">  <span class="token number">0.95</span>,
+</span><span class="code-line">  <span class="token function">sum</span> by <span class="token punctuation">(</span>job, le<span class="token punctuation">)</span> <span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_request_duration_seconds_bucket<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 平均耗时</span>
+</span><span class="code-line">sum<span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_request_duration_seconds_sum<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span>
+</span><span class="code-line">  / sum<span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_request_duration_seconds_count<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span>
+</span></code></pre>
+<p>经典直方图聚合时必须保留 <code>le</code> 标签</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="其它函数"><a aria-hidden="true" tabindex="-1" href="#其它函数"><span class="icon icon-link"></span></a>其它函数</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">函数</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>absent(v)</code></td>
+<td align="left">序列不存在时返回 1</td>
+</tr>
+<tr>
+<td align="left"><code>clamp_min(v, 0)</code></td>
+<td align="left">限制最小值</td>
+</tr>
+<tr>
+<td align="left"><code>round(v, 0.1)</code></td>
+<td align="left">四舍五入</td>
+</tr>
+<tr>
+<td align="left"><code>time()</code></td>
+<td align="left">查询执行时的时间戳</td>
+</tr>
+<tr>
+<td align="left"><code>sort_desc(v)</code></td>
+<td align="left">降序排列</td>
+</tr>
+<tr>
+<td align="left"><code>vector(0)</code></td>
+<td align="left">把标量转换为向量</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="改写标签"><a aria-hidden="true" tabindex="-1" href="#改写标签"><span class="icon icon-link"></span></a>改写标签</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 从 instance 中取出主机名，写入 host 标签</span>
+</span><span class="code-line">label_replace<span class="token punctuation">(</span>
+</span><span class="code-line">  up, <span class="token string">"host"</span>, <span class="token string">"<span class="token variable">$1</span>"</span>, <span class="token string">"instance"</span>, <span class="token string">"(.*):.*"</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+<p>参数依次为：向量、目标标签、替换内容、源标签、正则</p>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="向量匹配"><a aria-hidden="true" tabindex="-1" href="#向量匹配"><span class="icon icon-link"></span></a>向量匹配</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 只按指定标签匹配</span>
+</span><span class="code-line"><span class="token function">sum</span> by <span class="token punctuation">(</span>job<span class="token punctuation">)</span> <span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">{</span>code<span class="token operator">=~</span><span class="token string">"5.."</span><span class="token punctuation">}</span><span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span>
+</span><span class="code-line">  / on <span class="token punctuation">(</span>job<span class="token punctuation">)</span> <span class="token function">sum</span> by <span class="token punctuation">(</span>job<span class="token punctuation">)</span> <span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 多对一：从右侧带入 version 标签</span>
+</span><span class="code-line">rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span><span class="code-line">  * on <span class="token punctuation">(</span>instance<span class="token punctuation">)</span> group_left <span class="token punctuation">(</span>version<span class="token punctuation">)</span> app_info
+</span></code></pre>
+<p><code>on</code> 指定匹配的标签，<code>ignoring</code> 指定忽略的标签；<code>group_left</code> 表示左侧为“多”的一方</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="常用查询"><a aria-hidden="true" tabindex="-1" href="#常用查询"><span class="icon icon-link"></span></a>常用查询</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="cpu-使用率"><a aria-hidden="true" tabindex="-1" href="#cpu-使用率"><span class="icon icon-link"></span></a>CPU 使用率</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token number">100</span> * <span class="token punctuation">(</span><span class="token number">1</span> - avg by <span class="token punctuation">(</span>instance<span class="token punctuation">)</span> <span class="token punctuation">(</span>
+</span><span class="code-line">  rate<span class="token punctuation">(</span>node_cpu_seconds_total<span class="token punctuation">{</span>mode<span class="token operator">=</span><span class="token string">"idle"</span><span class="token punctuation">}</span><span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">))</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="内存使用率"><a aria-hidden="true" tabindex="-1" href="#内存使用率"><span class="icon icon-link"></span></a>内存使用率</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token number">100</span> * <span class="token punctuation">(</span><span class="token number">1</span> -
+</span><span class="code-line">  node_memory_MemAvailable_bytes
+</span><span class="code-line">  / node_memory_MemTotal_bytes
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="磁盘"><a aria-hidden="true" tabindex="-1" href="#磁盘"><span class="icon icon-link"></span></a>磁盘</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 使用率</span>
+</span><span class="code-line"><span class="token number">100</span> * <span class="token punctuation">(</span><span class="token number">1</span> -
+</span><span class="code-line">  node_filesystem_avail_bytes<span class="token punctuation">{</span>fstype<span class="token operator">!=</span><span class="token string">"tmpfs"</span><span class="token punctuation">}</span>
+</span><span class="code-line">  / node_filesystem_size_bytes
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment"># 4 小时后是否写满</span>
+</span><span class="code-line">predict_linear<span class="token punctuation">(</span>
+</span><span class="code-line">  node_filesystem_avail_bytes<span class="token punctuation">[</span>1h<span class="token punctuation">]</span>, <span class="token number">4</span> * <span class="token number">3600</span>
+</span><span class="code-line"><span class="token punctuation">)</span> <span class="token operator">&#x3C;</span> <span class="token number">0</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="网络流量"><a aria-hidden="true" tabindex="-1" href="#网络流量"><span class="icon icon-link"></span></a>网络流量</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 入站，单位 bit/s</span>
+</span><span class="code-line"><span class="token number">8</span> * <span class="token function">sum</span> by <span class="token punctuation">(</span>instance<span class="token punctuation">)</span> <span class="token punctuation">(</span>
+</span><span class="code-line">  rate<span class="token punctuation">(</span>node_network_receive_bytes_total<span class="token punctuation">{</span>device<span class="token operator">!=</span><span class="token string">"lo"</span><span class="token punctuation">}</span><span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="错误率"><a aria-hidden="true" tabindex="-1" href="#错误率"><span class="icon icon-link"></span></a>错误率</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token number">100</span> *
+</span><span class="code-line">  sum<span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">{</span>code<span class="token operator">=~</span><span class="token string">"5.."</span><span class="token punctuation">}</span><span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span>
+</span><span class="code-line">  / sum<span class="token punctuation">(</span>rate<span class="token punctuation">(</span>http_requests_total<span class="token punctuation">[</span>5m<span class="token punctuation">]</span><span class="token punctuation">))</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="存活检查"><a aria-hidden="true" tabindex="-1" href="#存活检查"><span class="icon icon-link"></span></a>存活检查</h3><div class="wrap-body">
+<pre class="language-bash"><code class="language-bash code-highlight"><span class="code-line"><span class="token comment"># 抓取失败的目标</span>
+</span><span class="code-line">up <span class="token operator">==</span> <span class="token number">0</span>
+</span><span class="code-line"><span class="token comment"># 每个任务的在线实例数</span>
+</span><span class="code-line"><span class="token function">sum</span> by <span class="token punctuation">(</span>job<span class="token punctuation">)</span> <span class="token punctuation">(</span>up<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment"># 运行时间（秒）</span>
+</span><span class="code-line">time<span class="token punctuation">(</span><span class="token punctuation">)</span> - process_start_time_seconds
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="规则与告警"><a aria-hidden="true" tabindex="-1" href="#规则与告警"><span class="icon icon-link"></span></a>规则与告警</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="引用规则文件"><a aria-hidden="true" tabindex="-1" href="#引用规则文件"><span class="icon icon-link"></span></a>引用规则文件</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token comment"># prometheus.yml</span>
+</span><span class="code-line"><span class="token key atrule">rule_files</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token punctuation">-</span> rules/<span class="token important">*.yml</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token key atrule">alerting</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">alertmanagers</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token punctuation">-</span> <span class="token key atrule">static_configs</span><span class="token punctuation">:</span>
+</span><span class="code-line">        <span class="token punctuation">-</span> <span class="token key atrule">targets</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"localhost:9093"</span><span class="token punctuation">]</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="记录规则"><a aria-hidden="true" tabindex="-1" href="#记录规则"><span class="icon icon-link"></span></a>记录规则</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">groups</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> http
+</span><span class="code-line">    <span class="token key atrule">rules</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">record</span><span class="token punctuation">:</span> job<span class="token punctuation">:</span>http_requests<span class="token punctuation">:</span>rate5m
+</span><span class="code-line">        <span class="token key atrule">expr</span><span class="token punctuation">:</span> <span class="token punctuation">></span><span class="token scalar string">
+</span></span><span class="code-line"><span class="token scalar string">          sum by (job)
+</span></span><span class="code-line"><span class="token scalar string">          (rate(http_requests_total[5m]))</span>
+</span></code></pre>
+<p>预先计算常用或耗时的查询</p>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="告警规则"><a aria-hidden="true" tabindex="-1" href="#告警规则"><span class="icon icon-link"></span></a>告警规则</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">groups</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> node
+</span><span class="code-line">    <span class="token key atrule">rules</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">alert</span><span class="token punctuation">:</span> InstanceDown
+</span><span class="code-line">        <span class="token key atrule">expr</span><span class="token punctuation">:</span> up == 0
+</span><span class="code-line">        <span class="token key atrule">for</span><span class="token punctuation">:</span> 5m
+</span><span class="code-line">        <span class="token key atrule">keep_firing_for</span><span class="token punctuation">:</span> 5m
+</span><span class="code-line">        <span class="token key atrule">labels</span><span class="token punctuation">:</span>
+</span><span class="code-line">          <span class="token key atrule">severity</span><span class="token punctuation">:</span> critical
+</span><span class="code-line">        <span class="token key atrule">annotations</span><span class="token punctuation">:</span>
+</span><span class="code-line">          <span class="token key atrule">summary</span><span class="token punctuation">:</span> <span class="token string">"{{ $labels.instance }} 已离线"</span>
+</span><span class="code-line">          <span class="token key atrule">description</span><span class="token punctuation">:</span> <span class="token string">"任务 {{ $labels.job }}"</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">alert</span><span class="token punctuation">:</span> HighLoad
+</span><span class="code-line">        <span class="token key atrule">expr</span><span class="token punctuation">:</span> node_load1 <span class="token punctuation">></span> 8
+</span><span class="code-line">        <span class="token key atrule">for</span><span class="token punctuation">:</span> 10m
+</span><span class="code-line">        <span class="token key atrule">labels</span><span class="token punctuation">:</span>
+</span><span class="code-line">          <span class="token key atrule">severity</span><span class="token punctuation">:</span> warning
+</span><span class="code-line">        <span class="token key atrule">annotations</span><span class="token punctuation">:</span>
+</span><span class="code-line">          <span class="token key atrule">summary</span><span class="token punctuation">:</span> <span class="token string">"负载过高：{{ $value }}"</span>
+</span></code></pre>
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">字段</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>for</code></td>
+<td align="left">持续满足条件多久后触发</td>
+</tr>
+<tr>
+<td align="left"><code>keep_firing_for</code></td>
+<td align="left">条件消失后继续保持多久</td>
+</tr>
+<tr>
+<td align="left"><code>labels</code></td>
+<td align="left">附加标签，用于告警路由</td>
+</tr>
+<tr>
+<td align="left"><code>annotations</code></td>
+<td align="left">告警说明，支持模板</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="alertmanager"><a aria-hidden="true" tabindex="-1" href="#alertmanager"><span class="icon icon-link"></span></a>Alertmanager</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">route</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">receiver</span><span class="token punctuation">:</span> default
+</span><span class="code-line">  <span class="token key atrule">group_by</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>alertname<span class="token punctuation">]</span>
+</span><span class="code-line">  <span class="token key atrule">group_wait</span><span class="token punctuation">:</span> 30s
+</span><span class="code-line">  <span class="token key atrule">repeat_interval</span><span class="token punctuation">:</span> 4h
+</span><span class="code-line"><span class="token key atrule">receivers</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> default
+</span><span class="code-line">    <span class="token key atrule">webhook_configs</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">url</span><span class="token punctuation">:</span> http<span class="token punctuation">:</span>//localhost<span class="token punctuation">:</span>5001/
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="告警状态"><a aria-hidden="true" tabindex="-1" href="#告警状态"><span class="icon icon-link"></span></a>告警状态</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">状态</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>inactive</code></td>
+<td align="left">未满足条件</td>
+</tr>
+<tr>
+<td align="left"><code>pending</code></td>
+<td align="left">已满足条件，未达到 <code>for</code> 时长</td>
+</tr>
+<tr>
+<td align="left"><code>firing</code></td>
+<td align="left">已触发并发送</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="测试规则"><a aria-hidden="true" tabindex="-1" href="#测试规则"><span class="icon icon-link"></span></a>测试规则</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token comment"># test.yml，运行 promtool test rules test.yml</span>
+</span><span class="code-line"><span class="token key atrule">rule_files</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>rules.yml<span class="token punctuation">]</span>
+</span><span class="code-line"><span class="token key atrule">tests</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token punctuation">-</span> <span class="token key atrule">interval</span><span class="token punctuation">:</span> 1m
+</span><span class="code-line">    <span class="token key atrule">input_series</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">series</span><span class="token punctuation">:</span> <span class="token string">'up{job="node", instance="a"}'</span>
+</span><span class="code-line">        <span class="token key atrule">values</span><span class="token punctuation">:</span> <span class="token string">"0x10"</span>  <span class="token comment"># 0 之后再重复 10 次</span>
+</span><span class="code-line">    <span class="token key atrule">alert_rule_test</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">eval_time</span><span class="token punctuation">:</span> 6m
+</span><span class="code-line">        <span class="token key atrule">alertname</span><span class="token punctuation">:</span> InstanceDown
+</span><span class="code-line">        <span class="token key atrule">exp_alerts</span><span class="token punctuation">:</span>
+</span><span class="code-line">          <span class="token punctuation">-</span> <span class="token key atrule">exp_labels</span><span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token key atrule">severity</span><span class="token punctuation">:</span> critical<span class="token punctuation">,</span> <span class="token key atrule">job</span><span class="token punctuation">:</span> node<span class="token punctuation">,</span> <span class="token key atrule">instance</span><span class="token punctuation">:</span> a <span class="token punctuation">}</span>
+</span><span class="code-line">            <span class="token key atrule">exp_annotations</span><span class="token punctuation">:</span>
+</span><span class="code-line">              <span class="token key atrule">summary</span><span class="token punctuation">:</span> a 已离线
+</span><span class="code-line">              <span class="token key atrule">description</span><span class="token punctuation">:</span> 任务 node
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="配置与接口"><a aria-hidden="true" tabindex="-1" href="#配置与接口"><span class="icon icon-link"></span></a>配置与接口</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="服务发现"><a aria-hidden="true" tabindex="-1" href="#服务发现"><span class="icon icon-link"></span></a>服务发现</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">scrape_configs</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token punctuation">-</span> <span class="token key atrule">job_name</span><span class="token punctuation">:</span> file
+</span><span class="code-line">    <span class="token key atrule">file_sd_configs</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">files</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"targets/*.json"</span><span class="token punctuation">]</span>
+</span><span class="code-line">  <span class="token punctuation">-</span> <span class="token key atrule">job_name</span><span class="token punctuation">:</span> pods
+</span><span class="code-line">    <span class="token key atrule">kubernetes_sd_configs</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">role</span><span class="token punctuation">:</span> pod
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="重写标签"><a aria-hidden="true" tabindex="-1" href="#重写标签"><span class="icon icon-link"></span></a>重写标签</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token key atrule">scrape_configs</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token punctuation">-</span> <span class="token key atrule">job_name</span><span class="token punctuation">:</span> pods
+</span><span class="code-line">    <span class="token key atrule">kubernetes_sd_configs</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">role</span><span class="token punctuation">:</span> pod
+</span><span class="code-line">    <span class="token key atrule">relabel_configs</span><span class="token punctuation">:</span>        <span class="token comment"># 抓取前，作用于目标</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">source_labels</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>__meta_kubernetes_namespace<span class="token punctuation">]</span>
+</span><span class="code-line">        <span class="token key atrule">target_label</span><span class="token punctuation">:</span> namespace
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">source_labels</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>__meta_kubernetes_pod_phase<span class="token punctuation">]</span>
+</span><span class="code-line">        <span class="token key atrule">regex</span><span class="token punctuation">:</span> Succeeded<span class="token punctuation">|</span>Failed
+</span><span class="code-line">        <span class="token key atrule">action</span><span class="token punctuation">:</span> drop
+</span><span class="code-line">    <span class="token key atrule">metric_relabel_configs</span><span class="token punctuation">:</span> <span class="token comment"># 抓取后，作用于样本</span>
+</span><span class="code-line">      <span class="token punctuation">-</span> <span class="token key atrule">source_labels</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>__name__<span class="token punctuation">]</span>
+</span><span class="code-line">        <span class="token key atrule">regex</span><span class="token punctuation">:</span> go_gc_.*
+</span><span class="code-line">        <span class="token key atrule">action</span><span class="token punctuation">:</span> drop
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="数据保留"><a aria-hidden="true" tabindex="-1" href="#数据保留"><span class="icon icon-link"></span></a>数据保留</h3><div class="wrap-body">
+<pre class="language-yaml"><code class="language-yaml code-highlight"><span class="code-line"><span class="token comment"># prometheus.yml</span>
+</span><span class="code-line"><span class="token key atrule">storage</span><span class="token punctuation">:</span>
+</span><span class="code-line">  <span class="token key atrule">tsdb</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token key atrule">retention</span><span class="token punctuation">:</span>
+</span><span class="code-line">      <span class="token key atrule">time</span><span class="token punctuation">:</span> 30d
+</span></code></pre>
+<p>默认保留 15 天。启动参数 <code>--storage.tsdb.retention.time</code> 已弃用</p>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="http-api"><a aria-hidden="true" tabindex="-1" href="#http-api"><span class="icon icon-link"></span></a>HTTP API</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line"><span class="token comment"># 瞬时查询</span>
+</span><span class="code-line">$ <span class="token function">curl</span> <span class="token parameter variable">-G</span> localhost:9090/api/v1/query <span class="token punctuation">\</span>
+</span><span class="code-line">    --data-urlencode <span class="token string">'query=up == 0'</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 区间查询</span>
+</span><span class="code-line">$ <span class="token function">curl</span> <span class="token parameter variable">-G</span> localhost:9090/api/v1/query_range <span class="token punctuation">\</span>
+</span><span class="code-line">    --data-urlencode <span class="token string">'query=node_load1'</span> <span class="token punctuation">\</span>
+</span><span class="code-line">    <span class="token parameter variable">-d</span> <span class="token assign-left variable">start</span><span class="token operator">=</span><span class="token number">2026</span>-01-01T00:00:00Z <span class="token parameter variable">-d</span> <span class="token assign-left variable">end</span><span class="token operator">=</span><span class="token number">2026</span>-01-01T01:00:00Z <span class="token parameter variable">-d</span> <span class="token assign-left variable">step</span><span class="token operator">=</span>60s
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 抓取目标的状态</span>
+</span><span class="code-line">$ <span class="token function">curl</span> localhost:9090/api/v1/targets
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="命令行查询"><a aria-hidden="true" tabindex="-1" href="#命令行查询"><span class="icon icon-link"></span></a>命令行查询</h3><div class="wrap-body">
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ promtool query instant <span class="token punctuation">\</span>
+</span><span class="code-line">    http://localhost:9090 <span class="token string">'up'</span>
+</span><span class="code-line">$ promtool query labels <span class="token punctuation">\</span>
+</span><span class="code-line">    http://localhost:9090 job
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-not-exist"><div class="wrap-header h2wrap"><h2 id="另见"><a aria-hidden="true" tabindex="-1" href="#另见"><span class="icon icon-link"></span></a>另见</h2><div class="wrap-body">
+<ul>
+<li><a href="https://prometheus.io/docs/">Prometheus 官方文档</a> <em>(prometheus.io)</em></li>
+<li><a href="https://prometheus.io/docs/prometheus/latest/querying/functions/">PromQL 函数</a> <em>(prometheus.io)</em></li>
+<li><a href="./mysql.html">MySQL 备忘清单</a></li>
+</ul>
+</div></div><div class="h2wrap-body"></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
