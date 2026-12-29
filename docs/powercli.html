@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>PowerCLI 备忘清单
+ &#x26;  powercli cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="PowerCLI 是管理 VMware vSphere 的 PowerShell 模块，本清单列出常用命令。单台主机的命令行管理见 ESXCLI 备忘清单
+
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="powercli,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/powercli.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="powercli-备忘清单"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="1em" width="1em">
+  <path d="M107.946667 838.4l57.173333 23.893333v-385.28l-103.68 250.026667c-17.493333 43.52 3.413333 93.44 46.506667 111.36z m832-157.866667L728.32 169.813333a85.888 85.888 0 0 0-77.226667-52.48c-11.093333 0-22.613333 1.706667-33.706666 6.4L302.933333 253.866667a85.290667 85.290667 0 0 0-46.08 110.933333l211.626667 510.72a85.248 85.248 0 0 0 110.933333 46.08l314.026667-130.133333a85.077333 85.077333 0 0 0 46.506667-110.933334zM336.213333 373.333333c-23.466667 0-42.666667-19.2-42.666666-42.666666s19.2-42.666667 42.666666-42.666667 42.666667 19.2 42.666667 42.666667-19.2 42.666667-42.666667 42.666666z m-85.333333 469.333334c0 46.933333 38.4 85.333333 85.333333 85.333333h61.866667l-147.2-355.84v270.506667z"></path>
+</svg><a aria-hidden="true" tabindex="-1" href="#powercli-备忘清单"><span class="icon icon-link"></span></a>PowerCLI 备忘清单</h1><div class="wrap-body">
+<p style="padding-top: 12px;"><a href="https://developer.broadcom.com/powercli">PowerCLI</a> 是管理 VMware vSphere 的 PowerShell 模块，本清单列出常用命令。单台主机的命令行管理见 <a href="./esxcli.html">ESXCLI 备忘清单</a></p>
+<!--rehype:style=padding-top: 12px;-->
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#安装">安装</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#初始设置">初始设置</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#连接与断开">连接与断开</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#获取帮助">获取帮助</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#试运行与确认">试运行与确认</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#虚拟机">虚拟机</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#查询">查询</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#电源操作">电源操作</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#新建">新建</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#修改与删除">修改与删除</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#迁移">迁移</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#快照">快照</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#磁盘">磁盘</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#网卡">网卡</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#客户机内操作">客户机内操作</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#主机与资源">主机与资源</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#主机">主机</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#集群与数据存储">集群与数据存储</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#网络">网络</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#调用-esxcli">调用 ESXCLI</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#性能与事件">性能与事件</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#常用脚本">常用脚本</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#导出虚拟机清单">导出虚拟机清单</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#批量操作">批量操作</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#另见">另见</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="安装"><a aria-hidden="true" tabindex="-1" href="#安装"><span class="icon icon-link"></span></a>安装</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Install-Module</span> <span class="token operator">-</span>Name VCF<span class="token punctuation">.</span>PowerCLI
+</span></code></pre>
+<p>模块已由 <code>VMware.PowerCLI</code> 更名为 <code>VCF.PowerCLI</code>，建议使用 PowerShell 7.4 或更高版本</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="初始设置"><a aria-hidden="true" tabindex="-1" href="#初始设置"><span class="icon icon-link"></span></a>初始设置</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token comment"># 自签名证书（仅用于测试环境）</span>
+</span><span class="code-line"><span class="token function">Set-PowerCLIConfiguration</span> `
+</span><span class="code-line">  <span class="token operator">-</span>InvalidCertificateAction Ignore
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 是否加入客户体验计划</span>
+</span><span class="code-line"><span class="token function">Set-PowerCLIConfiguration</span> `
+</span><span class="code-line">  <span class="token operator">-</span>ParticipateInCeip <span class="token boolean">$false</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="连接与断开"><a aria-hidden="true" tabindex="-1" href="#连接与断开"><span class="icon icon-link"></span></a>连接与断开</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token variable">$cred</span> = <span class="token function">Get-Credential</span>
+</span><span class="code-line"><span class="token function">Connect-VIServer</span> <span class="token operator">-</span>Server vc<span class="token punctuation">.</span>example<span class="token punctuation">.</span>com `
+</span><span class="code-line">  <span class="token operator">-</span>Credential <span class="token variable">$cred</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 当前连接</span>
+</span><span class="code-line"><span class="token variable">$global</span>:DefaultVIServer
+</span><span class="code-line">
+</span><span class="code-line"><span class="token function">Disconnect-VIServer</span> <span class="token operator">-</span>Server vc<span class="token punctuation">.</span>example<span class="token punctuation">.</span>com
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="获取帮助"><a aria-hidden="true" tabindex="-1" href="#获取帮助"><span class="icon icon-link"></span></a>获取帮助</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Get-Command</span> <span class="token operator">-</span>Module VMware<span class="token punctuation">.</span>VimAutomation<span class="token punctuation">.</span>Core
+</span><span class="code-line"><span class="token function">Get-Help</span> <span class="token function">New-VM</span> <span class="token operator">-</span>Examples
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="试运行与确认"><a aria-hidden="true" tabindex="-1" href="#试运行与确认"><span class="icon icon-link"></span></a>试运行与确认</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token comment"># 只显示将要执行的操作</span>
+</span><span class="code-line"><span class="token function">Remove-VM</span> web01 <span class="token operator">-</span>WhatIf
+</span><span class="code-line"><span class="token comment"># 跳过确认提示</span>
+</span><span class="code-line"><span class="token function">Stop-VM</span> web01 <span class="token operator">-</span>Confirm:<span class="token boolean">$false</span>
+</span><span class="code-line"><span class="token comment"># 不等待任务完成</span>
+</span><span class="code-line"><span class="token function">Stop-VM</span> web01 <span class="token operator">-</span>RunAsync
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="虚拟机"><a aria-hidden="true" tabindex="-1" href="#虚拟机"><span class="icon icon-link"></span></a>虚拟机</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="查询"><a aria-hidden="true" tabindex="-1" href="#查询"><span class="icon icon-link"></span></a>查询</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Get-VM</span>
+</span><span class="code-line"><span class="token function">Get-VM</span> <span class="token operator">-</span>Name web*
+</span><span class="code-line"><span class="token function">Get-VM</span> <span class="token operator">-</span>Location <span class="token punctuation">(</span><span class="token function">Get-Cluster</span> Prod<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 正在运行的虚拟机，按内存排序</span>
+</span><span class="code-line"><span class="token function">Get-VM</span> <span class="token punctuation">|</span> <span class="token function">Where-Object</span> PowerState <span class="token operator">-eq</span> PoweredOn <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Sort-Object</span> MemoryGB <span class="token operator">-</span>Descending <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Select-Object</span> Name<span class="token punctuation">,</span> NumCpu<span class="token punctuation">,</span> MemoryGB<span class="token punctuation">,</span> VMHost
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="电源操作"><a aria-hidden="true" tabindex="-1" href="#电源操作"><span class="icon icon-link"></span></a>电源操作</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Start-VM</span> web01
+</span><span class="code-line"><span class="token comment"># 通过 VMware Tools 正常关机、重启</span>
+</span><span class="code-line"><span class="token function">Stop-VMGuest</span> web01
+</span><span class="code-line"><span class="token function">Restart-VMGuest</span> web01
+</span><span class="code-line"><span class="token comment"># 直接断电、重置</span>
+</span><span class="code-line"><span class="token function">Stop-VM</span> web01
+</span><span class="code-line"><span class="token function">Restart-VM</span> web01
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="新建"><a aria-hidden="true" tabindex="-1" href="#新建"><span class="icon icon-link"></span></a>新建</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">New-VM</span> <span class="token operator">-</span>Name web01 <span class="token operator">-</span>VMHost esx01<span class="token punctuation">.</span>example<span class="token punctuation">.</span>com <span class="token operator">-</span>Datastore ds1 `
+</span><span class="code-line">  <span class="token operator">-</span>NumCpu 2 <span class="token operator">-</span>MemoryGB 4 <span class="token operator">-</span>DiskGB 40 <span class="token operator">-</span>NetworkName Prod
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 从模板部署</span>
+</span><span class="code-line"><span class="token function">New-VM</span> <span class="token operator">-</span>Name web02 <span class="token operator">-</span>Template <span class="token punctuation">(</span><span class="token function">Get-Template</span> ubuntu<span class="token punctuation">)</span> `
+</span><span class="code-line">  <span class="token operator">-</span>VMHost esx01<span class="token punctuation">.</span>example<span class="token punctuation">.</span>com <span class="token operator">-</span>Datastore ds1
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 克隆</span>
+</span><span class="code-line"><span class="token function">New-VM</span> <span class="token operator">-</span>Name web03 <span class="token operator">-</span>VM web01 <span class="token operator">-</span>VMHost esx01<span class="token punctuation">.</span>example<span class="token punctuation">.</span>com
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="修改与删除"><a aria-hidden="true" tabindex="-1" href="#修改与删除"><span class="icon icon-link"></span></a>修改与删除</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Set-VM</span> web01 <span class="token operator">-</span>NumCpu 4 <span class="token operator">-</span>MemoryGB 8
+</span><span class="code-line"><span class="token function">Set-VM</span> web01 <span class="token operator">-</span>Name web-old
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 仅从清单中移除</span>
+</span><span class="code-line"><span class="token function">Remove-VM</span> web01
+</span><span class="code-line"><span class="token comment"># 同时删除磁盘文件</span>
+</span><span class="code-line"><span class="token function">Remove-VM</span> web01 <span class="token operator">-</span>DeletePermanently
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="迁移"><a aria-hidden="true" tabindex="-1" href="#迁移"><span class="icon icon-link"></span></a>迁移</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token comment"># vMotion 到另一台主机</span>
+</span><span class="code-line"><span class="token function">Move-VM</span> web01 `
+</span><span class="code-line">  <span class="token operator">-</span>Destination <span class="token punctuation">(</span><span class="token function">Get-VMHost</span> esx02*<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment"># Storage vMotion</span>
+</span><span class="code-line"><span class="token function">Move-VM</span> web01 `
+</span><span class="code-line">  <span class="token operator">-</span>Datastore <span class="token punctuation">(</span><span class="token function">Get-Datastore</span> ds2<span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="快照"><a aria-hidden="true" tabindex="-1" href="#快照"><span class="icon icon-link"></span></a>快照</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">New-Snapshot</span> <span class="token operator">-</span>VM web01 <span class="token operator">-</span>Name <span class="token string">"升级前"</span> <span class="token operator">-</span>Memory <span class="token operator">-</span>Quiesce
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 恢复</span>
+</span><span class="code-line"><span class="token function">Set-VM</span> web01 <span class="token operator">-</span>Snapshot <span class="token punctuation">(</span><span class="token function">Get-Snapshot</span> <span class="token operator">-</span>VM web01 <span class="token operator">-</span>Name <span class="token string">"升级前"</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 查找 7 天前的快照</span>
+</span><span class="code-line"><span class="token function">Get-VM</span> <span class="token punctuation">|</span> <span class="token function">Get-Snapshot</span> <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Where-Object</span> Created <span class="token operator">-lt</span> <span class="token punctuation">(</span><span class="token function">Get-Date</span><span class="token punctuation">)</span><span class="token punctuation">.</span>AddDays<span class="token punctuation">(</span><span class="token operator">-</span>7<span class="token punctuation">)</span> <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Select-Object</span> VM<span class="token punctuation">,</span> Name<span class="token punctuation">,</span> Created<span class="token punctuation">,</span> SizeGB
+</span><span class="code-line">
+</span><span class="code-line"><span class="token function">Get-Snapshot</span> <span class="token operator">-</span>VM web01 <span class="token operator">-</span>Name <span class="token string">"升级前"</span> <span class="token punctuation">|</span> <span class="token function">Remove-Snapshot</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="磁盘"><a aria-hidden="true" tabindex="-1" href="#磁盘"><span class="icon icon-link"></span></a>磁盘</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Get-HardDisk</span> <span class="token operator">-</span>VM web01
+</span><span class="code-line"><span class="token function">New-HardDisk</span> <span class="token operator">-</span>VM web01 <span class="token operator">-</span>CapacityGB 100 `
+</span><span class="code-line">  <span class="token operator">-</span>StorageFormat Thin
+</span><span class="code-line"><span class="token comment"># 扩容，不支持缩小</span>
+</span><span class="code-line"><span class="token function">Get-HardDisk</span> <span class="token operator">-</span>VM web01 <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Select-Object</span> <span class="token operator">-</span>First 1 <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Set-HardDisk</span> <span class="token operator">-</span>CapacityGB 80
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="网卡"><a aria-hidden="true" tabindex="-1" href="#网卡"><span class="icon icon-link"></span></a>网卡</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Get-NetworkAdapter</span> <span class="token operator">-</span>VM web01
+</span><span class="code-line"><span class="token function">New-NetworkAdapter</span> <span class="token operator">-</span>VM web01 `
+</span><span class="code-line">  <span class="token operator">-</span>NetworkName Prod <span class="token operator">-</span><span class="token function">Type</span> Vmxnet3 `
+</span><span class="code-line">  <span class="token operator">-</span>StartConnected
+</span><span class="code-line"><span class="token function">Get-NetworkAdapter</span> <span class="token operator">-</span>VM web01 <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Set-NetworkAdapter</span> <span class="token operator">-</span>NetworkName Dev
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="客户机内操作"><a aria-hidden="true" tabindex="-1" href="#客户机内操作"><span class="icon icon-link"></span></a>客户机内操作</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Invoke-VMScript</span> <span class="token operator">-</span>VM web01 `
+</span><span class="code-line">  <span class="token operator">-</span>ScriptText <span class="token string">"df -h"</span> `
+</span><span class="code-line">  <span class="token operator">-</span>GuestCredential <span class="token variable">$cred</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token function">Copy-VMGuestFile</span> <span class="token operator">-</span>VM web01 `
+</span><span class="code-line">  <span class="token operator">-</span>Source <span class="token punctuation">.</span><span class="token operator">/</span>app<span class="token punctuation">.</span>conf <span class="token operator">-</span>Destination <span class="token operator">/</span>tmp/ `
+</span><span class="code-line">  <span class="token operator">-</span>LocalToGuest <span class="token operator">-</span>GuestCredential <span class="token variable">$cred</span>
+</span></code></pre>
+<p>需要虚拟机中运行 VMware Tools</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="主机与资源"><a aria-hidden="true" tabindex="-1" href="#主机与资源"><span class="icon icon-link"></span></a>主机与资源</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="主机"><a aria-hidden="true" tabindex="-1" href="#主机"><span class="icon icon-link"></span></a>主机</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Get-VMHost</span>
+</span><span class="code-line"><span class="token function">Get-VMHost</span> <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Select-Object</span> Name<span class="token punctuation">,</span> Version<span class="token punctuation">,</span> Build<span class="token punctuation">,</span>
+</span><span class="code-line">    CpuUsageMhz<span class="token punctuation">,</span> MemoryUsageGB
+</span><span class="code-line"><span class="token comment"># 进入、退出维护模式</span>
+</span><span class="code-line"><span class="token function">Set-VMHost</span> esx01* <span class="token operator">-</span>State Maintenance
+</span><span class="code-line"><span class="token function">Set-VMHost</span> esx01* <span class="token operator">-</span>State Connected
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="集群与数据存储"><a aria-hidden="true" tabindex="-1" href="#集群与数据存储"><span class="icon icon-link"></span></a>集群与数据存储</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Get-Cluster</span>
+</span><span class="code-line"><span class="token function">Get-Cluster</span> Prod <span class="token punctuation">|</span> <span class="token function">Get-VMHost</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 剩余空间不足 100 GB</span>
+</span><span class="code-line"><span class="token function">Get-Datastore</span> <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Where-Object</span> FreeSpaceGB <span class="token operator">-lt</span> 100
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="网络"><a aria-hidden="true" tabindex="-1" href="#网络"><span class="icon icon-link"></span></a>网络</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Get-VirtualSwitch</span> <span class="token operator">-</span>VMHost esx01*
+</span><span class="code-line"><span class="token function">Get-VirtualPortGroup</span> <span class="token operator">-</span>VMHost esx01*
+</span><span class="code-line">
+</span><span class="code-line"><span class="token variable">$sw</span> = <span class="token function">Get-VirtualSwitch</span> <span class="token operator">-</span>VMHost esx01* `
+</span><span class="code-line">  <span class="token operator">-</span>Name vSwitch0
+</span><span class="code-line"><span class="token function">New-VirtualPortGroup</span> <span class="token operator">-</span>VirtualSwitch <span class="token variable">$sw</span> `
+</span><span class="code-line">  <span class="token operator">-</span>Name Prod <span class="token operator">-</span>VLanId 20
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="调用-esxcli"><a aria-hidden="true" tabindex="-1" href="#调用-esxcli"><span class="icon icon-link"></span></a>调用 ESXCLI</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token variable">$esxcli</span> = <span class="token function">Get-EsxCli</span> <span class="token operator">-</span>VMHost esx01<span class="token punctuation">.</span>example<span class="token punctuation">.</span>com <span class="token operator">-</span>V2
+</span><span class="code-line">
+</span><span class="code-line"><span class="token variable">$esxcli</span><span class="token punctuation">.</span>system<span class="token punctuation">.</span>version<span class="token punctuation">.</span>get<span class="token punctuation">.</span>Invoke<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token variable">$esxcli</span><span class="token punctuation">.</span>network<span class="token punctuation">.</span>nic<span class="token punctuation">.</span>list<span class="token punctuation">.</span>Invoke<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 带参数的命令</span>
+</span><span class="code-line"><span class="token variable">$a</span> = <span class="token variable">$esxcli</span><span class="token punctuation">.</span>network<span class="token punctuation">.</span>nic<span class="token punctuation">.</span>get<span class="token punctuation">.</span>CreateArgs<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token variable">$a</span><span class="token punctuation">.</span>nicname = <span class="token string">"vmnic0"</span>
+</span><span class="code-line"><span class="token variable">$esxcli</span><span class="token punctuation">.</span>network<span class="token punctuation">.</span>nic<span class="token punctuation">.</span>get<span class="token punctuation">.</span>Invoke<span class="token punctuation">(</span><span class="token variable">$a</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="性能与事件"><a aria-hidden="true" tabindex="-1" href="#性能与事件"><span class="icon icon-link"></span></a>性能与事件</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Get-Stat</span> <span class="token operator">-</span>Entity web01 `
+</span><span class="code-line">  <span class="token operator">-</span>Stat cpu<span class="token punctuation">.</span>usage<span class="token punctuation">.</span>average `
+</span><span class="code-line">  <span class="token operator">-</span><span class="token function">Start</span> <span class="token punctuation">(</span><span class="token function">Get-Date</span><span class="token punctuation">)</span><span class="token punctuation">.</span>AddHours<span class="token punctuation">(</span><span class="token operator">-</span>1<span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment"># 可用的指标</span>
+</span><span class="code-line"><span class="token function">Get-StatType</span> <span class="token operator">-</span>Entity web01
+</span><span class="code-line">
+</span><span class="code-line"><span class="token function">Get-VIEvent</span> <span class="token operator">-</span>Entity web01 <span class="token operator">-</span>MaxSamples 20
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="常用脚本"><a aria-hidden="true" tabindex="-1" href="#常用脚本"><span class="icon icon-link"></span></a>常用脚本</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="导出虚拟机清单"><a aria-hidden="true" tabindex="-1" href="#导出虚拟机清单"><span class="icon icon-link"></span></a>导出虚拟机清单</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token function">Get-VM</span> <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Select-Object</span> Name<span class="token punctuation">,</span> PowerState<span class="token punctuation">,</span> NumCpu<span class="token punctuation">,</span> MemoryGB<span class="token punctuation">,</span>
+</span><span class="code-line">    @<span class="token punctuation">{</span> N = <span class="token string">'Host'</span><span class="token punctuation">;</span> E = <span class="token punctuation">{</span> <span class="token variable">$_</span><span class="token punctuation">.</span>VMHost<span class="token punctuation">.</span>Name <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+</span><span class="code-line">    @<span class="token punctuation">{</span> N = <span class="token string">'IP'</span><span class="token punctuation">;</span> E = <span class="token punctuation">{</span> <span class="token variable">$_</span><span class="token punctuation">.</span>Guest<span class="token punctuation">.</span>IPAddress <span class="token operator">-join</span> <span class="token string">', '</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span> <span class="token punctuation">|</span>
+</span><span class="code-line">  <span class="token function">Export-Csv</span> vms<span class="token punctuation">.</span>csv <span class="token operator">-</span>NoTypeInformation <span class="token operator">-</span>Encoding utf8
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="批量操作"><a aria-hidden="true" tabindex="-1" href="#批量操作"><span class="icon icon-link"></span></a>批量操作</h3><div class="wrap-body">
+<pre class="language-powershell"><code class="language-powershell code-highlight"><span class="code-line"><span class="token comment"># 批量创建</span>
+</span><span class="code-line">1<span class="token punctuation">.</span><span class="token punctuation">.</span>3 <span class="token punctuation">|</span> <span class="token function">ForEach-Object</span> <span class="token punctuation">{</span>
+</span><span class="code-line">  <span class="token function">New-VM</span> <span class="token operator">-</span>Name <span class="token string">"node<span class="token variable">$_</span>"</span> `
+</span><span class="code-line">    <span class="token operator">-</span>Template <span class="token punctuation">(</span><span class="token function">Get-Template</span> ubuntu<span class="token punctuation">)</span> `
+</span><span class="code-line">    <span class="token operator">-</span>VMHost esx01<span class="token punctuation">.</span>example<span class="token punctuation">.</span>com
+</span><span class="code-line"><span class="token punctuation">}</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-not-exist"><div class="wrap-header h2wrap"><h2 id="另见"><a aria-hidden="true" tabindex="-1" href="#另见"><span class="icon icon-link"></span></a>另见</h2><div class="wrap-body">
+<ul>
+<li><a href="https://developer.broadcom.com/powercli">PowerCLI 官方文档</a> <em>(developer.broadcom.com)</em></li>
+<li><a href="./esxcli.html">ESXCLI 备忘清单</a></li>
+<li><a href="./powershell.html">Powershell 备忘清单</a></li>
+</ul>
+</div></div><div class="h2wrap-body"></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
