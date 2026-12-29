@@ -65,6 +65,16 @@ Quick Reference
   <sup>特别感谢：</sup>
   <br>
   <p>
+    <a href="https://constly.com" target="_blank">
+      <img alt="Constly" width="400" src="https://jaywcjlove.github.io/sponsor/constly-en.png">
+      <!--rehype:style=width: 210px;-->
+      <br>
+      <b>Constly</b> - 所见即所得的 Markdown 编辑器<br/>
+      边写边渲染，只改动你编辑过的内容。免费使用，无需注册，支持 macOS、Windows 和 Linux。<br/>
+    </a>
+    <!--rehype:style=width: 210px;font-size: 14px;-->
+    <br/><!--rehype:style=display: none;-->
+    <br/><!--rehype:style=display: none;-->
     <a href="https://amical.ai/?utm_source=awesome-mac" target="_blank">
       <img alt="Amical" width="400" src="https://jaywcjlove.github.io/sponsor/amical.ai.jpg">
       <!--rehype:style=width: 210px;-->
