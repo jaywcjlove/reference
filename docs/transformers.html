@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Transformers 备忘清单
+ &#x26;  transformers cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="Hugging Face Transformers 是用于加载、推理和微调预训练模型的 Python 库，本清单基于 v5，列出最常用的 API。PyTorch 的用法见 PyTorch 备忘清单
+
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="transformers,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/transformers.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="transformers-备忘清单"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="1em" width="1em">
+  <path d="M107.946667 838.4l57.173333 23.893333v-385.28l-103.68 250.026667c-17.493333 43.52 3.413333 93.44 46.506667 111.36z m832-157.866667L728.32 169.813333a85.888 85.888 0 0 0-77.226667-52.48c-11.093333 0-22.613333 1.706667-33.706666 6.4L302.933333 253.866667a85.290667 85.290667 0 0 0-46.08 110.933333l211.626667 510.72a85.248 85.248 0 0 0 110.933333 46.08l314.026667-130.133333a85.077333 85.077333 0 0 0 46.506667-110.933334zM336.213333 373.333333c-23.466667 0-42.666667-19.2-42.666666-42.666666s19.2-42.666667 42.666666-42.666667 42.666667 19.2 42.666667 42.666667-19.2 42.666667-42.666667 42.666666z m-85.333333 469.333334c0 46.933333 38.4 85.333333 85.333333 85.333333h61.866667l-147.2-355.84v270.506667z"></path>
+</svg><a aria-hidden="true" tabindex="-1" href="#transformers-备忘清单"><span class="icon icon-link"></span></a>Transformers 备忘清单</h1><div class="wrap-body">
+<p style="padding-top: 12px;"><a href="https://huggingface.co/docs/transformers">Hugging Face Transformers</a> 是用于加载、推理和微调预训练模型的 Python 库，本清单基于 v5，列出最常用的 API。PyTorch 的用法见 <a href="./pytorch.html">PyTorch 备忘清单</a></p>
+<!--rehype:style=padding-top: 12px;-->
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#安装">安装</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#第一个例子">第一个例子</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#环境变量">环境变量</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#auto-类">Auto 类</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#模型的保存与加载">模型的保存与加载</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#pipeline">Pipeline</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#常用任务">常用任务</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#指定模型与设备">指定模型与设备</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#对话">对话</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#零样本分类">零样本分类</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#批量推理">批量推理</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#语音识别">语音识别</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#分词器">分词器</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#编码">编码</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#解码">解码</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#返回字段">返回字段</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#对话模板">对话模板</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#添加词元">添加词元</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#文本生成">文本生成</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#完整示例">完整示例</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#流式输出">流式输出</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#生成参数">生成参数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#生成策略">生成策略</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#加载与性能">加载与性能</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#精度与设备">精度与设备</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#4-位量化">4 位量化</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#注意力实现">注意力实现</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#直接前向计算">直接前向计算</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#编译加速">编译加速</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#微调">微调</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#准备数据">准备数据</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#训练参数">训练参数</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#trainer">Trainer</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#评估指标">评估指标</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#节省显存">节省显存</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#断点续训">断点续训</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#lora-微调">LoRA 微调</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#hub-与命令行">Hub 与命令行</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#登录与上传">登录与上传</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#下载模型">下载模型</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#transformers-命令">transformers 命令</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#另见">另见</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="安装"><a aria-hidden="true" tabindex="-1" href="#安装"><span class="icon icon-link"></span></a>安装</h3><div class="wrap-body">
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ pip <span class="token function">install</span> <span class="token string">"transformers[torch]"</span>
+</span><span class="code-line"><span class="token comment"># 或使用 uv</span>
+</span><span class="code-line">$ uv pip <span class="token function">install</span> <span class="token string">"transformers[torch]"</span>
+</span></code></pre>
+<p>量化、数据集与评估所需的包</p>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ pip <span class="token function">install</span> bitsandbytes datasets evaluate
+</span></code></pre>
+<p>查看版本与环境信息</p>
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ transformers version
+</span><span class="code-line">$ transformers <span class="token function">env</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="第一个例子"><a aria-hidden="true" tabindex="-1" href="#第一个例子"><span class="icon icon-link"></span></a>第一个例子</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">from</span> transformers <span class="token keyword">import</span> pipeline
+</span><span class="code-line">
+</span><span class="code-line">pipe <span class="token operator">=</span> pipeline<span class="token punctuation">(</span><span class="token string">"text-classification"</span><span class="token punctuation">)</span>
+</span><span class="code-line">pipe<span class="token punctuation">(</span><span class="token string">"这个库很好用"</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment"># [{'label': '...', 'score': 0.99}]</span>
+</span></code></pre>
+<p>首次运行会从 Hub 下载模型，之后使用本地缓存</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="环境变量"><a aria-hidden="true" tabindex="-1" href="#环境变量"><span class="icon icon-link"></span></a>环境变量</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">变量</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>HF_HOME</code></td>
+<td align="left">缓存根目录，默认 <code>~/.cache/huggingface</code></td>
+</tr>
+<tr>
+<td align="left"><code>HF_HUB_CACHE</code></td>
+<td align="left">模型与数据集的缓存目录</td>
+</tr>
+<tr>
+<td align="left"><code>HF_HUB_OFFLINE=1</code></td>
+<td align="left">离线模式，不访问 Hub</td>
+</tr>
+<tr>
+<td align="left"><code>HF_TOKEN</code></td>
+<td align="left">访问私有或受限模型的令牌</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="auto-类"><a aria-hidden="true" tabindex="-1" href="#auto-类"><span class="icon icon-link"></span></a>Auto 类</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">类</th>
+<th align="left">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>AutoConfig</code></td>
+<td align="left">模型配置</td>
+</tr>
+<tr>
+<td align="left"><code>AutoTokenizer</code></td>
+<td align="left">文本分词器</td>
+</tr>
+<tr>
+<td align="left"><code>AutoImageProcessor</code></td>
+<td align="left">图像预处理</td>
+</tr>
+<tr>
+<td align="left"><code>AutoFeatureExtractor</code></td>
+<td align="left">音频特征提取</td>
+</tr>
+<tr>
+<td align="left"><code>AutoProcessor</code></td>
+<td align="left">多模态预处理</td>
+</tr>
+<tr>
+<td align="left"><code>AutoModel</code></td>
+<td align="left">不带任务头的模型，输出隐藏状态</td>
+</tr>
+<tr>
+<td align="left"><code>AutoModelForCausalLM</code></td>
+<td align="left">文本生成（GPT、Llama、Qwen）</td>
+</tr>
+<tr>
+<td align="left"><code>AutoModelForSeq2SeqLM</code></td>
+<td align="left">序列到序列（T5、BART）</td>
+</tr>
+<tr>
+<td align="left"><code>AutoModelForMaskedLM</code></td>
+<td align="left">掩码填充（BERT）</td>
+</tr>
+<tr>
+<td align="left"><code>AutoModelForSequenceClassification</code></td>
+<td align="left">文本分类</td>
+</tr>
+<tr>
+<td align="left"><code>AutoModelForTokenClassification</code></td>
+<td align="left">词元分类（NER）</td>
+</tr>
+<tr>
+<td align="left"><code>AutoModelForImageClassification</code></td>
+<td align="left">图像分类</td>
+</tr>
+<tr>
+<td align="left"><code>AutoModelForImageTextToText</code></td>
+<td align="left">图文输入，文本输出</td>
+</tr>
+<tr>
+<td align="left"><code>AutoModelForSpeechSeq2Seq</code></td>
+<td align="left">语音识别（Whisper）</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="模型的保存与加载"><a aria-hidden="true" tabindex="-1" href="#模型的保存与加载"><span class="icon icon-link"></span></a>模型的保存与加载</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">from</span> transformers <span class="token keyword">import</span> AutoModel<span class="token punctuation">,</span> AutoTokenizer
+</span><span class="code-line">
+</span><span class="code-line">name <span class="token operator">=</span> <span class="token string">"google-bert/bert-base-chinese"</span>
+</span><span class="code-line">tokenizer <span class="token operator">=</span> AutoTokenizer<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>name<span class="token punctuation">)</span>
+</span><span class="code-line">model <span class="token operator">=</span> AutoModel<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>name<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 保存到本地目录</span>
+</span><span class="code-line">model<span class="token punctuation">.</span>save_pretrained<span class="token punctuation">(</span><span class="token string">"./my-model"</span><span class="token punctuation">)</span>
+</span><span class="code-line">tokenizer<span class="token punctuation">.</span>save_pretrained<span class="token punctuation">(</span><span class="token string">"./my-model"</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 从本地目录加载</span>
+</span><span class="code-line">AutoModel<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span><span class="token string">"./my-model"</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="pipeline"><a aria-hidden="true" tabindex="-1" href="#pipeline"><span class="icon icon-link"></span></a>Pipeline</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="常用任务"><a aria-hidden="true" tabindex="-1" href="#常用任务"><span class="icon icon-link"></span></a>常用任务</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">任务名</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>text-generation</code></td>
+<td align="left">文本生成</td>
+</tr>
+<tr>
+<td align="left"><code>text-classification</code></td>
+<td align="left">文本分类</td>
+</tr>
+<tr>
+<td align="left"><code>token-classification</code></td>
+<td align="left">命名实体识别</td>
+</tr>
+<tr>
+<td align="left"><code>zero-shot-classification</code></td>
+<td align="left">零样本分类</td>
+</tr>
+<tr>
+<td align="left"><code>fill-mask</code></td>
+<td align="left">掩码填充</td>
+</tr>
+<tr>
+<td align="left"><code>feature-extraction</code></td>
+<td align="left">特征提取</td>
+</tr>
+<tr>
+<td align="left"><code>document-question-answering</code></td>
+<td align="left">文档问答</td>
+</tr>
+<tr>
+<td align="left"><code>table-question-answering</code></td>
+<td align="left">表格问答</td>
+</tr>
+<tr>
+<td align="left"><code>image-classification</code></td>
+<td align="left">图像分类</td>
+</tr>
+<tr>
+<td align="left"><code>image-segmentation</code></td>
+<td align="left">图像分割</td>
+</tr>
+<tr>
+<td align="left"><code>object-detection</code></td>
+<td align="left">目标检测</td>
+</tr>
+<tr>
+<td align="left"><code>depth-estimation</code></td>
+<td align="left">深度估计</td>
+</tr>
+<tr>
+<td align="left"><code>image-text-to-text</code></td>
+<td align="left">图文对话</td>
+</tr>
+<tr>
+<td align="left"><code>automatic-speech-recognition</code></td>
+<td align="left">语音识别</td>
+</tr>
+<tr>
+<td align="left"><code>audio-classification</code></td>
+<td align="left">音频分类</td>
+</tr>
+<tr>
+<td align="left"><code>text-to-audio</code></td>
+<td align="left">语音合成</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="指定模型与设备"><a aria-hidden="true" tabindex="-1" href="#指定模型与设备"><span class="icon icon-link"></span></a>指定模型与设备</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">import</span> torch
+</span><span class="code-line"><span class="token keyword">from</span> transformers <span class="token keyword">import</span> pipeline
+</span><span class="code-line">
+</span><span class="code-line">pipe <span class="token operator">=</span> pipeline<span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token string">"text-generation"</span><span class="token punctuation">,</span>
+</span><span class="code-line">    model<span class="token operator">=</span><span class="token string">"Qwen/Qwen3-0.6B"</span><span class="token punctuation">,</span>
+</span><span class="code-line">    dtype<span class="token operator">=</span>torch<span class="token punctuation">.</span>bfloat16<span class="token punctuation">,</span>
+</span><span class="code-line">    device_map<span class="token operator">=</span><span class="token string">"auto"</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+<p>使用 <code>device=0</code> 指定第一块 GPU，<code>device="mps"</code> 使用 Apple 芯片</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="对话"><a aria-hidden="true" tabindex="-1" href="#对话"><span class="icon icon-link"></span></a>对话</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">messages <span class="token operator">=</span> <span class="token punctuation">[</span>
+</span><span class="code-line">    <span class="token punctuation">{</span><span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"system"</span><span class="token punctuation">,</span> <span class="token string">"content"</span><span class="token punctuation">:</span> <span class="token string">"你是一个助手"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+</span><span class="code-line">    <span class="token punctuation">{</span><span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span> <span class="token string">"content"</span><span class="token punctuation">:</span> <span class="token string">"你好"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">]</span>
+</span><span class="code-line">out <span class="token operator">=</span> pipe<span class="token punctuation">(</span>messages<span class="token punctuation">,</span> max_new_tokens<span class="token operator">=</span><span class="token number">128</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword">print</span><span class="token punctuation">(</span>out<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token string">"generated_text"</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token string">"content"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="零样本分类"><a aria-hidden="true" tabindex="-1" href="#零样本分类"><span class="icon icon-link"></span></a>零样本分类</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">pipe <span class="token operator">=</span> pipeline<span class="token punctuation">(</span><span class="token string">"zero-shot-classification"</span><span class="token punctuation">)</span>
+</span><span class="code-line">pipe<span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token string">"这部手机续航很差"</span><span class="token punctuation">,</span>
+</span><span class="code-line">    candidate_labels<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">"电池"</span><span class="token punctuation">,</span> <span class="token string">"屏幕"</span><span class="token punctuation">,</span> <span class="token string">"价格"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="批量推理"><a aria-hidden="true" tabindex="-1" href="#批量推理"><span class="icon icon-link"></span></a>批量推理</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">texts <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"第一句"</span><span class="token punctuation">,</span> <span class="token string">"第二句"</span><span class="token punctuation">,</span> <span class="token string">"第三句"</span><span class="token punctuation">]</span>
+</span><span class="code-line">
+</span><span class="code-line">pipe <span class="token operator">=</span> pipeline<span class="token punctuation">(</span><span class="token string">"text-classification"</span><span class="token punctuation">,</span> device<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword">for</span> out <span class="token keyword">in</span> pipe<span class="token punctuation">(</span>texts<span class="token punctuation">,</span> batch_size<span class="token operator">=</span><span class="token number">8</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token keyword">print</span><span class="token punctuation">(</span>out<span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="语音识别"><a aria-hidden="true" tabindex="-1" href="#语音识别"><span class="icon icon-link"></span></a>语音识别</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">pipe <span class="token operator">=</span> pipeline<span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token string">"automatic-speech-recognition"</span><span class="token punctuation">,</span>
+</span><span class="code-line">    model<span class="token operator">=</span><span class="token string">"openai/whisper-small"</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">pipe<span class="token punctuation">(</span><span class="token string">"audio.wav"</span><span class="token punctuation">,</span> return_timestamps<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>读取音频文件需要系统中安装 <code>ffmpeg</code></p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="分词器"><a aria-hidden="true" tabindex="-1" href="#分词器"><span class="icon icon-link"></span></a>分词器</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="编码"><a aria-hidden="true" tabindex="-1" href="#编码"><span class="icon icon-link"></span></a>编码</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">batch <span class="token operator">=</span> tokenizer<span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token punctuation">[</span><span class="token string">"短句"</span><span class="token punctuation">,</span> <span class="token string">"一个更长的句子"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+</span><span class="code-line">    padding<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>         <span class="token comment"># 补齐到最长</span>
+</span><span class="code-line">    truncation<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>      <span class="token comment"># 超长截断</span>
+</span><span class="code-line">    max_length<span class="token operator">=</span><span class="token number">128</span><span class="token punctuation">,</span>
+</span><span class="code-line">    return_tensors<span class="token operator">=</span><span class="token string">"pt"</span><span class="token punctuation">,</span>  <span class="token comment"># 返回 PyTorch 张量</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">batch<span class="token punctuation">[</span><span class="token string">"input_ids"</span><span class="token punctuation">]</span><span class="token punctuation">.</span>shape
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="解码"><a aria-hidden="true" tabindex="-1" href="#解码"><span class="icon icon-link"></span></a>解码</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">ids <span class="token operator">=</span> tokenizer<span class="token punctuation">(</span><span class="token string">"你好，世界"</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token string">"input_ids"</span><span class="token punctuation">]</span>
+</span><span class="code-line">
+</span><span class="code-line">tokenizer<span class="token punctuation">.</span>convert_ids_to_tokens<span class="token punctuation">(</span>ids<span class="token punctuation">)</span>
+</span><span class="code-line">tokenizer<span class="token punctuation">.</span>decode<span class="token punctuation">(</span>ids<span class="token punctuation">)</span>
+</span><span class="code-line">tokenizer<span class="token punctuation">.</span>decode<span class="token punctuation">(</span>ids<span class="token punctuation">,</span> skip_special_tokens<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 解码一批</span>
+</span><span class="code-line">tokenizer<span class="token punctuation">.</span>batch_decode<span class="token punctuation">(</span>
+</span><span class="code-line">    batch<span class="token punctuation">[</span><span class="token string">"input_ids"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+</span><span class="code-line">    skip_special_tokens<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="返回字段"><a aria-hidden="true" tabindex="-1" href="#返回字段"><span class="icon icon-link"></span></a>返回字段</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">字段</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>input_ids</code></td>
+<td align="left">词元 id</td>
+</tr>
+<tr>
+<td align="left"><code>attention_mask</code></td>
+<td align="left"><code>1</code> 为有效词元，<code>0</code> 为填充</td>
+</tr>
+<tr>
+<td align="left"><code>token_type_ids</code></td>
+<td align="left">区分句子对（BERT 类）</td>
+</tr>
+<tr>
+<td align="left"><code>offset_mapping</code></td>
+<td align="left">词元在原文中的位置</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p><code>offset_mapping</code> 需要传入 <code>return_offsets_mapping=True</code></p>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="对话模板"><a aria-hidden="true" tabindex="-1" href="#对话模板"><span class="icon icon-link"></span></a>对话模板</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">inputs <span class="token operator">=</span> tokenizer<span class="token punctuation">.</span>apply_chat_template<span class="token punctuation">(</span>
+</span><span class="code-line">    messages<span class="token punctuation">,</span>
+</span><span class="code-line">    add_generation_prompt<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>  <span class="token comment"># 追加助手回复的开头</span>
+</span><span class="code-line">    return_tensors<span class="token operator">=</span><span class="token string">"pt"</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span><span class="token punctuation">.</span>to<span class="token punctuation">(</span>model<span class="token punctuation">.</span>device<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">out <span class="token operator">=</span> model<span class="token punctuation">.</span>generate<span class="token punctuation">(</span><span class="token operator">**</span>inputs<span class="token punctuation">,</span> max_new_tokens<span class="token operator">=</span><span class="token number">128</span><span class="token punctuation">)</span>
+</span><span class="code-line">prompt_len <span class="token operator">=</span> inputs<span class="token punctuation">[</span><span class="token string">"input_ids"</span><span class="token punctuation">]</span><span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span>
+</span><span class="code-line"><span class="token keyword">print</span><span class="token punctuation">(</span>tokenizer<span class="token punctuation">.</span>decode<span class="token punctuation">(</span>out<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">[</span>prompt_len<span class="token punctuation">:</span><span class="token punctuation">]</span><span class="token punctuation">,</span> skip_special_tokens<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>v5 默认返回字典，传入 <code>tokenize=False</code> 可查看拼接后的文本</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="添加词元"><a aria-hidden="true" tabindex="-1" href="#添加词元"><span class="icon icon-link"></span></a>添加词元</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">n <span class="token operator">=</span> tokenizer<span class="token punctuation">.</span>add_tokens<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">"&#x3C;新词>"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span><span class="code-line">tokenizer<span class="token punctuation">.</span>add_special_tokens<span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token punctuation">{</span><span class="token string">"pad_token"</span><span class="token punctuation">:</span> <span class="token string">"[PAD]"</span><span class="token punctuation">}</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token comment"># 词表变大后需调整嵌入层</span>
+</span><span class="code-line">model<span class="token punctuation">.</span>resize_token_embeddings<span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>tokenizer<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="文本生成"><a aria-hidden="true" tabindex="-1" href="#文本生成"><span class="icon icon-link"></span></a>文本生成</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="完整示例"><a aria-hidden="true" tabindex="-1" href="#完整示例"><span class="icon icon-link"></span></a>完整示例</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">from</span> transformers <span class="token keyword">import</span> AutoModelForCausalLM<span class="token punctuation">,</span> AutoTokenizer
+</span><span class="code-line">
+</span><span class="code-line">name <span class="token operator">=</span> <span class="token string">"Qwen/Qwen3-0.6B"</span>
+</span><span class="code-line">tokenizer <span class="token operator">=</span> AutoTokenizer<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>name<span class="token punctuation">)</span>
+</span><span class="code-line">model <span class="token operator">=</span> AutoModelForCausalLM<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>
+</span><span class="code-line">    name<span class="token punctuation">,</span> dtype<span class="token operator">=</span><span class="token string">"auto"</span><span class="token punctuation">,</span> device_map<span class="token operator">=</span><span class="token string">"auto"</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">inputs <span class="token operator">=</span> tokenizer<span class="token punctuation">(</span><span class="token string">"人工智能是"</span><span class="token punctuation">,</span> return_tensors<span class="token operator">=</span><span class="token string">"pt"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>to<span class="token punctuation">(</span>model<span class="token punctuation">.</span>device<span class="token punctuation">)</span>
+</span><span class="code-line">out <span class="token operator">=</span> model<span class="token punctuation">.</span>generate<span class="token punctuation">(</span><span class="token operator">**</span>inputs<span class="token punctuation">,</span> max_new_tokens<span class="token operator">=</span><span class="token number">50</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword">print</span><span class="token punctuation">(</span>tokenizer<span class="token punctuation">.</span>decode<span class="token punctuation">(</span>out<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> skip_special_tokens<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="流式输出"><a aria-hidden="true" tabindex="-1" href="#流式输出"><span class="icon icon-link"></span></a>流式输出</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">from</span> transformers <span class="token keyword">import</span> TextStreamer
+</span><span class="code-line">
+</span><span class="code-line">streamer <span class="token operator">=</span> TextStreamer<span class="token punctuation">(</span>
+</span><span class="code-line">    tokenizer<span class="token punctuation">,</span> skip_prompt<span class="token operator">=</span><span class="token boolean">True</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">model<span class="token punctuation">.</span>generate<span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token operator">**</span>inputs<span class="token punctuation">,</span>
+</span><span class="code-line">    streamer<span class="token operator">=</span>streamer<span class="token punctuation">,</span>
+</span><span class="code-line">    max_new_tokens<span class="token operator">=</span><span class="token number">200</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+<p>在 Web 服务中使用 <code>TextIteratorStreamer</code></p>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="生成参数"><a aria-hidden="true" tabindex="-1" href="#生成参数"><span class="icon icon-link"></span></a>生成参数</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">参数</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>max_new_tokens</code></td>
+<td align="left">最多生成的词元数，不含提示词</td>
+</tr>
+<tr>
+<td align="left"><code>do_sample</code></td>
+<td align="left"><code>True</code> 为采样，<code>False</code> 为贪心或束搜索</td>
+</tr>
+<tr>
+<td align="left"><code>temperature</code></td>
+<td align="left">越低越确定，需要 <code>do_sample=True</code></td>
+</tr>
+<tr>
+<td align="left"><code>top_k</code></td>
+<td align="left">只从概率最高的 k 个词元中采样</td>
+</tr>
+<tr>
+<td align="left"><code>top_p</code></td>
+<td align="left">只从累计概率达到 p 的词元中采样</td>
+</tr>
+<tr>
+<td align="left"><code>num_beams</code></td>
+<td align="left">束搜索的束数</td>
+</tr>
+<tr>
+<td align="left"><code>repetition_penalty</code></td>
+<td align="left">大于 <code>1.0</code> 时抑制重复</td>
+</tr>
+<tr>
+<td align="left"><code>no_repeat_ngram_size</code></td>
+<td align="left">禁止重复的 n-gram 长度</td>
+</tr>
+<tr>
+<td align="left"><code>num_return_sequences</code></td>
+<td align="left">每个输入返回的结果数</td>
+</tr>
+<tr>
+<td align="left"><code>eos_token_id</code></td>
+<td align="left">遇到该词元时停止</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="生成策略"><a aria-hidden="true" tabindex="-1" href="#生成策略"><span class="icon icon-link"></span></a>生成策略</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token comment"># 贪心搜索</span>
+</span><span class="code-line">model<span class="token punctuation">.</span>generate<span class="token punctuation">(</span><span class="token operator">**</span>inputs<span class="token punctuation">,</span> do_sample<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 采样</span>
+</span><span class="code-line">model<span class="token punctuation">.</span>generate<span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token operator">**</span>inputs<span class="token punctuation">,</span> do_sample<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+</span><span class="code-line">    temperature<span class="token operator">=</span><span class="token number">0.7</span><span class="token punctuation">,</span> top_p<span class="token operator">=</span><span class="token number">0.9</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 束搜索</span>
+</span><span class="code-line">model<span class="token punctuation">.</span>generate<span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token operator">**</span>inputs<span class="token punctuation">,</span> num_beams<span class="token operator">=</span><span class="token number">4</span><span class="token punctuation">,</span> do_sample<span class="token operator">=</span><span class="token boolean">False</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="加载与性能"><a aria-hidden="true" tabindex="-1" href="#加载与性能"><span class="icon icon-link"></span></a>加载与性能</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="精度与设备"><a aria-hidden="true" tabindex="-1" href="#精度与设备"><span class="icon icon-link"></span></a>精度与设备</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">import</span> torch
+</span><span class="code-line">
+</span><span class="code-line">model <span class="token operator">=</span> AutoModelForCausalLM<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>
+</span><span class="code-line">    name<span class="token punctuation">,</span>
+</span><span class="code-line">    dtype<span class="token operator">=</span>torch<span class="token punctuation">.</span>bfloat16<span class="token punctuation">,</span>
+</span><span class="code-line">    device_map<span class="token operator">=</span><span class="token string">"auto"</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">model<span class="token punctuation">.</span>get_memory_footprint<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># 字节数</span>
+</span></code></pre>
+<p><code>dtype="auto"</code> 使用权重保存时的精度；<code>device_map</code> 需要 <code>accelerate</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="4-位量化"><a aria-hidden="true" tabindex="-1" href="#4-位量化"><span class="icon icon-link"></span></a>4 位量化</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">from</span> transformers <span class="token keyword">import</span> BitsAndBytesConfig
+</span><span class="code-line">
+</span><span class="code-line">config <span class="token operator">=</span> BitsAndBytesConfig<span class="token punctuation">(</span>
+</span><span class="code-line">    load_in_4bit<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+</span><span class="code-line">    bnb_4bit_quant_type<span class="token operator">=</span><span class="token string">"nf4"</span><span class="token punctuation">,</span>
+</span><span class="code-line">    bnb_4bit_compute_dtype<span class="token operator">=</span>torch<span class="token punctuation">.</span>bfloat16<span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">model <span class="token operator">=</span> AutoModelForCausalLM<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>
+</span><span class="code-line">    name<span class="token punctuation">,</span>
+</span><span class="code-line">    quantization_config<span class="token operator">=</span>config<span class="token punctuation">,</span>
+</span><span class="code-line">    device_map<span class="token operator">=</span><span class="token string">"auto"</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="注意力实现"><a aria-hidden="true" tabindex="-1" href="#注意力实现"><span class="icon icon-link"></span></a>注意力实现</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">model <span class="token operator">=</span> AutoModelForCausalLM<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>
+</span><span class="code-line">    name<span class="token punctuation">,</span>
+</span><span class="code-line">    attn_implementation<span class="token operator">=</span><span class="token string">"sdpa"</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">值</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>eager</code></td>
+<td align="left">手写实现，可返回注意力权重</td>
+</tr>
+<tr>
+<td align="left"><code>sdpa</code></td>
+<td align="left">PyTorch 内置</td>
+</tr>
+<tr>
+<td align="left"><code>flash_attention_2</code></td>
+<td align="left">需安装 <code>flash-attn</code></td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="直接前向计算"><a aria-hidden="true" tabindex="-1" href="#直接前向计算"><span class="icon icon-link"></span></a>直接前向计算</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">import</span> torch
+</span><span class="code-line"><span class="token keyword">from</span> transformers <span class="token keyword">import</span> AutoModelForSequenceClassification
+</span><span class="code-line">
+</span><span class="code-line">name <span class="token operator">=</span> <span class="token string">"distilbert/distilbert-base-uncased-finetuned-sst-2-english"</span>
+</span><span class="code-line">tokenizer <span class="token operator">=</span> AutoTokenizer<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>name<span class="token punctuation">)</span>
+</span><span class="code-line">model <span class="token operator">=</span> AutoModelForSequenceClassification<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>name<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">inputs <span class="token operator">=</span> tokenizer<span class="token punctuation">(</span><span class="token string">"I love it"</span><span class="token punctuation">,</span> return_tensors<span class="token operator">=</span><span class="token string">"pt"</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token keyword">with</span> torch<span class="token punctuation">.</span>no_grad<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+</span><span class="code-line">    logits <span class="token operator">=</span> model<span class="token punctuation">(</span><span class="token operator">**</span>inputs<span class="token punctuation">)</span><span class="token punctuation">.</span>logits
+</span><span class="code-line">model<span class="token punctuation">.</span>config<span class="token punctuation">.</span>id2label<span class="token punctuation">[</span>logits<span class="token punctuation">.</span>argmax<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">.</span>item<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span>  <span class="token comment"># 'POSITIVE'</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="编译加速"><a aria-hidden="true" tabindex="-1" href="#编译加速"><span class="icon icon-link"></span></a>编译加速</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">model<span class="token punctuation">.</span>forward <span class="token operator">=</span> torch<span class="token punctuation">.</span><span class="token builtin">compile</span><span class="token punctuation">(</span>model<span class="token punctuation">.</span>forward<span class="token punctuation">)</span>
+</span><span class="code-line">model<span class="token punctuation">.</span>generate<span class="token punctuation">(</span>
+</span><span class="code-line">    <span class="token operator">**</span>inputs<span class="token punctuation">,</span>
+</span><span class="code-line">    cache_implementation<span class="token operator">=</span><span class="token string">"static"</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+<p>首次运行较慢，后续调用更快</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="微调"><a aria-hidden="true" tabindex="-1" href="#微调"><span class="icon icon-link"></span></a>微调</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="准备数据"><a aria-hidden="true" tabindex="-1" href="#准备数据"><span class="icon icon-link"></span></a>准备数据</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">from</span> datasets <span class="token keyword">import</span> load_dataset
+</span><span class="code-line">
+</span><span class="code-line">ds <span class="token operator">=</span> load_dataset<span class="token punctuation">(</span><span class="token string">"imdb"</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">def</span> <span class="token function">tokenize</span><span class="token punctuation">(</span>batch<span class="token punctuation">)</span><span class="token punctuation">:</span>
+</span><span class="code-line">    <span class="token keyword">return</span> tokenizer<span class="token punctuation">(</span>
+</span><span class="code-line">        batch<span class="token punctuation">[</span><span class="token string">"text"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> truncation<span class="token operator">=</span><span class="token boolean">True</span>
+</span><span class="code-line">    <span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">ds <span class="token operator">=</span> ds<span class="token punctuation">.</span><span class="token builtin">map</span><span class="token punctuation">(</span>tokenize<span class="token punctuation">,</span> batched<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="训练参数"><a aria-hidden="true" tabindex="-1" href="#训练参数"><span class="icon icon-link"></span></a>训练参数</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">from</span> transformers <span class="token keyword">import</span> TrainingArguments
+</span><span class="code-line">
+</span><span class="code-line">args <span class="token operator">=</span> TrainingArguments<span class="token punctuation">(</span>
+</span><span class="code-line">    output_dir<span class="token operator">=</span><span class="token string">"./out"</span><span class="token punctuation">,</span>
+</span><span class="code-line">    learning_rate<span class="token operator">=</span><span class="token number">2e-5</span><span class="token punctuation">,</span>
+</span><span class="code-line">    per_device_train_batch_size<span class="token operator">=</span><span class="token number">16</span><span class="token punctuation">,</span>
+</span><span class="code-line">    num_train_epochs<span class="token operator">=</span><span class="token number">3</span><span class="token punctuation">,</span>
+</span><span class="code-line">    weight_decay<span class="token operator">=</span><span class="token number">0.01</span><span class="token punctuation">,</span>
+</span><span class="code-line">    eval_strategy<span class="token operator">=</span><span class="token string">"epoch"</span><span class="token punctuation">,</span>
+</span><span class="code-line">    save_strategy<span class="token operator">=</span><span class="token string">"epoch"</span><span class="token punctuation">,</span>         <span class="token comment"># 须与 eval_strategy 一致</span>
+</span><span class="code-line">    load_best_model_at_end<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+</span><span class="code-line">    bf16<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>                     <span class="token comment"># 需要硬件支持</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="trainer"><a aria-hidden="true" tabindex="-1" href="#trainer"><span class="icon icon-link"></span></a>Trainer</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">from</span> transformers <span class="token keyword">import</span> <span class="token punctuation">(</span>
+</span><span class="code-line">    AutoModelForSequenceClassification<span class="token punctuation">,</span>
+</span><span class="code-line">    DataCollatorWithPadding<span class="token punctuation">,</span> Trainer<span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">model <span class="token operator">=</span> AutoModelForSequenceClassification<span class="token punctuation">.</span>from_pretrained<span class="token punctuation">(</span>
+</span><span class="code-line">    name<span class="token punctuation">,</span> num_labels<span class="token operator">=</span><span class="token number">2</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">trainer <span class="token operator">=</span> Trainer<span class="token punctuation">(</span>
+</span><span class="code-line">    model<span class="token operator">=</span>model<span class="token punctuation">,</span>
+</span><span class="code-line">    args<span class="token operator">=</span>args<span class="token punctuation">,</span>
+</span><span class="code-line">    train_dataset<span class="token operator">=</span>ds<span class="token punctuation">[</span><span class="token string">"train"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+</span><span class="code-line">    eval_dataset<span class="token operator">=</span>ds<span class="token punctuation">[</span><span class="token string">"test"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+</span><span class="code-line">    processing_class<span class="token operator">=</span>tokenizer<span class="token punctuation">,</span>
+</span><span class="code-line">    data_collator<span class="token operator">=</span>DataCollatorWithPadding<span class="token punctuation">(</span>tokenizer<span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">    compute_metrics<span class="token operator">=</span>compute_metrics<span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">trainer<span class="token punctuation">.</span>train<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">trainer<span class="token punctuation">.</span>evaluate<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span><span class="code-line">trainer<span class="token punctuation">.</span>save_model<span class="token punctuation">(</span><span class="token string">"./best"</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="评估指标"><a aria-hidden="true" tabindex="-1" href="#评估指标"><span class="icon icon-link"></span></a>评估指标</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">import</span> evaluate
+</span><span class="code-line">
+</span><span class="code-line">metric <span class="token operator">=</span> evaluate<span class="token punctuation">.</span>load<span class="token punctuation">(</span><span class="token string">"accuracy"</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token keyword">def</span> <span class="token function">compute_metrics</span><span class="token punctuation">(</span>pred<span class="token punctuation">)</span><span class="token punctuation">:</span>
+</span><span class="code-line">    logits<span class="token punctuation">,</span> labels <span class="token operator">=</span> pred
+</span><span class="code-line">    <span class="token keyword">return</span> metric<span class="token punctuation">.</span>compute<span class="token punctuation">(</span>
+</span><span class="code-line">        predictions<span class="token operator">=</span>logits<span class="token punctuation">.</span>argmax<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">        references<span class="token operator">=</span>labels<span class="token punctuation">,</span>
+</span><span class="code-line">    <span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="节省显存"><a aria-hidden="true" tabindex="-1" href="#节省显存"><span class="icon icon-link"></span></a>节省显存</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">参数</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>gradient_accumulation_steps</code></td>
+<td align="left">累积多步再更新</td>
+</tr>
+<tr>
+<td align="left"><code>gradient_checkpointing</code></td>
+<td align="left">用计算换显存</td>
+</tr>
+<tr>
+<td align="left"><code>bf16</code> / <code>fp16</code></td>
+<td align="left">混合精度训练</td>
+</tr>
+<tr>
+<td align="left"><code>per_device_train_batch_size</code></td>
+<td align="left">减小批大小</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="断点续训"><a aria-hidden="true" tabindex="-1" href="#断点续训"><span class="icon icon-link"></span></a>断点续训</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token comment"># 从 output_dir 中最新的检查点继续</span>
+</span><span class="code-line">trainer<span class="token punctuation">.</span>train<span class="token punctuation">(</span>resume_from_checkpoint<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 指定检查点</span>
+</span><span class="code-line">trainer<span class="token punctuation">.</span>train<span class="token punctuation">(</span>
+</span><span class="code-line">    resume_from_checkpoint<span class="token operator">=</span><span class="token string">"./out/checkpoint-500"</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="lora-微调"><a aria-hidden="true" tabindex="-1" href="#lora-微调"><span class="icon icon-link"></span></a>LoRA 微调</h3><div class="wrap-body">
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line"><span class="token keyword">from</span> peft <span class="token keyword">import</span> LoraConfig<span class="token punctuation">,</span> get_peft_model
+</span><span class="code-line">
+</span><span class="code-line">config <span class="token operator">=</span> LoraConfig<span class="token punctuation">(</span>
+</span><span class="code-line">    r<span class="token operator">=</span><span class="token number">8</span><span class="token punctuation">,</span> lora_alpha<span class="token operator">=</span><span class="token number">16</span><span class="token punctuation">,</span>
+</span><span class="code-line">    lora_dropout<span class="token operator">=</span><span class="token number">0.05</span><span class="token punctuation">,</span>
+</span><span class="code-line">    task_type<span class="token operator">=</span><span class="token string">"CAUSAL_LM"</span><span class="token punctuation">,</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">model <span class="token operator">=</span> get_peft_model<span class="token punctuation">(</span>model<span class="token punctuation">,</span> config<span class="token punctuation">)</span>
+</span><span class="code-line">model<span class="token punctuation">.</span>print_trainable_parameters<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>需要 <code>pip install peft</code></p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="hub-与命令行"><a aria-hidden="true" tabindex="-1" href="#hub-与命令行"><span class="icon icon-link"></span></a>Hub 与命令行</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="登录与上传"><a aria-hidden="true" tabindex="-1" href="#登录与上传"><span class="icon icon-link"></span></a>登录与上传</h3><div class="wrap-body">
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line">$ hf auth login
+</span></code></pre>
+<pre class="language-python"><code class="language-python code-highlight"><span class="code-line">model<span class="token punctuation">.</span>push_to_hub<span class="token punctuation">(</span><span class="token string">"用户名/my-model"</span><span class="token punctuation">)</span>
+</span><span class="code-line">tokenizer<span class="token punctuation">.</span>push_to_hub<span class="token punctuation">(</span><span class="token string">"用户名/my-model"</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="下载模型"><a aria-hidden="true" tabindex="-1" href="#下载模型"><span class="icon icon-link"></span></a>下载模型</h3><div class="wrap-body">
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line"><span class="token comment"># 下载整个仓库</span>
+</span><span class="code-line">$ hf download Qwen/Qwen3-0.6B
+</span><span class="code-line"><span class="token comment"># 下载到指定目录</span>
+</span><span class="code-line">$ hf download Qwen/Qwen3-0.6B <span class="token punctuation">\</span>
+</span><span class="code-line">    --local-dir ./qwen
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="transformers-命令"><a aria-hidden="true" tabindex="-1" href="#transformers-命令"><span class="icon icon-link"></span></a>transformers 命令</h3><div class="wrap-body">
+<pre class="language-shell"><code class="language-shell code-highlight"><span class="code-line"><span class="token comment"># 启动兼容 OpenAI 的服务</span>
+</span><span class="code-line">$ transformers serve
+</span><span class="code-line"><span class="token comment"># 与运行中的服务对话</span>
+</span><span class="code-line">$ transformers chat Qwen/Qwen3-0.6B
+</span></code></pre>
+<p>需要 <code>pip install "transformers[serving]"</code></p>
+</div></div></div></div></div><div class="wrap h2body-not-exist"><div class="wrap-header h2wrap"><h2 id="另见"><a aria-hidden="true" tabindex="-1" href="#另见"><span class="icon icon-link"></span></a>另见</h2><div class="wrap-body">
+<ul>
+<li><a href="https://huggingface.co/docs/transformers">Transformers 官方文档</a> <em>(huggingface.co)</em></li>
+<li><a href="https://github.com/huggingface/transformers">Transformers 源码</a> <em>(github.com)</em></li>
+<li><a href="./pytorch.html">PyTorch 备忘清单</a></li>
+</ul>
+</div></div><div class="h2wrap-body"></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
