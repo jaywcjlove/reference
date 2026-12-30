@@ -183,6 +183,7 @@ Quick Reference
 [Leaf](./docs/leaf.md)<!--rehype:style=background:rgb(106 105 254);&class=contributing tag&data-lang=Swift-->
 [Lua](./docs/lua.md)<!--rehype:style=background:rgb(3 3 128);-->
 [Markdown](./docs/markdown.md)<!--rehype:style=background:rgb(103 61 156);-->
+[Excel](./docs/excel.md)<!--rehype:style=background:rgb(29 111 66);-->
 [MATLAB](./docs/matlab.md)<!--rehype:style=background:rgb(0 118 168);&class=contributing-->
 [Nix](./docs/nix.md)<!--rehype:style=background:rgb(9 90 125);&class=contributing-->
 [PHP](./docs/php.md)<!--rehype:style=background:rgb(79 91 147);-->
