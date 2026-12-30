@@ -280,6 +280,7 @@ Quick Reference
 [FastAPI](./docs/fastapi.md)<!--rehype:style=background:rgb(210 168 255);&class=contributing tag&data-lang=Python-->
 [Pytorch](./docs/pytorch.md)<!--rehype:style=background:rgb(238 76 44);&class=contributing tag&data-lang=Python&data-info=👆看看还缺点儿什么？-->
 [Jupyter](./docs/jupyter.md)<!--rehype:style=background:rgb(0 72 153);&class=tag&data-lang=Python-->
+[pandas](./docs/pandas.md)<!--rehype:style=background:rgb(21 4 88);&class=tag&data-lang=Python-->
 [Conda](./docs/conda.md)<!--rehype:style=background:rgb(68 168 51);&class=tag&data-lang=Python-->
 [pip](./docs/pip.md)<!--rehype:style=background:rgb(24 147 209);&class=tag contributing&data-lang=Python-->
 [uv](./docs/uv.md)<!--rehype:style=background:rgb(26 35 126);&class=tag contributing&data-lang=Python-->
