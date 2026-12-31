@@ -1921,6 +1921,35 @@ print(square(5))  # 输出: 25 (5²)
 print(square(10)) # 输出: 100 (10²)
 ```
 
+### 线程池与进程池
+<!--rehype:wrap-class=col-span-2-->
+
+等待网络或文件 I/O 时可用线程池，纯 Python 的密集计算可用进程池。小任务的调度开销可能超过收益。
+
+两种池都支持 `map`，也都可以用 `submit` 提交任务，再用 `as_completed` 逐项取结果。请将示例保存为 `.py` 文件运行，确保子进程能导入模块顶层的任务函数。
+
+```python
+from concurrent.futures import (
+    ThreadPoolExecutor, ProcessPoolExecutor, as_completed
+)
+
+def square(n):
+    return n * n
+
+if __name__ == "__main__":
+    numbers = [3, 1, 2]
+
+    # map 按输入顺序返回结果
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        print(list(pool.map(square, numbers)))  # [9, 1, 4]
+
+    # as_completed 逐个取出已完成的任务，顺序不固定
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        tasks = [pool.submit(square, n) for n in numbers]
+        for task in as_completed(tasks):
+            print(task.result())
+```
+
 ### pyenv & pipenv
 <!--rehype:wrap-class=col-span-3-->
 
