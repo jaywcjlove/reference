@@ -71,7 +71,7 @@ Quick Reference
       <!--rehype:style=width: 210px;-->
       <br>
       <b>Metrix.Bar</b> - 对 Codex 或 Claude Code 说「在菜单栏显示我仓库的 Star 数」。<br/>
-      免费版可同时启用 3 款工具。结账时输入</a > <code>AWESOME-MAC</code> 享 <b>8 折</b>。<br/>
+      免费版可同时启用 3 款工具。结账时输入 <code>AWESOME-MAC</code> 享 <b>8 折</b>。<br/>
     </a>
     <!--rehype:style=width: 210px;font-size: 14px;-->
     <br/><!--rehype:style=display: none;-->
