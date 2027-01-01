@@ -198,6 +198,7 @@ Quick Reference
 [Nix](./docs/nix.md)<!--rehype:style=background:rgb(9 90 125);&class=contributing-->
 [PHP](./docs/php.md)<!--rehype:style=background:rgb(79 91 147);-->
 [R 语言](./docs/r.md)<!--rehype:style=background:rgb(39 108 192);&class=contributing&data-info-->
+[R 生信分析](./docs/bioconductor.md)<!--rehype:style=background:rgb(26 129 194);&class=tag&data-lang=R-->
 [Ruby](./docs/ruby.md)<!--rehype:style=background:rgb(204 52 45);-->
 [Rust](./docs/rust.md)<!--rehype:style=background:rgb(71 71 71);-->
 [Scala](./docs/scala.md)<!--rehype:style=background:rgb(34 82 94);-->
