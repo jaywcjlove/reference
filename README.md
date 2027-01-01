@@ -66,8 +66,8 @@ Quick Reference
   <sup>特别感谢：</sup>
   <br>
   <p>
-    <a href="https://constly.com" target="_blank">
-      <img alt="Constly" width="400" src="https://metrix.bar/media/awesome-mac/zh.png">
+    <a href="https://metrix.bar/zh?ref=awesome-mac" target="_blank">
+      <img alt="Metrix.Bar" width="400" src="https://metrix.bar/media/awesome-mac/zh.png">
       <!--rehype:style=width: 210px;-->
       <br>
       <b>Metrix.Bar</b> - 对 Codex 或 Claude Code 说「在菜单栏显示我仓库的 Star 数」。<br/>
