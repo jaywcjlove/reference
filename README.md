@@ -207,6 +207,7 @@ Quick Reference
 [MyBatis](./docs/mybatis.md)<!--rehype:style=background:rgb(180 40 40);&class=tag&data-lang=Java-->
 [VB.NET](./docs/vbnet.md)<!--rehype:style=background:rgb(81 43 212);-->
 [Verilog](./docs/verilog.md)<!--rehype:style=background:rgb(26 52 143);-->
+[汇编语言](./docs/assembly.md)<!--rehype:style=background:rgb(101 76 156);-->
 [Minio](./docs/minio.md)<!--rehype:style=background:rgb(3 3 128);-->
 <!--rehype:class=home-card-->
 
