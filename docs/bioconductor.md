@@ -177,6 +177,7 @@ library(rtracklayer)
 bed <- import("peaks.bed")
 gtf <- import("genes.gtf")
 genes <- gtf[gtf$type == "gene"]
+genes$score <- 0             # BED 的分数不能为 NA
 export(genes, "genes.bed")
 ```
 
