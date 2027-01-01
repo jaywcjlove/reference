@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en" data-color-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>R 生信分析备忘清单
+ &#x26;  bioconductor cheatsheet &#x26;  Quick Reference</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta description="Bioconductor 是 R 语言的生物信息学软件仓库，本清单列出序列、基因组区间、差异表达、富集分析和单细胞分析的常用写法
+
+
+入门，为开发人员分享快速参考备忘单。">
+<meta keywords="bioconductor,reference,Quick,Reference,cheatsheet,cheat,sheet">
+<meta name="author" content="jaywcjlove">
+<meta name="license" content="MIT">
+<meta name="funding" content="https://jaywcjlove.github.io/#/sponsor">
+<meta rel="apple-touch-icon" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="152x152" href="../icons/touch-icon-ipad.png">
+<meta rel="apple-touch-icon" sizes="180x180" href="../icons/touch-icon-iphone.png">
+<meta rel="apple-touch-icon" sizes="167x167" href="../icons/touch-icon-ipad-retina.png">
+<meta rel="apple-touch-icon" sizes="120x120" href="../icons/touch-icon-iphone-retina.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link href="../style/style.css" rel="stylesheet">
+<link href="../style/katex.css" rel="stylesheet">
+</head>
+<body><nav class="header-nav"><div class="max-container"><a href="../index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="1em" width="1em">
+  <path d="m21.66 10.44-.98 4.18c-.84 3.61-2.5 5.07-5.62 4.77-.5-.04-1.04-.13-1.62-.27l-1.68-.4c-4.17-.99-5.46-3.05-4.48-7.23l.98-4.19c.2-.85.44-1.59.74-2.2 1.17-2.42 3.16-3.07 6.5-2.28l1.67.39c4.19.98 5.47 3.05 4.49 7.23Z" fill="#c9d1d9"></path>
+  <path d="M15.06 19.39c-.62.42-1.4.77-2.35 1.08l-1.58.52c-3.97 1.28-6.06.21-7.35-3.76L2.5 13.28c-1.28-3.97-.22-6.07 3.75-7.35l1.58-.52c.41-.13.8-.24 1.17-.31-.3.61-.54 1.35-.74 2.2l-.98 4.19c-.98 4.18.31 6.24 4.48 7.23l1.68.4c.58.14 1.12.23 1.62.27Zm2.43-8.88c-.06 0-.12-.01-.19-.02l-4.85-1.23a.75.75 0 0 1 .37-1.45l4.85 1.23a.748.748 0 0 1-.18 1.47Z" fill="#228e6c"></path>
+  <path d="M14.56 13.89c-.06 0-.12-.01-.19-.02l-2.91-.74a.75.75 0 0 1 .37-1.45l2.91.74c.4.1.64.51.54.91-.08.34-.38.56-.72.56Z" fill="#228e6c"></path>
+</svg>
+<span class="title">Quick Reference</span></a><div class="menu"><a href="javascript:void(0);" class="searchbtn" id="searchbtn"><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><span>搜索</span><span>⌘K</span></a><a href="https://github.com/jaywcjlove/reference/blob/main/docs/bioconductor.md" class="edit" target="__blank"><svg viewBox="0 0 36 36" fill="currentColor" height="1em" width="1em"><path d="m33 6.4-3.7-3.7a1.71 1.71 0 0 0-2.36 0L23.65 6H6a2 2 0 0 0-2 2v22a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V11.76l3-3a1.67 1.67 0 0 0 0-2.36ZM18.83 20.13l-4.19.93 1-4.15 9.55-9.57 3.23 3.23ZM29.5 9.43 26.27 6.2l1.85-1.85 3.23 3.23Z"></path><path fill="none" d="M0 0h36v36H0z"></path></svg><span>编辑</span></a><button id="darkMode" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="light" height="1em" width="1em">
+  <path d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414 2.121-2.121 1.414 1.414zM16.242 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.344 7.759 4.223 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="dark" height="1em" width="1em">
+  <path d="M12 11.807A9.002 9.002 0 0 1 10.049 2a9.942 9.942 0 0 0-5.12 2.735c-3.905 3.905-3.905 10.237 0 14.142 3.906 3.906 10.237 3.905 14.143 0a9.946 9.946 0 0 0 2.735-5.119A9.003 9.003 0 0 1 12 11.807z"></path>
+</svg>
+</button><script src="../js/dark.js?v=1.11.1"></script><a href="https://github.com/jaywcjlove/reference" class="" target="__blank"><svg viewBox="0 0 16 16" fill="currentColor" height="1em" width="1em"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></div></div></nav><div class="wrap h1body-exist max-container"><header class="wrap-header h1wrap"><h1 id="r-生信分析备忘清单"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="1em" width="1em">
+  <path d="M107.946667 838.4l57.173333 23.893333v-385.28l-103.68 250.026667c-17.493333 43.52 3.413333 93.44 46.506667 111.36z m832-157.866667L728.32 169.813333a85.888 85.888 0 0 0-77.226667-52.48c-11.093333 0-22.613333 1.706667-33.706666 6.4L302.933333 253.866667a85.290667 85.290667 0 0 0-46.08 110.933333l211.626667 510.72a85.248 85.248 0 0 0 110.933333 46.08l314.026667-130.133333a85.077333 85.077333 0 0 0 46.506667-110.933334zM336.213333 373.333333c-23.466667 0-42.666667-19.2-42.666666-42.666666s19.2-42.666667 42.666666-42.666667 42.666667 19.2 42.666667 42.666667-19.2 42.666667-42.666667 42.666666z m-85.333333 469.333334c0 46.933333 38.4 85.333333 85.333333 85.333333h61.866667l-147.2-355.84v270.506667z"></path>
+</svg><a aria-hidden="true" tabindex="-1" href="#r-生信分析备忘清单"><span class="icon icon-link"></span></a>R 生信分析备忘清单</h1><div class="wrap-body">
+<p style="padding-top: 12px;"><a href="https://bioconductor.org/">Bioconductor</a> 是 R 语言的生物信息学软件仓库，本清单列出序列、基因组区间、差异表达、富集分析和单细胞分析的常用写法</p>
+<!--rehype:style=padding-top: 12px;-->
+</div></header><div class="menu-tocs"><div class="menu-btn"><svg aria-hidden="true" fill="currentColor" height="1em" width="1em" viewBox="0 0 16 16" version="1.1" data-view-component="true">
+  <path fill-rule="evenodd" d="M2 4a1 1 0 100-2 1 1 0 000 2zm3.75-1.5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zm0 5a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5zM3 8a1 1 0 11-2 0 1 1 0 012 0zm-1 6a1 1 0 100-2 1 1 0 000 2z"></path>
+</svg></div><div class="menu-modal"><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#入门">入门</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#安装">安装</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#常用的包">常用的包</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#查看帮助">查看帮助</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#常见文件格式">常见文件格式</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#序列分析">序列分析</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#创建序列">创建序列</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#多条序列">多条序列</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#查找模式">查找模式</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#读写-fasta">读写 FASTA</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#基因组区间">基因组区间</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#创建-granges">创建 GRanges</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#访问与筛选">访问与筛选</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#变换区间">变换区间</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#重叠">重叠</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#读写文件">读写文件</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#基因注释">基因注释</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#id-转换">ID 转换</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#查询多列">查询多列</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#物种注释包">物种注释包</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#biomart-在线查询">biomaRt 在线查询</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#表达矩阵">表达矩阵</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#summarizedexperiment">SummarizedExperiment</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#从-csv-读取">从 CSV 读取</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#cpm-标准化">CPM 标准化</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#差异表达">差异表达</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#deseq2">DESeq2</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#结果列">结果列</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#筛选与导出">筛选与导出</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#收缩倍数变化">收缩倍数变化</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#edger">edgeR</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#limma-voom">limma-voom</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#可视化">可视化</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#pca">PCA</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#火山图">火山图</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#热图">热图</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#富集分析">富集分析</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#go-富集">GO 富集</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#gsea">GSEA</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#kegg-与-id-转换">KEGG 与 ID 转换</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#绘图">绘图</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#单细胞分析">单细胞分析</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#读取与质控">读取与质控</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#标准流程">标准流程</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#标记基因">标记基因</a><a aria-hidden="true" class="leve3 tocs-link" data-num="3" href="#转换对象">转换对象</a><a aria-hidden="true" class="leve2 tocs-link" data-num="2" href="#另见">另见</a></div></div><div class="h1wrap-body"><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="入门"><a aria-hidden="true" tabindex="-1" href="#入门"><span class="icon icon-link"></span></a>入门</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="安装"><a aria-hidden="true" tabindex="-1" href="#安装"><span class="icon icon-link"></span></a>安装</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">install.packages<span class="token punctuation">(</span><span class="token string">"BiocManager"</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 安装 Bioconductor 或 CRAN 的包</span>
+</span><span class="code-line">BiocManager<span class="token operator">::</span>install<span class="token punctuation">(</span>c<span class="token punctuation">(</span><span class="token string">"DESeq2"</span><span class="token punctuation">,</span> <span class="token string">"GenomicRanges"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span></code></pre>
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">BiocManager<span class="token operator">::</span>version<span class="token punctuation">(</span><span class="token punctuation">)</span>    <span class="token comment"># Bioconductor 版本</span>
+</span><span class="code-line">BiocManager<span class="token operator">::</span>valid<span class="token punctuation">(</span><span class="token punctuation">)</span>      <span class="token comment"># 检查包的版本是否匹配</span>
+</span></code></pre>
+<p>每个 Bioconductor 版本对应固定的 R 版本</p>
+</div></div></div><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="常用的包"><a aria-hidden="true" tabindex="-1" href="#常用的包"><span class="icon icon-link"></span></a>常用的包</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">包</th>
+<th align="left">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>Biostrings</code></td>
+<td align="left">DNA、RNA、蛋白序列</td>
+</tr>
+<tr>
+<td align="left"><code>GenomicRanges</code></td>
+<td align="left">基因组区间</td>
+</tr>
+<tr>
+<td align="left"><code>rtracklayer</code></td>
+<td align="left">读写 BED、GTF、BigWig</td>
+</tr>
+<tr>
+<td align="left"><code>Rsamtools</code></td>
+<td align="left">读取 BAM</td>
+</tr>
+<tr>
+<td align="left"><code>VariantAnnotation</code></td>
+<td align="left">读取 VCF</td>
+</tr>
+<tr>
+<td align="left"><code>SummarizedExperiment</code></td>
+<td align="left">表达矩阵与样本信息</td>
+</tr>
+<tr>
+<td align="left"><code>DESeq2</code> / <code>edgeR</code> / <code>limma</code></td>
+<td align="left">差异表达</td>
+</tr>
+<tr>
+<td align="left"><code>AnnotationDbi</code> / <code>biomaRt</code></td>
+<td align="left">基因注释与 ID 转换</td>
+</tr>
+<tr>
+<td align="left"><code>clusterProfiler</code></td>
+<td align="left">富集分析</td>
+</tr>
+<tr>
+<td align="left"><code>Seurat</code>（CRAN）</td>
+<td align="left">单细胞分析</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="查看帮助"><a aria-hidden="true" tabindex="-1" href="#查看帮助"><span class="icon icon-link"></span></a>查看帮助</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">browseVignettes<span class="token punctuation">(</span><span class="token string">"DESeq2"</span><span class="token punctuation">)</span>   <span class="token comment"># 包的教程</span>
+</span><span class="code-line">?GenomicRanges<span class="token operator">::</span>GRanges     <span class="token comment"># 函数帮助</span>
+</span><span class="code-line">sessionInfo<span class="token punctuation">(</span><span class="token punctuation">)</span>               <span class="token comment"># 记录包版本</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="常见文件格式"><a aria-hidden="true" tabindex="-1" href="#常见文件格式"><span class="icon icon-link"></span></a>常见文件格式</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">格式</th>
+<th align="left">内容</th>
+<th align="left">坐标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">FASTA</td>
+<td align="left">序列</td>
+<td align="left">-</td>
+</tr>
+<tr>
+<td align="left">FASTQ</td>
+<td align="left">测序读段与质量值</td>
+<td align="left">-</td>
+</tr>
+<tr>
+<td align="left">SAM / BAM</td>
+<td align="left">比对结果</td>
+<td align="left">从 1 / 从 0</td>
+</tr>
+<tr>
+<td align="left">BED</td>
+<td align="left">区间</td>
+<td align="left">从 0 开始，不含终点</td>
+</tr>
+<tr>
+<td align="left">GTF / GFF</td>
+<td align="left">基因注释</td>
+<td align="left">从 1 开始，含终点</td>
+</tr>
+<tr>
+<td align="left">VCF</td>
+<td align="left">变异</td>
+<td align="left">从 1 开始</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p><code>GRanges</code> 从 1 开始并包含终点，<code>import()</code> 读取 BED 时会自动转换</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="序列分析"><a aria-hidden="true" tabindex="-1" href="#序列分析"><span class="icon icon-link"></span></a>序列分析</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="创建序列"><a aria-hidden="true" tabindex="-1" href="#创建序列"><span class="icon icon-link"></span></a>创建序列</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>Biostrings<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">dna <span class="token operator">&#x3C;-</span> DNAString<span class="token punctuation">(</span><span class="token string">"ATGGCCTAA"</span><span class="token punctuation">)</span>
+</span><span class="code-line">length<span class="token punctuation">(</span>dna<span class="token punctuation">)</span>               <span class="token comment"># 9</span>
+</span><span class="code-line">subseq<span class="token punctuation">(</span>dna<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span>         <span class="token comment"># ATG</span>
+</span><span class="code-line">complement<span class="token punctuation">(</span>dna<span class="token punctuation">)</span>           <span class="token comment"># TACCGGATT</span>
+</span><span class="code-line">reverseComplement<span class="token punctuation">(</span>dna<span class="token punctuation">)</span>    <span class="token comment"># TTAGGCCAT</span>
+</span><span class="code-line">translate<span class="token punctuation">(</span>dna<span class="token punctuation">)</span>            <span class="token comment"># MA*</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="多条序列"><a aria-hidden="true" tabindex="-1" href="#多条序列"><span class="icon icon-link"></span></a>多条序列</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">set <span class="token operator">&#x3C;-</span> DNAStringSet<span class="token punctuation">(</span>c<span class="token punctuation">(</span>a <span class="token operator">=</span> <span class="token string">"ATGC"</span><span class="token punctuation">,</span> b <span class="token operator">=</span> <span class="token string">"GGGCC"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">width<span class="token punctuation">(</span>set<span class="token punctuation">)</span>                <span class="token comment"># 4 5</span>
+</span><span class="code-line">set<span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token string">"a"</span><span class="token punctuation">]</span><span class="token punctuation">]</span>                <span class="token comment"># 取出一条</span>
+</span><span class="code-line">letterFrequency<span class="token punctuation">(</span>set<span class="token punctuation">,</span> <span class="token string">"GC"</span><span class="token punctuation">,</span> as.prob <span class="token operator">=</span> <span class="token boolean">TRUE</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p><code>"GC"</code> 统计 G 与 C 之和，即 GC 含量</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="查找模式"><a aria-hidden="true" tabindex="-1" href="#查找模式"><span class="icon icon-link"></span></a>查找模式</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">m <span class="token operator">&#x3C;-</span> matchPattern<span class="token punctuation">(</span><span class="token string">"GC"</span><span class="token punctuation">,</span> DNAString<span class="token punctuation">(</span><span class="token string">"GCATGCGC"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">start<span class="token punctuation">(</span>m<span class="token punctuation">)</span>                  <span class="token comment"># 1 5 7</span>
+</span><span class="code-line">
+</span><span class="code-line">countPattern<span class="token punctuation">(</span><span class="token string">"GNC"</span><span class="token punctuation">,</span> DNAString<span class="token punctuation">(</span><span class="token string">"GACGTC"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">             fixed <span class="token operator">=</span> <span class="token boolean">FALSE</span><span class="token punctuation">)</span>   <span class="token comment"># 2，N 为任意碱基</span>
+</span><span class="code-line">vcountPattern<span class="token punctuation">(</span><span class="token string">"GC"</span><span class="token punctuation">,</span> set<span class="token punctuation">)</span>      <span class="token comment"># 每条序列的次数</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="读写-fasta"><a aria-hidden="true" tabindex="-1" href="#读写-fasta"><span class="icon icon-link"></span></a>读写 FASTA</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">fa <span class="token operator">&#x3C;-</span> readDNAStringSet<span class="token punctuation">(</span><span class="token string">"seqs.fa"</span><span class="token punctuation">)</span>
+</span><span class="code-line">names<span class="token punctuation">(</span>fa<span class="token punctuation">)</span>
+</span><span class="code-line">writeXStringSet<span class="token punctuation">(</span>fa<span class="token punctuation">[</span>width<span class="token punctuation">(</span>fa<span class="token punctuation">)</span> <span class="token operator">>=</span> <span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token string">"long.fa"</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>蛋白序列用 <code>readAAStringSet()</code></p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="基因组区间"><a aria-hidden="true" tabindex="-1" href="#基因组区间"><span class="icon icon-link"></span></a>基因组区间</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="创建-granges"><a aria-hidden="true" tabindex="-1" href="#创建-granges"><span class="icon icon-link"></span></a>创建 GRanges</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>GenomicRanges<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">gr <span class="token operator">&#x3C;-</span> GRanges<span class="token punctuation">(</span>
+</span><span class="code-line">  seqnames <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"chr1"</span><span class="token punctuation">,</span> <span class="token string">"chr1"</span><span class="token punctuation">,</span> <span class="token string">"chr2"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">  ranges <span class="token operator">=</span> IRanges<span class="token punctuation">(</span>start <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token number">150</span><span class="token punctuation">,</span> <span class="token number">300</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">                   width <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">  strand <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"+"</span><span class="token punctuation">,</span> <span class="token string">"-"</span><span class="token punctuation">,</span> <span class="token string">"+"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">  score <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span>
+</span><span class="code-line"><span class="token punctuation">)</span>
+</span><span class="code-line">GRanges<span class="token punctuation">(</span><span class="token string">"chr1:100-199:+"</span><span class="token punctuation">)</span>    <span class="token comment"># 从字符串创建</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="访问与筛选"><a aria-hidden="true" tabindex="-1" href="#访问与筛选"><span class="icon icon-link"></span></a>访问与筛选</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">seqnames<span class="token punctuation">(</span>gr<span class="token punctuation">)</span>
+</span><span class="code-line">start<span class="token punctuation">(</span>gr<span class="token punctuation">)</span><span class="token punctuation">;</span> end<span class="token punctuation">(</span>gr<span class="token punctuation">)</span><span class="token punctuation">;</span> width<span class="token punctuation">(</span>gr<span class="token punctuation">)</span>
+</span><span class="code-line">strand<span class="token punctuation">(</span>gr<span class="token punctuation">)</span>
+</span><span class="code-line">gr<span class="token operator">$</span>score                     <span class="token comment"># 元数据列</span>
+</span><span class="code-line">mcols<span class="token punctuation">(</span>gr<span class="token punctuation">)</span>                    <span class="token comment"># 全部元数据</span>
+</span><span class="code-line">gr<span class="token punctuation">[</span>gr<span class="token operator">$</span>score <span class="token operator">></span> <span class="token number">4</span><span class="token punctuation">]</span>
+</span><span class="code-line">gr<span class="token punctuation">[</span>seqnames<span class="token punctuation">(</span>gr<span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token string">"chr1"</span><span class="token punctuation">]</span>
+</span><span class="code-line">sort<span class="token punctuation">(</span>gr<span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="变换区间"><a aria-hidden="true" tabindex="-1" href="#变换区间"><span class="icon icon-link"></span></a>变换区间</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">函数</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>shift(gr, 10)</code></td>
+<td align="left">平移 10 bp</td>
+</tr>
+<tr>
+<td align="left"><code>resize(gr, 50, fix = "center")</code></td>
+<td align="left">以中心调整为 50 bp</td>
+</tr>
+<tr>
+<td align="left"><code>flank(gr, 20)</code></td>
+<td align="left">上游 20 bp</td>
+</tr>
+<tr>
+<td align="left"><code>promoters(gr, 2000, 200)</code></td>
+<td align="left">启动子区域</td>
+</tr>
+<tr>
+<td align="left"><code>reduce(gr)</code></td>
+<td align="left">合并重叠区间</td>
+</tr>
+<tr>
+<td align="left"><code>gaps(gr)</code></td>
+<td align="left">未覆盖的区间</td>
+</tr>
+<tr>
+<td align="left"><code>disjoin(gr)</code></td>
+<td align="left">切成互不重叠的区间</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p>默认区分正负链，用 <code>ignore.strand = TRUE</code> 忽略</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="重叠"><a aria-hidden="true" tabindex="-1" href="#重叠"><span class="icon icon-link"></span></a>重叠</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">peaks <span class="token operator">&#x3C;-</span> GRanges<span class="token punctuation">(</span>c<span class="token punctuation">(</span><span class="token string">"chr1:120-160"</span><span class="token punctuation">,</span> <span class="token string">"chr2:10-20"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">hits <span class="token operator">&#x3C;-</span> findOverlaps<span class="token punctuation">(</span>peaks<span class="token punctuation">,</span> gr<span class="token punctuation">)</span>
+</span><span class="code-line">queryHits<span class="token punctuation">(</span>hits<span class="token punctuation">)</span>              <span class="token comment"># peaks 的下标</span>
+</span><span class="code-line">subjectHits<span class="token punctuation">(</span>hits<span class="token punctuation">)</span>            <span class="token comment"># gr 的下标</span>
+</span><span class="code-line">countOverlaps<span class="token punctuation">(</span>peaks<span class="token punctuation">,</span> gr<span class="token punctuation">)</span>     <span class="token comment"># 2 0</span>
+</span><span class="code-line">subsetByOverlaps<span class="token punctuation">(</span>peaks<span class="token punctuation">,</span> gr<span class="token punctuation">)</span>  <span class="token comment"># 有重叠的 peaks</span>
+</span><span class="code-line">distanceToNearest<span class="token punctuation">(</span>peaks<span class="token punctuation">,</span> gr<span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="读写文件"><a aria-hidden="true" tabindex="-1" href="#读写文件"><span class="icon icon-link"></span></a>读写文件</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>rtracklayer<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">bed <span class="token operator">&#x3C;-</span> import<span class="token punctuation">(</span><span class="token string">"peaks.bed"</span><span class="token punctuation">)</span>
+</span><span class="code-line">gtf <span class="token operator">&#x3C;-</span> import<span class="token punctuation">(</span><span class="token string">"genes.gtf"</span><span class="token punctuation">)</span>
+</span><span class="code-line">genes <span class="token operator">&#x3C;-</span> gtf<span class="token punctuation">[</span>gtf<span class="token operator">$</span>type <span class="token operator">==</span> <span class="token string">"gene"</span><span class="token punctuation">]</span>
+</span><span class="code-line">genes<span class="token operator">$</span>score <span class="token operator">&#x3C;-</span> <span class="token number">0</span>             <span class="token comment"># BED 的分数不能为 NA</span>
+</span><span class="code-line">export<span class="token punctuation">(</span>genes<span class="token punctuation">,</span> <span class="token string">"genes.bed"</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>格式由扩展名决定，也支持 <code>.gz</code> 和 BigWig</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="基因注释"><a aria-hidden="true" tabindex="-1" href="#基因注释"><span class="icon icon-link"></span></a>基因注释</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="id-转换"><a aria-hidden="true" tabindex="-1" href="#id-转换"><span class="icon icon-link"></span></a>ID 转换</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>org.Hs.eg.db<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">mapIds<span class="token punctuation">(</span>org.Hs.eg.db<span class="token punctuation">,</span>
+</span><span class="code-line">       keys <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"TP53"</span><span class="token punctuation">,</span> <span class="token string">"BRCA1"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">       keytype <span class="token operator">=</span> <span class="token string">"SYMBOL"</span><span class="token punctuation">,</span>
+</span><span class="code-line">       column <span class="token operator">=</span> <span class="token string">"ENSEMBL"</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p><code>mapIds</code> 每个基因默认只返回第一个结果</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="查询多列"><a aria-hidden="true" tabindex="-1" href="#查询多列"><span class="icon icon-link"></span></a>查询多列</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">AnnotationDbi<span class="token operator">::</span>select<span class="token punctuation">(</span>
+</span><span class="code-line">  org.Hs.eg.db<span class="token punctuation">,</span>
+</span><span class="code-line">  keys <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"7157"</span><span class="token punctuation">,</span> <span class="token string">"672"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">  keytype <span class="token operator">=</span> <span class="token string">"ENTREZID"</span><span class="token punctuation">,</span>
+</span><span class="code-line">  columns <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"SYMBOL"</span><span class="token punctuation">,</span> <span class="token string">"GENENAME"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">columns<span class="token punctuation">(</span>org.Hs.eg.db<span class="token punctuation">)</span>        <span class="token comment"># 可用的列</span>
+</span></code></pre>
+<p>写明包名可以避免与 <code>dplyr::select</code> 冲突</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="物种注释包"><a aria-hidden="true" tabindex="-1" href="#物种注释包"><span class="icon icon-link"></span></a>物种注释包</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">包</th>
+<th align="left">物种</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>org.Hs.eg.db</code></td>
+<td align="left">人</td>
+</tr>
+<tr>
+<td align="left"><code>org.Mm.eg.db</code></td>
+<td align="left">小鼠</td>
+</tr>
+<tr>
+<td align="left"><code>org.Rn.eg.db</code></td>
+<td align="left">大鼠</td>
+</tr>
+<tr>
+<td align="left"><code>org.Dm.eg.db</code></td>
+<td align="left">果蝇</td>
+</tr>
+<tr>
+<td align="left"><code>org.At.tair.db</code></td>
+<td align="left">拟南芥</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+</div></div></div><div class="wrap h3body-not-exist col-span-2"><div class="wrap-header h3wrap"><h3 id="biomart-在线查询"><a aria-hidden="true" tabindex="-1" href="#biomart-在线查询"><span class="icon icon-link"></span></a>biomaRt 在线查询</h3><div class="wrap-body">
+<!--rehype:wrap-class=col-span-2-->
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>biomaRt<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">mart <span class="token operator">&#x3C;-</span> useEnsembl<span class="token punctuation">(</span><span class="token string">"genes"</span><span class="token punctuation">,</span> dataset <span class="token operator">=</span> <span class="token string">"hsapiens_gene_ensembl"</span><span class="token punctuation">)</span>
+</span><span class="code-line">getBM<span class="token punctuation">(</span>attributes <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"ensembl_gene_id"</span><span class="token punctuation">,</span> <span class="token string">"hgnc_symbol"</span><span class="token punctuation">,</span> <span class="token string">"chromosome_name"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">      filters <span class="token operator">=</span> <span class="token string">"hgnc_symbol"</span><span class="token punctuation">,</span>
+</span><span class="code-line">      values <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"TP53"</span><span class="token punctuation">,</span> <span class="token string">"BRCA1"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">      mart <span class="token operator">=</span> mart<span class="token punctuation">)</span>
+</span></code></pre>
+<p>用 <code>listAttributes(mart)</code> 和 <code>listFilters(mart)</code> 查看可用字段</p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="表达矩阵"><a aria-hidden="true" tabindex="-1" href="#表达矩阵"><span class="icon icon-link"></span></a>表达矩阵</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="summarizedexperiment"><a aria-hidden="true" tabindex="-1" href="#summarizedexperiment"><span class="icon icon-link"></span></a>SummarizedExperiment</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>SummarizedExperiment<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">m <span class="token operator">&#x3C;-</span> matrix<span class="token punctuation">(</span><span class="token number">1</span><span class="token operator">:</span><span class="token number">12</span><span class="token punctuation">,</span> nrow <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">,</span>
+</span><span class="code-line">            dimnames <span class="token operator">=</span> list<span class="token punctuation">(</span>paste0<span class="token punctuation">(</span><span class="token string">"g"</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token operator">:</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">                            paste0<span class="token punctuation">(</span><span class="token string">"s"</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token operator">:</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">info <span class="token operator">&#x3C;-</span> DataFrame<span class="token punctuation">(</span>
+</span><span class="code-line">  group <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"a"</span><span class="token punctuation">,</span> <span class="token string">"a"</span><span class="token punctuation">,</span> <span class="token string">"b"</span><span class="token punctuation">,</span> <span class="token string">"b"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">  row.names <span class="token operator">=</span> colnames<span class="token punctuation">(</span>m<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">se <span class="token operator">&#x3C;-</span> SummarizedExperiment<span class="token punctuation">(</span>
+</span><span class="code-line">  assays <span class="token operator">=</span> list<span class="token punctuation">(</span>counts <span class="token operator">=</span> m<span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">  colData <span class="token operator">=</span> info<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">assay<span class="token punctuation">(</span>se<span class="token punctuation">,</span> <span class="token string">"counts"</span><span class="token punctuation">)</span>          <span class="token comment"># 表达矩阵</span>
+</span><span class="code-line">colData<span class="token punctuation">(</span>se<span class="token punctuation">)</span>                  <span class="token comment"># 样本信息</span>
+</span><span class="code-line">se<span class="token operator">$</span>group                     <span class="token comment"># 样本信息的一列</span>
+</span><span class="code-line">se<span class="token punctuation">[</span><span class="token string">"g1"</span><span class="token punctuation">,</span> <span class="token punctuation">]</span>                   <span class="token comment"># 一个基因</span>
+</span><span class="code-line">se<span class="token punctuation">[</span><span class="token punctuation">,</span> se<span class="token operator">$</span>group <span class="token operator">==</span> <span class="token string">"a"</span><span class="token punctuation">]</span>        <span class="token comment"># 一组样本</span>
+</span></code></pre>
+<p>行为基因，列为样本；筛选时矩阵与样本信息保持同步</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="从-csv-读取"><a aria-hidden="true" tabindex="-1" href="#从-csv-读取"><span class="icon icon-link"></span></a>从 CSV 读取</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">counts <span class="token operator">&#x3C;-</span> as.matrix<span class="token punctuation">(</span>
+</span><span class="code-line">  read.csv<span class="token punctuation">(</span><span class="token string">"counts.csv"</span><span class="token punctuation">,</span> row.names <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span><span class="code-line">coldata <span class="token operator">&#x3C;-</span> read.csv<span class="token punctuation">(</span><span class="token string">"samples.csv"</span><span class="token punctuation">,</span> row.names <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 样本顺序必须一致</span>
+</span><span class="code-line">coldata <span class="token operator">&#x3C;-</span> coldata<span class="token punctuation">[</span>colnames<span class="token punctuation">(</span>counts<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">,</span> drop <span class="token operator">=</span> <span class="token boolean">FALSE</span><span class="token punctuation">]</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="cpm-标准化"><a aria-hidden="true" tabindex="-1" href="#cpm-标准化"><span class="icon icon-link"></span></a>CPM 标准化</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>edgeR<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">cpm<span class="token punctuation">(</span>counts<span class="token punctuation">)</span>                  <span class="token comment"># 每百万计数</span>
+</span><span class="code-line">logcpm <span class="token operator">&#x3C;-</span> cpm<span class="token punctuation">(</span>counts<span class="token punctuation">,</span> log <span class="token operator">=</span> <span class="token boolean">TRUE</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="差异表达"><a aria-hidden="true" tabindex="-1" href="#差异表达"><span class="icon icon-link"></span></a>差异表达</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist row-span-2"><div class="wrap-header h3wrap"><h3 id="deseq2"><a aria-hidden="true" tabindex="-1" href="#deseq2"><span class="icon icon-link"></span></a>DESeq2</h3><div class="wrap-body">
+<!--rehype:wrap-class=row-span-2-->
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>DESeq2<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">coldata<span class="token operator">$</span>condition <span class="token operator">&#x3C;-</span> factor<span class="token punctuation">(</span>
+</span><span class="code-line">  coldata<span class="token operator">$</span>condition<span class="token punctuation">,</span>
+</span><span class="code-line">  levels <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"ctrl"</span><span class="token punctuation">,</span> <span class="token string">"treat"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># 第一个为对照</span>
+</span><span class="code-line">
+</span><span class="code-line">dds <span class="token operator">&#x3C;-</span> DESeqDataSetFromMatrix<span class="token punctuation">(</span>
+</span><span class="code-line">  countData <span class="token operator">=</span> counts<span class="token punctuation">,</span>
+</span><span class="code-line">  colData <span class="token operator">=</span> coldata<span class="token punctuation">,</span>
+</span><span class="code-line">  design <span class="token operator">=</span> <span class="token operator">~</span> condition<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line"><span class="token comment"># 去除低表达基因</span>
+</span><span class="code-line">dds <span class="token operator">&#x3C;-</span> dds<span class="token punctuation">[</span>rowSums<span class="token punctuation">(</span>counts<span class="token punctuation">(</span>dds<span class="token punctuation">)</span> <span class="token operator">>=</span> <span class="token number">10</span><span class="token punctuation">)</span> <span class="token operator">>=</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token punctuation">]</span>
+</span><span class="code-line">
+</span><span class="code-line">dds <span class="token operator">&#x3C;-</span> DESeq<span class="token punctuation">(</span>dds<span class="token punctuation">)</span>
+</span><span class="code-line">res <span class="token operator">&#x3C;-</span> results<span class="token punctuation">(</span>
+</span><span class="code-line">  dds<span class="token punctuation">,</span>
+</span><span class="code-line">  contrast <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token string">"condition"</span><span class="token punctuation">,</span> <span class="token string">"treat"</span><span class="token punctuation">,</span> <span class="token string">"ctrl"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">  alpha <span class="token operator">=</span> <span class="token number">0.05</span><span class="token punctuation">)</span>
+</span><span class="code-line">summary<span class="token punctuation">(</span>res<span class="token punctuation">)</span>
+</span></code></pre>
+<p>输入必须是未标准化的整数计数；有批次时使用 <code>design = ~ batch + condition</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="结果列"><a aria-hidden="true" tabindex="-1" href="#结果列"><span class="icon icon-link"></span></a>结果列</h3><div class="wrap-body">
+<table class="left-align">
+<thead>
+<tr>
+<th align="left">列</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>baseMean</code></td>
+<td align="left">标准化计数的均值</td>
+</tr>
+<tr>
+<td align="left"><code>log2FoldChange</code></td>
+<td align="left">log2 倍数变化</td>
+</tr>
+<tr>
+<td align="left"><code>lfcSE</code></td>
+<td align="left">倍数变化的标准误</td>
+</tr>
+<tr>
+<td align="left"><code>stat</code></td>
+<td align="left">统计量</td>
+</tr>
+<tr>
+<td align="left"><code>pvalue</code></td>
+<td align="left">P 值</td>
+</tr>
+<tr>
+<td align="left"><code>padj</code></td>
+<td align="left">多重检验校正后的 P 值</td>
+</tr>
+</tbody>
+</table>
+<!--rehype:className=left-align-->
+<p><code>padj</code> 为 <code>NA</code> 表示被独立过滤或含有离群值</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="筛选与导出"><a aria-hidden="true" tabindex="-1" href="#筛选与导出"><span class="icon icon-link"></span></a>筛选与导出</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">df <span class="token operator">&#x3C;-</span> as.data.frame<span class="token punctuation">(</span>res<span class="token punctuation">)</span>
+</span><span class="code-line">sig <span class="token operator">&#x3C;-</span> subset<span class="token punctuation">(</span>df<span class="token punctuation">,</span> padj <span class="token operator">&#x3C;</span> <span class="token number">0.05</span> <span class="token operator">&#x26;</span>
+</span><span class="code-line">                  abs<span class="token punctuation">(</span>log2FoldChange<span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">1</span><span class="token punctuation">)</span>
+</span><span class="code-line">sig <span class="token operator">&#x3C;-</span> sig<span class="token punctuation">[</span>order<span class="token punctuation">(</span>sig<span class="token operator">$</span>padj<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">]</span>
+</span><span class="code-line">write.csv<span class="token punctuation">(</span>sig<span class="token punctuation">,</span> <span class="token string">"deg.csv"</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="收缩倍数变化"><a aria-hidden="true" tabindex="-1" href="#收缩倍数变化"><span class="icon icon-link"></span></a>收缩倍数变化</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">resultsNames<span class="token punctuation">(</span>dds<span class="token punctuation">)</span>
+</span><span class="code-line">shr <span class="token operator">&#x3C;-</span> lfcShrink<span class="token punctuation">(</span>
+</span><span class="code-line">  dds<span class="token punctuation">,</span>
+</span><span class="code-line">  coef <span class="token operator">=</span> <span class="token string">"condition_treat_vs_ctrl"</span><span class="token punctuation">,</span>
+</span><span class="code-line">  type <span class="token operator">=</span> <span class="token string">"apeglm"</span><span class="token punctuation">)</span>
+</span><span class="code-line">plotMA<span class="token punctuation">(</span>shr<span class="token punctuation">)</span>
+</span></code></pre>
+<p>需要安装 <code>apeglm</code>，用于排序和绘图</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="edger"><a aria-hidden="true" tabindex="-1" href="#edger"><span class="icon icon-link"></span></a>edgeR</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>edgeR<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">group <span class="token operator">&#x3C;-</span> coldata<span class="token operator">$</span>condition
+</span><span class="code-line">y <span class="token operator">&#x3C;-</span> DGEList<span class="token punctuation">(</span>counts<span class="token punctuation">,</span> group <span class="token operator">=</span> group<span class="token punctuation">)</span>
+</span><span class="code-line">y <span class="token operator">&#x3C;-</span> y<span class="token punctuation">[</span>filterByExpr<span class="token punctuation">(</span>y<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">,</span> keep.lib.sizes <span class="token operator">=</span> <span class="token boolean">FALSE</span><span class="token punctuation">]</span>
+</span><span class="code-line">y <span class="token operator">&#x3C;-</span> normLibSizes<span class="token punctuation">(</span>y<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">design <span class="token operator">&#x3C;-</span> model.matrix<span class="token punctuation">(</span><span class="token operator">~</span> group<span class="token punctuation">)</span>
+</span><span class="code-line">fit <span class="token operator">&#x3C;-</span> glmQLFit<span class="token punctuation">(</span>y<span class="token punctuation">,</span> design<span class="token punctuation">)</span>
+</span><span class="code-line">qlf <span class="token operator">&#x3C;-</span> glmQLFTest<span class="token punctuation">(</span>fit<span class="token punctuation">,</span> coef <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">)</span>
+</span><span class="code-line">topTags<span class="token punctuation">(</span>qlf<span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="limma-voom"><a aria-hidden="true" tabindex="-1" href="#limma-voom"><span class="icon icon-link"></span></a>limma-voom</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>limma<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">v <span class="token operator">&#x3C;-</span> voom<span class="token punctuation">(</span>y<span class="token punctuation">,</span> design<span class="token punctuation">)</span>
+</span><span class="code-line">fit <span class="token operator">&#x3C;-</span> lmFit<span class="token punctuation">(</span>v<span class="token punctuation">,</span> design<span class="token punctuation">)</span>
+</span><span class="code-line">fit <span class="token operator">&#x3C;-</span> eBayes<span class="token punctuation">(</span>fit<span class="token punctuation">)</span>
+</span><span class="code-line">topTable<span class="token punctuation">(</span>fit<span class="token punctuation">,</span> coef <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">,</span> number <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>芯片数据已取对数，可跳过 <code>voom</code> 直接 <code>lmFit</code></p>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="可视化"><a aria-hidden="true" tabindex="-1" href="#可视化"><span class="icon icon-link"></span></a>可视化</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="pca"><a aria-hidden="true" tabindex="-1" href="#pca"><span class="icon icon-link"></span></a>PCA</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">vsd <span class="token operator">&#x3C;-</span> vst<span class="token punctuation">(</span>dds<span class="token punctuation">)</span>              <span class="token comment"># 方差稳定变换</span>
+</span><span class="code-line">plotPCA<span class="token punctuation">(</span>vsd<span class="token punctuation">,</span> intgroup <span class="token operator">=</span> <span class="token string">"condition"</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>变换后的数据只用于可视化和聚类，不用于差异分析</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="火山图"><a aria-hidden="true" tabindex="-1" href="#火山图"><span class="icon icon-link"></span></a>火山图</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>ggplot2<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">df<span class="token operator">$</span>sig <span class="token operator">&#x3C;-</span> <span class="token operator">!</span>is.na<span class="token punctuation">(</span>df<span class="token operator">$</span>padj<span class="token punctuation">)</span> <span class="token operator">&#x26;</span> df<span class="token operator">$</span>padj <span class="token operator">&#x3C;</span> <span class="token number">0.05</span> <span class="token operator">&#x26;</span>
+</span><span class="code-line">  abs<span class="token punctuation">(</span>df<span class="token operator">$</span>log2FoldChange<span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">1</span>
+</span><span class="code-line">
+</span><span class="code-line">ggplot<span class="token punctuation">(</span>df<span class="token punctuation">,</span> aes<span class="token punctuation">(</span>log2FoldChange<span class="token punctuation">,</span> <span class="token operator">-</span>log10<span class="token punctuation">(</span>pvalue<span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">               colour <span class="token operator">=</span> sig<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">+</span>
+</span><span class="code-line">  geom_point<span class="token punctuation">(</span>size <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">+</span>
+</span><span class="code-line">  geom_vline<span class="token punctuation">(</span>xintercept <span class="token operator">=</span> c<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span> linetype <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">+</span>
+</span><span class="code-line">  theme_bw<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="热图"><a aria-hidden="true" tabindex="-1" href="#热图"><span class="icon icon-link"></span></a>热图</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>pheatmap<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">top <span class="token operator">&#x3C;-</span> head<span class="token punctuation">(</span>order<span class="token punctuation">(</span>res<span class="token operator">$</span>padj<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">)</span>
+</span><span class="code-line">pheatmap<span class="token punctuation">(</span>
+</span><span class="code-line">  assay<span class="token punctuation">(</span>vsd<span class="token punctuation">)</span><span class="token punctuation">[</span>top<span class="token punctuation">,</span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+</span><span class="code-line">  scale <span class="token operator">=</span> <span class="token string">"row"</span><span class="token punctuation">,</span>             <span class="token comment"># 按基因标准化</span>
+</span><span class="code-line">  annotation_col <span class="token operator">=</span> coldata<span class="token punctuation">[</span><span class="token string">"condition"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="富集分析"><a aria-hidden="true" tabindex="-1" href="#富集分析"><span class="icon icon-link"></span></a>富集分析</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="go-富集"><a aria-hidden="true" tabindex="-1" href="#go-富集"><span class="icon icon-link"></span></a>GO 富集</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>clusterProfiler<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">data<span class="token punctuation">(</span>geneList<span class="token punctuation">,</span> package <span class="token operator">=</span> <span class="token string">"DOSE"</span><span class="token punctuation">)</span>   <span class="token comment"># 示例数据</span>
+</span><span class="code-line">genes <span class="token operator">&#x3C;-</span> names<span class="token punctuation">(</span>geneList<span class="token punctuation">)</span><span class="token punctuation">[</span>abs<span class="token punctuation">(</span>geneList<span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">2</span><span class="token punctuation">]</span>
+</span><span class="code-line">
+</span><span class="code-line">ego <span class="token operator">&#x3C;-</span> enrichGO<span class="token punctuation">(</span>
+</span><span class="code-line">  gene <span class="token operator">=</span> genes<span class="token punctuation">,</span>              <span class="token comment"># ENTREZID</span>
+</span><span class="code-line">  universe <span class="token operator">=</span> names<span class="token punctuation">(</span>geneList<span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">  OrgDb <span class="token operator">=</span> <span class="token string">"org.Hs.eg.db"</span><span class="token punctuation">,</span>
+</span><span class="code-line">  ont <span class="token operator">=</span> <span class="token string">"BP"</span><span class="token punctuation">,</span>                <span class="token comment"># BP、MF、CC 或 ALL</span>
+</span><span class="code-line">  readable <span class="token operator">=</span> <span class="token boolean">TRUE</span><span class="token punctuation">)</span>
+</span><span class="code-line">head<span class="token punctuation">(</span>as.data.frame<span class="token punctuation">(</span>ego<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p><code>universe</code> 为背景基因，应使用检测到的全部基因</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="gsea"><a aria-hidden="true" tabindex="-1" href="#gsea"><span class="icon icon-link"></span></a>GSEA</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line"><span class="token comment"># 有名称、按降序排列的数值向量</span>
+</span><span class="code-line">geneList <span class="token operator">&#x3C;-</span> sort<span class="token punctuation">(</span>geneList<span class="token punctuation">,</span> decreasing <span class="token operator">=</span> <span class="token boolean">TRUE</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">gse <span class="token operator">&#x3C;-</span> gseGO<span class="token punctuation">(</span>
+</span><span class="code-line">  geneList<span class="token punctuation">,</span>
+</span><span class="code-line">  OrgDb <span class="token operator">=</span> <span class="token string">"org.Hs.eg.db"</span><span class="token punctuation">,</span>
+</span><span class="code-line">  ont <span class="token operator">=</span> <span class="token string">"BP"</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>使用全部基因的排序，无需设定差异阈值</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="kegg-与-id-转换"><a aria-hidden="true" tabindex="-1" href="#kegg-与-id-转换"><span class="icon icon-link"></span></a>KEGG 与 ID 转换</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">ids <span class="token operator">&#x3C;-</span> bitr<span class="token punctuation">(</span>c<span class="token punctuation">(</span><span class="token string">"TP53"</span><span class="token punctuation">,</span> <span class="token string">"BRCA1"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+</span><span class="code-line">            fromType <span class="token operator">=</span> <span class="token string">"SYMBOL"</span><span class="token punctuation">,</span>
+</span><span class="code-line">            toType <span class="token operator">=</span> <span class="token string">"ENTREZID"</span><span class="token punctuation">,</span>
+</span><span class="code-line">            OrgDb <span class="token operator">=</span> <span class="token string">"org.Hs.eg.db"</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">kk <span class="token operator">&#x3C;-</span> enrichKEGG<span class="token punctuation">(</span>genes<span class="token punctuation">,</span> organism <span class="token operator">=</span> <span class="token string">"hsa"</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>需要联网；人为 <code>hsa</code>，小鼠为 <code>mmu</code></p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="绘图"><a aria-hidden="true" tabindex="-1" href="#绘图"><span class="icon icon-link"></span></a>绘图</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>enrichplot<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">dotplot<span class="token punctuation">(</span>ego<span class="token punctuation">,</span> showCategory <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">)</span>
+</span><span class="code-line">barplot<span class="token punctuation">(</span>ego<span class="token punctuation">,</span> showCategory <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">)</span>
+</span><span class="code-line">cnetplot<span class="token punctuation">(</span>ego<span class="token punctuation">)</span>
+</span><span class="code-line">gseaplot2<span class="token punctuation">(</span>gse<span class="token punctuation">,</span> geneSetID <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-exist"><div class="wrap-header h2wrap"><h2 id="单细胞分析"><a aria-hidden="true" tabindex="-1" href="#单细胞分析"><span class="icon icon-link"></span></a>单细胞分析</h2><div class="wrap-body">
+</div></div><div class="h2wrap-body"><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="读取与质控"><a aria-hidden="true" tabindex="-1" href="#读取与质控"><span class="icon icon-link"></span></a>读取与质控</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">library<span class="token punctuation">(</span>Seurat<span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">mat <span class="token operator">&#x3C;-</span> Read10X<span class="token punctuation">(</span><span class="token string">"filtered_feature_bc_matrix/"</span><span class="token punctuation">)</span>
+</span><span class="code-line">obj <span class="token operator">&#x3C;-</span> CreateSeuratObject<span class="token punctuation">(</span>
+</span><span class="code-line">  mat<span class="token punctuation">,</span> min.cells <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">,</span> min.features <span class="token operator">=</span> <span class="token number">200</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">obj<span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token string">"percent.mt"</span><span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&#x3C;-</span>
+</span><span class="code-line">  PercentageFeatureSet<span class="token punctuation">(</span>obj<span class="token punctuation">,</span> pattern <span class="token operator">=</span> <span class="token string">"^MT-"</span><span class="token punctuation">)</span>
+</span><span class="code-line">obj <span class="token operator">&#x3C;-</span> subset<span class="token punctuation">(</span>
+</span><span class="code-line">  obj<span class="token punctuation">,</span> nFeature_RNA <span class="token operator">></span> <span class="token number">200</span> <span class="token operator">&#x26;</span> percent.mt <span class="token operator">&#x3C;</span> <span class="token number">10</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>小鼠线粒体基因使用 <code>^mt-</code>，阈值需要按数据调整</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="标准流程"><a aria-hidden="true" tabindex="-1" href="#标准流程"><span class="icon icon-link"></span></a>标准流程</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">obj <span class="token operator">&#x3C;-</span> NormalizeData<span class="token punctuation">(</span>obj<span class="token punctuation">)</span>
+</span><span class="code-line">obj <span class="token operator">&#x3C;-</span> FindVariableFeatures<span class="token punctuation">(</span>obj<span class="token punctuation">)</span>
+</span><span class="code-line">obj <span class="token operator">&#x3C;-</span> ScaleData<span class="token punctuation">(</span>obj<span class="token punctuation">)</span>
+</span><span class="code-line">obj <span class="token operator">&#x3C;-</span> RunPCA<span class="token punctuation">(</span>obj<span class="token punctuation">)</span>
+</span><span class="code-line">obj <span class="token operator">&#x3C;-</span> FindNeighbors<span class="token punctuation">(</span>obj<span class="token punctuation">,</span> dims <span class="token operator">=</span> <span class="token number">1</span><span class="token operator">:</span><span class="token number">10</span><span class="token punctuation">)</span>
+</span><span class="code-line">obj <span class="token operator">&#x3C;-</span> FindClusters<span class="token punctuation">(</span>obj<span class="token punctuation">,</span> resolution <span class="token operator">=</span> <span class="token number">0.5</span><span class="token punctuation">)</span>
+</span><span class="code-line">obj <span class="token operator">&#x3C;-</span> RunUMAP<span class="token punctuation">(</span>obj<span class="token punctuation">,</span> dims <span class="token operator">=</span> <span class="token number">1</span><span class="token operator">:</span><span class="token number">10</span><span class="token punctuation">)</span>
+</span><span class="code-line">DimPlot<span class="token punctuation">(</span>obj<span class="token punctuation">,</span> reduction <span class="token operator">=</span> <span class="token string">"umap"</span><span class="token punctuation">,</span> label <span class="token operator">=</span> <span class="token boolean">TRUE</span><span class="token punctuation">)</span>
+</span></code></pre>
+<p>用 <code>ElbowPlot(obj)</code> 选择主成分数量</p>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="标记基因"><a aria-hidden="true" tabindex="-1" href="#标记基因"><span class="icon icon-link"></span></a>标记基因</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">markers <span class="token operator">&#x3C;-</span> FindAllMarkers<span class="token punctuation">(</span>obj<span class="token punctuation">,</span> only.pos <span class="token operator">=</span> <span class="token boolean">TRUE</span><span class="token punctuation">)</span>
+</span><span class="code-line">
+</span><span class="code-line">FeaturePlot<span class="token punctuation">(</span>obj<span class="token punctuation">,</span> features <span class="token operator">=</span> rownames<span class="token punctuation">(</span>obj<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token operator">:</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span><span class="code-line">VlnPlot<span class="token punctuation">(</span>obj<span class="token punctuation">,</span> features <span class="token operator">=</span> rownames<span class="token punctuation">(</span>obj<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div><div class="wrap h3body-not-exist"><div class="wrap-header h3wrap"><h3 id="转换对象"><a aria-hidden="true" tabindex="-1" href="#转换对象"><span class="icon icon-link"></span></a>转换对象</h3><div class="wrap-body">
+<pre class="language-r"><code class="language-r code-highlight"><span class="code-line">sce <span class="token operator">&#x3C;-</span> as.SingleCellExperiment<span class="token punctuation">(</span>obj<span class="token punctuation">)</span>
+</span><span class="code-line">saveRDS<span class="token punctuation">(</span>obj<span class="token punctuation">,</span> <span class="token string">"obj.rds"</span><span class="token punctuation">)</span>
+</span><span class="code-line">obj <span class="token operator">&#x3C;-</span> readRDS<span class="token punctuation">(</span><span class="token string">"obj.rds"</span><span class="token punctuation">)</span>
+</span></code></pre>
+</div></div></div></div></div><div class="wrap h2body-not-exist"><div class="wrap-header h2wrap"><h2 id="另见"><a aria-hidden="true" tabindex="-1" href="#另见"><span class="icon icon-link"></span></a>另见</h2><div class="wrap-body">
+<ul>
+<li><a href="https://bioconductor.org/">Bioconductor 官网</a> <em>(bioconductor.org)</em></li>
+<li><a href="https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html">DESeq2 教程</a> <em>(bioconductor.org)</em></li>
+<li><a href="https://yulab-smu.top/biomedical-knowledge-mining-book/">clusterProfiler 手册</a> <em>(yulab-smu.top)</em></li>
+<li><a href="https://satijalab.org/seurat/">Seurat 官方文档</a> <em>(satijalab.org)</em></li>
+<li><a href="./r.html">R 语言备忘清单</a></li>
+</ul>
+</div></div><div class="h2wrap-body"></div></div></div><script src="https://giscus.app/client.js" data-repo="jaywcjlove/reference" data-repo-id="R_kgDOID2-Mw" data-category="Q&#x26;A" data-category-id="DIC_kwDOID2-M84CS5wo" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="dark" data-lang="zh-CN" crossorigin="anonymous" async></script><div class="giscus"></div></div><footer class="footer-wrap"><footer class="max-container">© 2022 <a href="https://wangchujiang.com/#/app" target="_blank">Kenny Wang</a>.</footer></footer><script async src="https://www.googletagmanager.com/gtag/js?id=G-9MWEWXSDQK"></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9MWEWXSDQK');</script><script src="../data.js?v=1.11.1" defer></script><script src="../js/fuse.min.js?v=1.11.1" defer></script><script src="../js/main.js?v=1.11.1" defer></script><div id="mysearch"><div class="mysearch-box"><div class="mysearch-input"><div><svg xmlns="http://www.w3.org/2000/svg" height="1em" width="1em" viewBox="0 0 18 18">
+  <path fill="currentColor" d="M17.71,16.29 L14.31,12.9 C15.4069846,11.5024547 16.0022094,9.77665502 16,8 C16,3.581722 12.418278,0 8,0 C3.581722,0 0,3.581722 0,8 C0,12.418278 3.581722,16 8,16 C9.77665502,16.0022094 11.5024547,15.4069846 12.9,14.31 L16.29,17.71 C16.4777666,17.8993127 16.7333625,18.0057983 17,18.0057983 C17.2666375,18.0057983 17.5222334,17.8993127 17.71,17.71 C17.8993127,17.5222334 18.0057983,17.2666375 18.0057983,17 C18.0057983,16.7333625 17.8993127,16.4777666 17.71,16.29 Z M2,8 C2,4.6862915 4.6862915,2 8,2 C11.3137085,2 14,4.6862915 14,8 C14,11.3137085 11.3137085,14 8,14 C4.6862915,14 2,11.3137085 2,8 Z"></path>
+</svg><input id="mysearch-input" type="search" placeholder="搜索" autocomplete="off"><div class="mysearch-clear"></div></div><button id="mysearch-close" type="button">搜索</button></div><div class="mysearch-result"><div id="mysearch-menu"></div><div id="mysearch-content"></div></div></div></div></body>
+</html>
